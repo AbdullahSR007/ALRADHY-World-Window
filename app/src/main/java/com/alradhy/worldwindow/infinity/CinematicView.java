@@ -115,7 +115,9 @@ public final class CinematicView extends View {
     private final LruCache<Bitmap,BitmapShader> shaders=new LruCache<>(8);
     private final LruCache<String,String> fitted=new LruCache<>(256);
     private final TextPaint textPaint=new TextPaint(Paint.ANTI_ALIAS_FLAG);
-    private Bitmap background;
+    private Bitmap background,panelTexture,railTexture;
+    private final Rect panelBounds=new Rect(1360,157,1876,715);
+    private final Rect railBounds=new Rect(0,0,151,1080);
     private final WorldStore world;
     private final WorldFacts worldFacts;
     private final ExecutorService models=Executors.newSingleThreadExecutor();
@@ -523,6 +525,13 @@ public final class CinematicView extends View {
         Canvas canvas=new Canvas(background);
         canvas.scale(background.getWidth()/1920f,background.getHeight()/1080f);
         paintBackground(canvas);
+        if(panelTexture==null){
+            panelTexture=Bitmap.createBitmap(516,558,Bitmap.Config.ARGB_8888);
+            Canvas panel=new Canvas(panelTexture);
+            rounded(panel,0,0,516,558,26,0xdd102b35);
+            outline(panel,0,0,516,558,26,0x6669979b,1.8f);
+            for(int i=0;i<4;i++)rounded(panel,44,273+65*i,429,57,14,i==3?0xffa87b42:0xff254a58);
+        }
     }
     private final Rect backgroundBounds=new Rect(0,0,1920,1080);
     @Override protected void onDraw(Canvas raw){
@@ -541,7 +550,14 @@ public final class CinematicView extends View {
         raw.translate(insetX,insetY);
         raw.scale(layoutScale,layoutScale);
         if(rtl){raw.translate(1920,0);raw.scale(-1,1);}
-        drawRail(raw);
+        if(railTexture==null){
+            railTexture=Bitmap.createBitmap(151,1080,Bitmap.Config.ARGB_8888);
+            paintRail(new Canvas(railTexture));
+        }
+        p.setColor(Color.WHITE);
+        p.setShader(null);
+        raw.drawBitmap(railTexture,null,railBounds,p);
+        label(raw,"INFINITY",76,1012,17,0xff8da4a9,medium,true);
         drawHeader(raw);
         Scene s=selected();
         if(s!=null){
@@ -574,7 +590,7 @@ public final class CinematicView extends View {
             c.drawCircle(130+random.nextInt(1760),random.nextInt(1080),1+random.nextInt(3),p);
         }
     }
-    private void drawRail(Canvas c){
+    private void paintRail(Canvas c){
         rect(c,0,0,151,1080,0xee06131c,0);
         rect(c,149,0,2,1080,0x44cba56b,0);
         p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(3.2f);p.setColor(GOLD);
@@ -583,7 +599,6 @@ public final class CinematicView extends View {
         inf.cubicTo(54,51,67,63,75,83);inf.cubicTo(84,105,101,104,104,83);
         inf.cubicTo(99,61,86,64,75,83);inf.cubicTo(59,106,48,101,46,83);
         c.drawPath(inf,p);p.setStyle(Paint.Style.FILL);
-        label(c,"INFINITY",76,1012,17,0xff8da4a9,medium,true);
     }
     private void drawHeader(Canvas c){
         label(c,"ALRADHY",232,66,36,GOLD,medium,false);
@@ -665,8 +680,7 @@ public final class CinematicView extends View {
         if(!photos.isEmpty())hit(HERO_ID,HERO,0,222,157,1118,558,scene.title+" · Slideshow / عرض الصور");
     }
     private void drawPictureControls(Canvas c,Scene scene){
-        rounded(c,1360,157,516,558,26,0xdd102b35);
-        outline(c,1360,157,516,558,26,0x6669979b,1.8f);
+        drawPanelTexture(c);
         label(c,choose("PICTURES","الصور"),1402,215,27,GOLD,medium,false);
         label(c,fit(sceneTitle(scene),42,430),1402,313,42,CREAM,heading,false);
         label(c,photos.isEmpty()?"لم تُحفظ صور بعد":photos.size()+" صورة محفوظة • جاهزة للعرض",1404,371,23,PALE,medium,false);
@@ -698,8 +712,7 @@ public final class CinematicView extends View {
         c.restore();
     }
     private void drawDetails(Canvas c,Scene s){
-        rounded(c,1360,157,516,558,26,0xdd102b35);
-        outline(c,1360,157,516,558,26,0x6669979b,1.8f);
+        drawPanelTexture(c);
         SceneDetails data=details!=null&&details.scene==s?details:null;
         MediaStatus media=mediaStates.get(s.id);
         boolean offline=media!=null&&media.offline;
@@ -727,9 +740,14 @@ public final class CinematicView extends View {
             unfinished?"⇩    RESUME DOWNLOADS":"⇩    DOWNLOAD ALL",true);
         label(c,media==null?"":media.label,1408,703,18,offline?0xff91e0c4:0xffb9ccd0,medium,false);
     }
+    private void drawPanelTexture(Canvas canvas){
+        if(panelTexture==null)return;
+        p.setColor(Color.WHITE);
+        p.setShader(null);
+        canvas.drawBitmap(panelTexture,null,panelBounds,p);
+    }
+
     private void action(Canvas c,int n,int x,int y,String name,boolean warm){
-        int fill=warm?0xffa87b42:0xff254a58;
-        rounded(c,x,y,429,57,14,fill);
         if(focus==BUTTONS&&buttonIndex==n)outline(c,x-3,y-3,435,63,15,GOLD,4);
         int separator=name.indexOf("    ");
         String copy=separator<0?name:name.substring(separator+4);
