@@ -8,6 +8,10 @@ import androidx.customview.widget.ExploreByTouchHelper;
 import android.content.SharedPreferences;
 import android.text.TextPaint;
 import android.text.TextUtils;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextDirectionHeuristics;
+import android.graphics.drawable.Drawable;
 import android.util.LruCache;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -46,13 +50,25 @@ public final class CinematicView extends View {
     private final PosterLoader posters;
     private final Actions actions;
     private final ArrayList<Scene> visible=new ArrayList<>();
-    private static final int HEADER=0,STRIP=1,BUTTONS=2,HERO=3,INFO=4;
+    private static final int HEADER=0,STRIP=1,BUTTONS=2,HERO=3,INFO=4,OFFLINE=5;
     private static final int HEADER_ID=10,HERO_ID=30,ACTION_ID=40,CARD_ID=100,PHOTO_ID=10000,FOOTER_ID=50;
     private static final String[] HEADER_AR={
         "الكل","المدن","الطبيعة","المحيطات","الفضاء","عالمي","العرض الهادئ","إضافة مكان","الخيارات"};
     private static final String[] ACTION_AR={"استكشاف","الصور","إدارة النسخة المحفوظة","التنزيلات"};
     private static final String[] GALLERY_AR={"العودة إلى الوجهات","عرض الصور","إدارة الصور","تنزيل الصور"};
     private int categoryIndex=0,index=0,focus=STRIP,buttonIndex=0;
+    private static final float SAFE_X=48,SAFE_Y=27,SAFE_SCALE=.95f;
+    private final TvPresentation presentation;
+    private int language,textScale;
+    private boolean rtl,nightTheme,autoDim,dimmed;
+    private boolean connected=true,offlineOnly;
+    private String notice="";
+    private final Runnable clearNotice=()->{notice="";invalidate();};
+    private final LruCache<String,StaticLayout> arabicLayouts=new LruCache<>(160);
+    private final Map<Integer,Drawable> icons=new HashMap<>();
+    private Bitmap backdrop,heroTile,priorHero;
+    private ValueAnimator heroFade,cardFocus;
+    private float fadeFraction=1f,cardScale=1.06f;
     private int stripSlot;
     private float stripOffset;
     private ValueAnimator stripSlide;
@@ -115,6 +131,7 @@ public final class CinematicView extends View {
     private final Runnable posterReady=()->post(()->{if(active)invalidate();});
     private final Runnable minuteTick=new Runnable(){
         @Override public void run(){
+            updateDimming();
             refreshScene();
             scheduleMinute();
         }
@@ -134,14 +151,15 @@ public final class CinematicView extends View {
 
     private static final class SceneDetails {
         final Scene scene;
-        final String description,zone,sun,clock;
+        final String description,zone,sunAr,sunEn,clock;
         final boolean favourite;
         SceneDetails(WorldStore world,Scene scene,DateTimeFormatter format){
             this.scene=scene;
             org.json.JSONObject info=world.info(scene);
             description=world.description(scene,info);
             zone=world.zone(scene,info);
-            sun=world.daylightArabic(scene,info);
+            sunAr=world.daylightArabic(scene,info);
+            sunEn=scene.category.equals("SPACE")?"Space imagery":world.daylight(scene,info);
             favourite=world.favourite(scene);
             String value;
             try{value=ZonedDateTime.now(ZoneId.of(zone)).format(format);}
@@ -152,6 +170,7 @@ public final class CinematicView extends View {
 
     void resumeUpdates(){
         active=true;
+        updateDimming();
         refreshScene();
         refreshPictures();
         scheduleMinute();
@@ -213,6 +232,12 @@ public final class CinematicView extends View {
 
     public CinematicView(Context c,LibraryStore store,Actions listener){
         super(c);library=store;actions=listener;posters=new PosterLoader(store);world=new WorldStore(c);
+        presentation=new TvPresentation(c);
+        applyPresentation();
+        for(int icon:new int[]{R.drawable.tv_play,R.drawable.tv_picture,R.drawable.tv_save,
+            R.drawable.tv_remove,R.drawable.tv_pause,R.drawable.tv_back}){
+            icons.put(icon,c.getDrawable(icon).mutate());
+        }
         visible.addAll(store.scenes);
         accessibility=new ExploreByTouchHelper(this){
             @Override protected int getVirtualViewAt(float x,float y){
@@ -231,9 +256,12 @@ public final class CinematicView extends View {
                     return;
                 }
                 node.setContentDescription(hit.title);
-                node.setBoundsInParent(new Rect((int)(hit.bounds.left*getWidth()/1920),
-                    (int)(hit.bounds.top*getHeight()/1080),(int)(hit.bounds.right*getWidth()/1920),
-                    (int)(hit.bounds.bottom*getHeight()/1080)));
+                float left=rtl?1920-hit.bounds.right:hit.bounds.left;
+                float right=rtl?1920-hit.bounds.left:hit.bounds.right;
+                node.setBoundsInParent(new Rect((int)((SAFE_X+left*SAFE_SCALE)*getWidth()/1920),
+                    (int)((SAFE_Y+hit.bounds.top*SAFE_SCALE)*getHeight()/1080),
+                    (int)((SAFE_X+right*SAFE_SCALE)*getWidth()/1920),
+                    (int)((SAFE_Y+hit.bounds.bottom*SAFE_SCALE)*getHeight()/1080)));
                 node.setClassName(hit.area==INFO?"android.widget.TextView":"android.widget.Button");
                 node.setSelected(isFocused(hit));
                 node.setClickable(hit.area!=INFO);
@@ -250,6 +278,62 @@ public final class CinematicView extends View {
         ViewCompat.setAccessibilityDelegate(this,accessibility);
         setFocusable(true);setFocusableInTouchMode(true);
     }
+    void applyPresentation(){
+        language=presentation.language();
+        textScale=presentation.scale();
+        rtl=presentation.rtl();
+        nightTheme=presentation.oled();
+        autoDim=presentation.autoDim();
+        fitted.evictAll();
+        arabicLayouts.evictAll();
+        accessibilityDirty=true;
+        updateDimming();
+        invalidate();
+    }
+
+    private void updateDimming(){
+        dimmed=autoDim&&(LocalTime.now().getHour()>=20||LocalTime.now().getHour()<6);
+    }
+
+    void setConnected(boolean value){
+        if(connected==value)return;
+        connected=value;
+        if(connected&&!offlineOnly&&focus==OFFLINE)focus=HERO;
+        accessibilityDirty=true;
+        invalidate();
+    }
+
+    void showNotice(String value){
+        notice=value;
+        removeCallbacks(clearNotice);
+        postDelayed(clearNotice,6500);
+        invalidate();
+    }
+
+    private boolean showOfflineShortcut(){return !connected||offlineOnly;}
+
+    void toggleOffline(){
+        Scene scene=selected();
+        offlineOnly=!offlineOnly;
+        restoreSelection(selectedCategory(),scene==null?"":scene.id);
+        setFocusArea(selected()==null?HEADER:STRIP);
+    }
+
+    private String choose(String en,String ar){
+        if(language==TvPresentation.ARABIC)return ar;
+        if(language==TvPresentation.BILINGUAL&&!en.equals(ar))return en+" / "+ar;
+        return en;
+    }
+
+    private String sceneTitle(Scene scene){
+        return rtl&&!scene.arabic.isEmpty()?scene.arabic:scene.title;
+    }
+
+    private String categoryLabel(String category){
+        String english=category.length()>1?category.charAt(0)+category.substring(1).toLowerCase(Locale.ROOT):category;
+        return choose(english,WorldStore.categoryName(category));
+    }
+
     public Scene selected(){return visible.isEmpty()?null:visible.get(Math.max(0,Math.min(index,visible.size()-1)));}
     String selectedCategory(){return SceneCatalog.CATEGORIES[categoryIndex];}
     void setSummary(GalleryStore.Summary summary,String status){
@@ -293,7 +377,10 @@ public final class CinematicView extends View {
         closePictures();
         categoryIndex=category;
         headerIndex=category;
-        visible.clear();visible.addAll(library.category(SceneCatalog.CATEGORIES[categoryIndex]));
+        visible.clear();
+        for(Scene scene:library.category(SceneCatalog.CATEGORIES[categoryIndex])){
+            if(!offlineOnly||scene.isOffline())visible.add(scene);
+        }
         index=0;
         finishStripSlide();
     }
@@ -310,11 +397,13 @@ public final class CinematicView extends View {
         if(animate&&previous/5!=target/5)animateStrip(target>previous?1:-1);
         if(pictureStore!=null){
             photoIndex=target;
+            animateFocus();
             accessibilityDirty=true;
             invalidate();
             return;
         }
         index=target;
+        animateFocus();
         selectionUpdated();
         actions.categoryChanged(firstToResolve());
         Scene scene=selected();
@@ -401,9 +490,19 @@ public final class CinematicView extends View {
     @Override protected void onDraw(Canvas raw){
         super.onDraw(raw);
         float sx=getWidth()/1920f,sy=getHeight()/1080f;
-        raw.save();raw.scale(sx,sy);
+        raw.save();
+        raw.scale(sx,sy);
         regions.clear();
-        if(background!=null){p.setColor(Color.WHITE);p.setShader(null);raw.drawBitmap(background,null,backgroundBounds,p);}
+        Bitmap layer=backdrop==null?background:backdrop;
+        raw.drawColor(nightTheme?Color.BLACK:0xff06131c);
+        if(layer!=null&&!nightTheme){
+            p.setColor(Color.WHITE);
+            p.setShader(null);
+            raw.drawBitmap(layer,null,backgroundBounds,p);
+        }
+        raw.translate(SAFE_X,SAFE_Y);
+        raw.scale(SAFE_SCALE,SAFE_SCALE);
+        if(rtl){raw.translate(1920,0);raw.scale(-1,1);}
         drawRail(raw);
         drawHeader(raw);
         Scene s=selected();
@@ -411,11 +510,16 @@ public final class CinematicView extends View {
             if(pictureStore!=null){drawPictureHero(raw,s);drawPictureControls(raw,s);}
             else {drawHero(raw,s);drawDetails(raw,s);}
         }
-        if(s==null)label(raw,"Use + PLACE or favourite a destination in OPTIONS to build My World.",240,450,28,CREAM,medium,false);
+        if(s==null)label(raw,offlineOnly?
+            choose("No saved destinations in this category","لا توجد وجهات محفوظة في هذا التصنيف"):
+            choose("Add a place or favourite a destination to build My World","أضف مكانًا أو وجهة مفضلة لبناء عالمي"),
+            240,450,28,CREAM,medium,false);
+        if(showOfflineShortcut())drawOfflineShortcut(raw,s!=null);
         if(pictureStore!=null)drawPictureStrip(raw);
         else drawStrip(raw);
         drawFooter(raw);
         raw.restore();
+        if(dimmed)raw.drawColor(0x38000000);
         if(accessibilityDirty){
             accessibilityDirty=false;
             accessibility.invalidateRoot();
@@ -445,7 +549,7 @@ public final class CinematicView extends View {
     }
     private void drawHeader(Canvas c){
         label(c,"ALRADHY",232,66,36,GOLD,medium,false);
-        label(c,"WORLD WINDOW",232,114,51,CREAM,heading,false);
+        label(c,rtl?"نافذة العالم":"WORLD WINDOW",232,114,51*100f/textScale,CREAM,heading,false);
 
 
         for(int i=0;i<=TOOLS_CHIP;i++){
@@ -457,7 +561,11 @@ public final class CinematicView extends View {
             if(focused)outline(c,x-3,54,CHIP_W+6,63,18,GOLD,3.5f);
             else if(current)outline(c,x,57,CHIP_W,57,16,GOLD,2);
             String title=ambientChip?"AMBIENT":i==ADD_CHIP?"+ PLACE":i==TOOLS_CHIP?"OPTIONS":SceneCatalog.CATEGORIES[i];
-            label(c,title,x+CHIP_W/2f,94,18,current||ambientChip?CREAM:PALE,medium,true);
+            int colour=current||ambientChip?CREAM:PALE;
+            if(language==TvPresentation.BILINGUAL){
+                label(c,fit(title,16,115),x+CHIP_W/2f,80,16,colour,medium,true);
+                label(c,fit(HEADER_AR[i],16,115),x+CHIP_W/2f,106,16,colour,medium,true);
+            }else label(c,fit(rtl?HEADER_AR[i]:title,19,115),x+CHIP_W/2f,94,19,colour,medium,true);
             hit(HEADER_ID+i,HEADER,i,x,57,CHIP_W,57,title+" / "+HEADER_AR[i]);
         }
         rounded(c,224,132,1650,1,0,0x66789598);
@@ -465,8 +573,11 @@ public final class CinematicView extends View {
     private void drawHero(Canvas c,Scene s){
         MediaStatus media=mediaStates.get(s.id);
         Bitmap bitmap=posters.peek(s,media!=null&&media.offline,1120,560,true,posterReady);
-        if(bitmap!=null)tile(c,bitmap,222,157,1118,558);
-        else {
+        if(bitmap!=null)updateHero(bitmap);
+        if(heroTile!=null){
+            if(priorHero!=null&&fadeFraction<1f)tile(c,priorHero,222,157,1118,558);
+            tile(c,heroTile,222,157,1118,558,Math.round(fadeFraction*255));
+        }else {
             p.setShader(HERO_EMPTY);
             c.drawRoundRect(222,157,1340,715,25,25,p);p.setShader(null);
             drawGlobe(c,840,410);
@@ -477,12 +588,13 @@ public final class CinematicView extends View {
             p.setShader(null);
         }
         boolean offline=media!=null&&media.offline;
-        pill(c,255,194,offline?"● OFFLINE COLLECTION":s.mime.startsWith("video/")?"▶ CINEMATIC FOOTAGE":"◈ WORLD GALLERY",
-             offline?0xff408e81:0xaa162e3b);
-        String title=fit(s.title,76,950);
+        pill(c,255,194,offline?choose("OFFLINE COLLECTION","المجموعة المحفوظة"):
+            s.mime.startsWith("video/")?choose("CINEMATIC FOOTAGE","مشاهد سينمائية"):choose("WORLD GALLERY","معرض العالم"),
+            offline?0xff408e81:0xaa162e3b);
+        String title=fit(sceneTitle(s),76,950);
         label(c,title,269,567,Math.min(76,title.length()>20?62:76),CREAM,heading,false);
-        label(c,s.arabic,274,628,37,0xffe9c891,medium,false);
-        label(c,WorldStore.categoryName(s.category),275,676,25,0xffd5e5e5,heading,false);
+        if(language==TvPresentation.BILINGUAL)label(c,fit(s.arabic,37,950),274,628,37,0xffe9c891,medium,false);
+        label(c,categoryLabel(s.category),275,676,25,0xffd5e5e5,heading,false);
         outline(c,222,157,1118,558,25,focus==HERO?GOLD:0x44d2a66b,focus==HERO?4f:1.8f);
         hit(HERO_ID,HERO,0,222,157,1118,558,s.title+" / "+s.arabic+" · Explore / استكشاف");
     }
@@ -517,8 +629,8 @@ public final class CinematicView extends View {
     private void drawPictureControls(Canvas c,Scene scene){
         rounded(c,1360,157,516,558,26,0xdd102b35);
         outline(c,1360,157,516,558,26,0x6669979b,1.8f);
-        label(c,"PICTURES",1402,215,27,GOLD,medium,false);
-        label(c,fit(scene.title,42,430),1402,313,42,CREAM,heading,false);
+        label(c,choose("PICTURES","الصور"),1402,215,27,GOLD,medium,false);
+        label(c,fit(sceneTitle(scene),42,430),1402,313,42,CREAM,heading,false);
         label(c,photos.isEmpty()?"لم تُحفظ صور بعد":photos.size()+" صورة محفوظة • جاهزة للعرض",1404,371,23,PALE,medium,false);
         boolean running=savingPictures;
         action(c,0,1404,430,"←    BACK TO DESTINATIONS",false);
@@ -529,7 +641,7 @@ public final class CinematicView extends View {
             1408,703,18,0xffb9ccd0,medium,false);
     }
     private void drawPictureStrip(Canvas c){
-        label(c,"OFFLINE PICTURES",229,759,26,GOLD,medium,false);
+        label(c,choose("OFFLINE PICTURES","الصور المحفوظة"),229,759,26,GOLD,medium,false);
         if(photos.isEmpty())return;
         label(c,"OK  FULL SCREEN     "+(photoIndex+1)+" / "+photos.size()+"     ◀  ▶",1865,757,21,PALE,medium,false,true);
         int start=photoIndex/5*5;
@@ -553,12 +665,13 @@ public final class CinematicView extends View {
         SceneDetails data=details!=null&&details.scene==s?details:null;
         MediaStatus media=mediaStates.get(s.id);
         boolean offline=media!=null&&media.offline;
-        label(c,data!=null&&data.favourite?"♥  MY WORLD":"A WINDOW TO WONDER",1401,207,21,GOLD,medium,false);
+        label(c,data!=null&&data.favourite?choose("MY WORLD","عالمي"):choose("DESTINATION","الوجهة"),1401,207,21,GOLD,medium,false);
         label(c,positionLabel,1815,207,22,PALE,medium,true);
-        label(c,data==null?"":data.sun,1402,277,20,0xff9bb7bd,medium,false);
-        label(c,fit(s.title,52,436),1402,344,52,CREAM,heading,false);
+        if(data!=null)label(c,fit(language==TvPresentation.ENGLISH?data.sunEn:data.sunAr,20,430),
+            1402,277,20,0xff9bb7bd,medium,false);
+        label(c,fit(sceneTitle(s),52,436),1402,344,52,CREAM,heading,false);
         label(c,data==null?"--:--":data.clock,1404,414,48,GOLD,medium,false);
-        if(data!=null)label(c,fit("LOCAL TIME • "+data.zone.replace('_',' '),20,265),1560,410,20,PALE,medium,false);
+        if(data!=null)label(c,fit(choose("LOCAL TIME","الوقت المحلي")+" • "+data.zone.replace('_',' '),20,265),1560,410,20,PALE,medium,false);
         action(c,0,1404,430,"▶    EXPLORE NOW",false);
         int saved=pictures.count(s);
         action(c,1,1404,495,saved>0?"▧    PICTURES  •  "+saved+" SAVED":"▧    PICTURES",false);
@@ -572,13 +685,94 @@ public final class CinematicView extends View {
         int fill=warm?0xffa87b42:0xff254a58;
         rounded(c,x,y,429,57,14,fill);
         if(focus==BUTTONS&&buttonIndex==n)outline(c,x-3,y-3,435,63,15,GOLD,4);
-        label(c,name,x+25,y+37,23,warm?0xff0c1a1f:CREAM,medium,false);
-        hit(ACTION_ID+n,BUTTONS,n,x,y,429,57,name+" / "+(pictureStore==null?ACTION_AR[n]:GALLERY_AR[n]));
+        int separator=name.indexOf("    ");
+        String copy=separator<0?name:name.substring(separator+4);
+        String arabic=pictureStore==null?ACTION_AR[n]:GALLERY_AR[n];
+        if(copy.contains("PAUSE"))arabic="إيقاف مؤقت";
+        else if(copy.contains("RESUME"))arabic="استئناف التنزيلات";
+        else if(copy.contains("DOWNLOAD ALL"))arabic=pictureStore==null?"تنزيل المجموعة":"تنزيل كل الصور";
+        int icon=n==0?R.drawable.tv_play:n==1?R.drawable.tv_picture:R.drawable.tv_save;
+        if(name.startsWith("←"))icon=R.drawable.tv_back;
+        else if(name.startsWith("×"))icon=R.drawable.tv_remove;
+        else if(name.startsWith("Ⅱ"))icon=R.drawable.tv_pause;
+        else if(name.startsWith("▶"))icon=R.drawable.tv_play;
+        int color=warm?0xff0c1a1f:CREAM;
+        drawIcon(c,icon,x+17,y+16,25,color);
+        if(language==TvPresentation.BILINGUAL&&!copy.equals(arabic)){
+            label(c,fit(copy,16,365),x+54,y+23,16,color,medium,false);
+            label(c,fit(arabic,16,365),x+54,y+48,16,color,medium,false);
+        }else label(c,fit(rtl?arabic:copy,23,365),x+54,y+37,23,color,medium,false);
+        hit(ACTION_ID+n,BUTTONS,n,x,y,429,57,choose(copy,arabic));
+    }
+
+    private void drawIcon(Canvas canvas,int id,int x,int y,int size,int color){
+        Drawable icon=icons.get(id);
+        icon.setTint(color);
+        icon.setBounds(x,y,x+size,y+size);
+        if(rtl&&id!=R.drawable.tv_back){
+            canvas.save();
+            canvas.scale(-1,1,x+size/2f,0);
+            icon.draw(canvas);
+            canvas.restore();
+        }else icon.draw(canvas);
+    }
+
+    private void drawOfflineShortcut(Canvas canvas,boolean hasScene){
+        int x=hasScene?945:235,y=hasScene?194:495;
+        String title=offlineOnly?choose("SHOW ALL","عرض الكل"):choose("OFFLINE · SHOW SAVED","غير متصل · المحفوظة");
+        rounded(canvas,x,y,365,46,14,0xff203d46);
+        if(focus==OFFLINE)outline(canvas,x-2,y-2,369,50,15,GOLD,4f);
+        label(canvas,fit(title,19,340),x+182,y+29,19,CREAM,medium,true);
+        hit(60,OFFLINE,0,x,y,365,46,title);
+    }
+
+    private void animateFocus(){
+        if(cardFocus!=null)cardFocus.cancel();
+        cardFocus=ValueAnimator.ofFloat(1f,1.06f);
+        cardFocus.setDuration(140);
+        cardFocus.addUpdateListener(animation->{
+            cardScale=(float)animation.getAnimatedValue();
+            invalidate();
+        });
+        cardFocus.start();
+    }
+
+    private void updateHero(Bitmap next){
+        if(heroTile==next)return;
+        if(heroFade!=null)heroFade.cancel();
+        priorHero=heroTile;
+        heroTile=next;
+        if(!nightTheme)buildBackdrop(next);
+        if(priorHero==null){fadeFraction=1f;return;}
+        heroFade=ValueAnimator.ofFloat(0f,1f);
+        heroFade.setDuration(220);
+        heroFade.addUpdateListener(animation->{
+            fadeFraction=(float)animation.getAnimatedValue();
+            if(fadeFraction>=1f)priorHero=null;
+            invalidate();
+        });
+        heroFade.start();
+    }
+
+    private void buildBackdrop(Bitmap photo){
+        int sample=photo.getPixel(photo.getWidth()*2/3,photo.getHeight()/3);
+        int accent=Color.rgb((Color.red(sample)+22)/3,(Color.green(sample)+55)/3,(Color.blue(sample)+63)/3);
+        Bitmap texture=Bitmap.createBitmap(240,135,Bitmap.Config.RGB_565);
+        Canvas canvas=new Canvas(texture);
+        Paint paint=new Paint(Paint.FILTER_BITMAP_FLAG);
+        paint.setShader(new RadialGradient(157,49,190,accent,0xff07131c,Shader.TileMode.CLAMP));
+        canvas.drawRect(0,0,240,135,paint);
+        paint.setShader(null);
+        Bitmap small=Bitmap.createScaledBitmap(photo,15,8,true);
+        paint.setAlpha(35);
+        canvas.drawBitmap(small,null,new Rect(0,0,240,135),paint);
+        if(small!=photo)small.recycle();
+        backdrop=texture;
     }
     private void drawStrip(Canvas c){
-        label(c,"EXPLORE THE COLLECTION",229,759,26,GOLD,medium,false);
+        label(c,choose("EXPLORE THE COLLECTION","استكشف المجموعة"),229,759,26,GOLD,medium,false);
         int page=index/5;
-        if(!visible.isEmpty())label(c,"PAGE "+(page+1)+" / "+((visible.size()+4)/5),1865,757,20,PALE,medium,false,true);
+        if(!visible.isEmpty())label(c,choose("PAGE","صفحة")+" "+(page+1)+" / "+((visible.size()+4)/5),1865,757,20,PALE,medium,false,true);
         int start=page*5;
         c.save();
         c.clipRect(221,780,1865,1002);
@@ -589,14 +783,17 @@ public final class CinematicView extends View {
             MediaStatus media=mediaStates.get(s.id);
             boolean offline=media!=null&&media.offline;
             Bitmap bmp=posters.peek(s,offline,320,213,true,posterReady);
-            if(bmp!=null)tile(c,bmp,x,y,308,205);
+            boolean focused=j==index&&focus==STRIP;
+            c.save();
+            if(focused)c.scale(cardScale,cardScale,x+154,891.5f);
+            if(bmp!=null)tile(c,bmp,x,y,308,205,focused||j==index?255:204);
             else{
                 cardShade(c,CARD_EMPTY,x,y);
                 p.setStyle(Paint.Style.STROKE);p.setColor(0x447ed4d8);p.setStrokeWidth(2);
                 c.drawCircle(x+154,y+80,46,p);p.setStyle(Paint.Style.FILL);
                 cardShade(c,CARD_BOTTOM,x,y);
             }
-            label(c,fit(s.title,29,280),x+16,y+165,29,CREAM,medium,false);
+            label(c,fit(sceneTitle(s),29,280),x+16,y+165,29,CREAM,medium,false);
             label(c,media!=null&&media.photo?"● PHOTO SAVED":offline?"● SAVED":s.mime.startsWith("video/")?"▶ VIDEO":"◇ "+s.category,
                 x+17,y+188,15,offline?0xff8edac5:GOLD,medium,false);
             int pack=pictures.count(s);
@@ -609,7 +806,10 @@ public final class CinematicView extends View {
             }
             if(j==index)outline(c,x-3,y-3,314,211,17,
                 focus==STRIP?GOLD:0xffa5bebb,focus==STRIP?4.3f:2.5f);
-            hit(CARD_ID+j,STRIP,j,x,y,308,205,s.title+" / "+s.arabic);
+            c.restore();
+            float grow=focused?cardScale:1f;
+            float width=308*grow,height=205*grow;
+            hit(CARD_ID+j,STRIP,j,x+(308-width)/2,y+(205-height)/2,width,height,choose(s.title,s.arabic));
         }
         c.restore();
     }
@@ -623,7 +823,7 @@ public final class CinematicView extends View {
     }
     private void drawFooter(Canvas c){
         rounded(c,227,1015,1640,2,0,0x665c878a);
-        label(c,footer,230,1052,19,PALE,medium,false);
+        label(c,fit(footer,19,905),230,1052,19,PALE,medium,false);
         if(!footer.isEmpty())hit(FOOTER_ID,INFO,0,230,1024,800,33,footer);
         boolean pictureStatus=savingPictures||pictureStore!=null&&!downloading;
         String progress=pictureStatus?pictureProgress:videoProgress;
@@ -633,21 +833,25 @@ public final class CinematicView extends View {
         }else if(pictureStatus?pictureInterrupted:videoInterrupted){
             progress="Download interrupted • resume when ready";
         }
-        label(c,fit(progress,20,850),1865,1051,20,GOLD,medium,false,true);
+        String status=notice.isEmpty()?progress:notice;
+        if(!status.isEmpty()){
+            rounded(c,1150,1022,716,42,15,0xee17343f);
+            label(c,fit(status,19,670),1844,1050,19,GOLD,medium,false,true);
+        }
     }
     private String fit(String value,int size,int width){
         String key=size+":"+width+":"+value;
         String result=fitted.get(key);
         if(result==null){
             textPaint.setTypeface(medium);
-            textPaint.setTextSize(size);
+            textPaint.setTextSize(scaled(size));
             result=TextUtils.ellipsize(value,textPaint,width,TextUtils.TruncateAt.END).toString();
             fitted.put(key,result);
         }
         return result;
     }
     private void pill(Canvas c,int x,int y,String t,int color){
-        p.setTypeface(medium);p.setTextSize(19);
+        p.setTypeface(medium);p.setTextSize(scaled(19));
         int w=(int)p.measureText(t)+37;
         rounded(c,x,y,w,43,18,color);
         label(c,t,x+18,y+28,19,CREAM,medium,false);
@@ -662,22 +866,74 @@ public final class CinematicView extends View {
         p.setShader(null);p.setColor(color);p.setStrokeWidth(thick);p.setStyle(Paint.Style.STROKE);
         c.drawRoundRect(x,y,x+w,y+h,radius,radius,p);p.setStyle(Paint.Style.FILL);
     }
-    private void label(Canvas c,String text,float x,float baseline,float size,int color,Typeface font,boolean center){
-        p.setShader(null);p.setColor(color);p.setTypeface(font);p.setTextSize(size);
-        p.setTextAlign(center?Paint.Align.CENTER:Paint.Align.LEFT);
-        c.drawText(text,x,baseline,p);p.setTextAlign(Paint.Align.LEFT);
+    private float scaled(float size){return Math.max(size>=22?24:20,size)*textScale/100f;}
+
+    private void label(Canvas canvas,String text,float x,float baseline,float size,int color,Typeface font,boolean center){
+        styledText(canvas,text,x,baseline,size,color,font,center?Paint.Align.CENTER:Paint.Align.LEFT);
     }
-    private void label(Canvas c,String text,float right,float baseline,float size,int color,Typeface font,boolean center,boolean alignRight){
-        p.setShader(null);p.setColor(color);p.setTypeface(font);p.setTextSize(size);
-        p.setTextAlign(Paint.Align.RIGHT);
-        c.drawText(text,right,baseline,p);p.setTextAlign(Paint.Align.LEFT);
+
+    private void label(Canvas canvas,String text,float x,float baseline,float size,int color,Typeface font,boolean center,boolean alignRight){
+        styledText(canvas,text,x,baseline,size,color,font,Paint.Align.RIGHT);
     }
+
+    private void styledText(Canvas canvas,String text,float x,float baseline,float size,int color,Typeface font,Paint.Align align){
+        if(text.isEmpty())return;
+        size=scaled(size);
+        Paint.Align physical=align==Paint.Align.CENTER?align:rtl?
+            (align==Paint.Align.LEFT?Paint.Align.RIGHT:Paint.Align.LEFT):align;
+        if(rtl){canvas.save();canvas.scale(-1,1,x,0);}
+        if(hasArabic(text)){
+            String key=size+":"+color+":"+font.hashCode()+":"+text;
+            StaticLayout layout=arabicLayouts.get(key);
+            if(layout==null){
+                TextPaint paint=new TextPaint(Paint.ANTI_ALIAS_FLAG);
+                paint.setColor(color);
+                paint.setTypeface(font);
+                paint.setTextSize(size);
+                int width=Math.max(1,(int)Math.ceil(Layout.getDesiredWidth(text,paint))+2);
+                layout=StaticLayout.Builder.obtain(text,0,text.length(),paint,width)
+                    .setIncludePad(false).setMaxLines(1)
+                    .setTextDirection(rtl?TextDirectionHeuristics.FIRSTSTRONG_RTL:TextDirectionHeuristics.FIRSTSTRONG_LTR)
+                    .build();
+                arabicLayouts.put(key,layout);
+            }
+            float start=x-(physical==Paint.Align.RIGHT?layout.getWidth():
+                physical==Paint.Align.CENTER?layout.getWidth()/2f:0);
+            canvas.save();
+            canvas.translate(start,baseline-layout.getLineBaseline(0));
+            layout.draw(canvas);
+            canvas.restore();
+        }else{
+            p.setShader(null);
+            p.setColor(color);
+            p.setTypeface(font);
+            p.setTextSize(size);
+            p.setTextAlign(physical);
+            canvas.drawText(text,x,baseline,p);
+            p.setTextAlign(Paint.Align.LEFT);
+        }
+        if(rtl)canvas.restore();
+    }
+
+    private boolean hasArabic(String text){
+        for(int i=0;i<text.length();i++)if(text.charAt(i)>=0x0600&&text.charAt(i)<=0x06ff)return true;
+        return false;
+    }
+
     private final RectF tileBounds=new RectF();
     private void tile(Canvas canvas,Bitmap bitmap,int x,int y,int width,int height){
+        tile(canvas,bitmap,x,y,width,height,255);
+    }
+
+    private void tile(Canvas canvas,Bitmap bitmap,int x,int y,int width,int height,int alpha){
         tileBounds.set(x,y,x+width,y+height);
         p.setColor(Color.WHITE);
+        p.setAlpha(alpha);
         p.setShader(null);
+        if(rtl){canvas.save();canvas.scale(-1,1,x+width/2f,0);}
         canvas.drawBitmap(bitmap,null,tileBounds,p);
+        if(rtl)canvas.restore();
+        p.setAlpha(255);
     }
     private void image(Canvas canvas,Bitmap bitmap,float x,float y,float width,float height,float radius){
         BitmapShader shader=shaders.get(bitmap);
@@ -691,7 +947,9 @@ public final class CinematicView extends View {
         shader.setLocalMatrix(imageMatrix);
         p.setColor(Color.WHITE);
         p.setShader(shader);
+        if(rtl){canvas.save();canvas.scale(-1,1,x+width/2f,0);}
         canvas.drawRoundRect(x,y,x+width,y+height,radius,radius,p);
+        if(rtl)canvas.restore();
         p.setShader(null);
     }
     private void hit(int id,int area,int position,float x,float y,float width,float height,String title){
@@ -701,7 +959,9 @@ public final class CinematicView extends View {
 
     private HitRegion hitAt(float x,float y){
         if(getWidth()==0||getHeight()==0)return null;
-        float localX=x*1920/getWidth(),localY=y*1080/getHeight();
+        float localX=(x*1920/getWidth()-SAFE_X)/SAFE_SCALE;
+        float localY=(y*1080/getHeight()-SAFE_Y)/SAFE_SCALE;
+        if(rtl)localX=1920-localX;
         for(HitRegion region:regions)if(region.bounds.contains(localX,localY))return region;
         return null;
     }
@@ -716,7 +976,7 @@ public final class CinematicView extends View {
         if(focus==HEADER)return headerIndex==hit.position;
         if(focus==BUTTONS)return buttonIndex==hit.position;
         if(focus==STRIP)return (pictureStore==null?index:photoIndex)==hit.position;
-        return focus==HERO;
+        return focus==HERO||focus==OFFLINE;
     }
 
     private void focusRegion(HitRegion region){
@@ -728,6 +988,7 @@ public final class CinematicView extends View {
     }
 
     private void setFocusArea(int area){
+        if(focus!=STRIP&&area==STRIP)animateFocus();
         focus=area;
         accessibilityDirty=true;
         if(!awaitingSelection)invalidate();
@@ -754,6 +1015,7 @@ public final class CinematicView extends View {
     private void spatial(int key,int repeat){
         if(key==KeyEvent.KEYCODE_DPAD_LEFT||key==KeyEvent.KEYCODE_DPAD_RIGHT){
             int step=key==KeyEvent.KEYCODE_DPAD_LEFT?-1:1;
+            if(rtl)step=-step;
             if(focus==HEADER){
                 headerIndex=Math.floorMod(headerIndex+step,TOOLS_CHIP+1);
                 setFocusArea(HEADER);
@@ -764,7 +1026,13 @@ public final class CinematicView extends View {
         }
         if(key==KeyEvent.KEYCODE_DPAD_UP){
             if(focus==HEADER)return;
-            if(selected()==null){focusHeader(CHIP_X+categoryIndex*CHIP_STEP+CHIP_W/2);return;}
+            if(focus==OFFLINE){focusHeader(1120);return;}
+            if(focus==HERO&&showOfflineShortcut()){setFocusArea(OFFLINE);return;}
+            if(selected()==null){
+                if(showOfflineShortcut())setFocusArea(OFFLINE);
+                else focusHeader(CHIP_X+categoryIndex*CHIP_STEP+CHIP_W/2);
+                return;
+            }
             if(focus==HERO){focusHeader(780);return;}
             if(focus==BUTTONS){
                 if(buttonIndex==0)focusHeader(1600);
@@ -777,6 +1045,8 @@ public final class CinematicView extends View {
             }else setFocusArea(HERO);
             return;
         }
+        if(focus==OFFLINE){setFocusArea(selected()==null?STRIP:HERO);return;}
+        if(focus==HEADER&&selected()==null&&showOfflineShortcut()){setFocusArea(OFFLINE);return;}
         if(focus==HEADER&&selected()!=null){
             if(CHIP_X+CHIP_STEP*headerIndex>1340){
                 buttonIndex=0;
@@ -826,6 +1096,7 @@ public final class CinematicView extends View {
     }
 
     private void activate(){
+        if(focus==OFFLINE){toggleOffline();return;}
         if(focus==HEADER){
             if(headerIndex==AMBIENT_CHIP){actions.ambient(null,0);return;}
             if(headerIndex==ADD_CHIP){actions.addPlace();return;}
@@ -885,7 +1156,8 @@ public final class CinematicView extends View {
             if(suppressPointerClick){suppressPointerClick=false;return true;}
             if(Math.abs(event.getX()-downX)>75*getWidth()/1920f){
                 setFocusArea(STRIP);
-                move(event.getX()<downX?1:-1);
+                int step=event.getX()<downX?1:-1;
+                move(rtl?-step:step);
                 return true;
             }
             if(Math.abs(event.getY()-downY)>75*getHeight()/1080f)return true;
@@ -918,6 +1190,7 @@ public final class CinematicView extends View {
             float delta=horizontal==0?vertical:horizontal;
             if(delta==0)return true;
             int direction=horizontal!=0?(horizontal>0?1:-1):(vertical>0?-1:1);
+            if(rtl&&horizontal!=0)direction=-direction;
             HitRegion target=hitAt(event.getX(),event.getY());
             if(horizontal==0&&target!=null&&target.area==HEADER){
                 int chip=Math.floorMod(headerIndex+direction,SceneCatalog.CATEGORIES.length);
@@ -938,6 +1211,9 @@ public final class CinematicView extends View {
     void close(){
         pauseUpdates();
         finishStripSlide();
+        if(heroFade!=null)heroFade.cancel();
+        if(cardFocus!=null)cardFocus.cancel();
+        removeCallbacks(clearNotice);
         closed=true;
         removeCallbacks(updateScene);
         removeCallbacks(reloadPictures);

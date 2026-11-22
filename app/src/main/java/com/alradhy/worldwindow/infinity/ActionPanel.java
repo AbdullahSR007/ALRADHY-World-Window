@@ -24,15 +24,18 @@ final class ActionPanel {
     private static final int CREAM=0xfff5f4e8;
     private final Context context;
     private final Dialog dialog;
+    private final TvPresentation presentation;
     private final LinearLayout content;
     private View first;
 
     ActionPanel(Context context,String title){
         this.context=context;
+        presentation=new TvPresentation(context);
         dialog=new Dialog(context);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         LinearLayout panel=new LinearLayout(context);
         panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setLayoutDirection(presentation.rtl()?View.LAYOUT_DIRECTION_RTL:View.LAYOUT_DIRECTION_LTR);
         panel.setBackgroundColor(0xff102831);
         panel.setPadding(dp(24),dp(24),dp(24),dp(20));
         TextView heading=text(title,26,CREAM);
@@ -57,11 +60,17 @@ final class ActionPanel {
         content.addView(label,new LinearLayout.LayoutParams(-1,-2));
     }
 
+    void body(String value){
+        TextView text=text(value,18,CREAM);
+        text.setPadding(dp(12),dp(6),dp(12),dp(10));
+        content.addView(text,new LinearLayout.LayoutParams(-1,-2));
+    }
+
     void action(String title,Runnable command){
         TextView row=text(title,19,CREAM);
         row.setMinHeight(dp(48));
         row.setPadding(dp(14),dp(9),dp(14),dp(9));
-        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setGravity(Gravity.CENTER_VERTICAL|Gravity.START);
         row.setFocusable(true);
         row.setClickable(true);
         row.setPointerIcon(PointerIcon.getSystemIcon(context,PointerIcon.TYPE_HAND));
@@ -97,7 +106,7 @@ final class ActionPanel {
     private TextView text(String title,int size,int color){
         TextView view=new TextView(context);
         view.setText(title);
-        view.setTextSize(size);
+        view.setTextSize(size*presentation.scale()/100f);
         view.setTextColor(ColorStateList.valueOf(color));
         view.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
         return view;

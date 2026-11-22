@@ -16,6 +16,7 @@ public final class AmbientActivity extends Activity {
     private QuietPointer pointer;
     private float downX;
 
+    @Override protected void attachBaseContext(android.content.Context base){super.attachBaseContext(TvPresentation.localized(base));}
     @Override public void onCreate(Bundle state){
         super.onCreate(state);
         getWindow().getDecorView().setSystemUiVisibility(

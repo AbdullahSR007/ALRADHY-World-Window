@@ -13,6 +13,16 @@ import java.util.concurrent.*;
 /** Launcher owns only UI and lightweight discovery; the service owns downloads. */
 public final class MainActivity extends Activity implements CinematicView.Actions {
     private LibraryStore library;
+    private TvPresentation presentation;
+    private android.net.ConnectivityManager network;
+    private final android.net.ConnectivityManager.NetworkCallback networkChanges=
+        new android.net.ConnectivityManager.NetworkCallback(){
+            @Override public void onCapabilitiesChanged(android.net.Network link,android.net.NetworkCapabilities capabilities){
+                runOnUiThread(MainActivity.this::updateConnectivity);
+            }
+            @Override public void onLost(android.net.Network link){runOnUiThread(MainActivity.this::updateConnectivity);}
+        };
+    private boolean monitoringNetwork;
     private MediaResolver resolver;
     private CinematicView surface;
     private SharedPreferences browsing;
@@ -52,8 +62,20 @@ public final class MainActivity extends Activity implements CinematicView.Action
         handler.postDelayed(summaryChanged,350);
     }
 
+    @Override protected void attachBaseContext(Context base){super.attachBaseContext(TvPresentation.localized(base));}
+
+    private String tr(String english,String arabic){return presentation.choose(english,arabic);}
+
+    private void updateConnectivity(){
+        if(!resumed||network==null)return;
+        android.net.NetworkCapabilities capabilities=network.getNetworkCapabilities(network.getActiveNetwork());
+        surface.setConnected(capabilities!=null&&capabilities.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED));
+    }
+
     @Override public void onCreate(Bundle state){
         super.onCreate(state);
+        presentation=new TvPresentation(this);
+        network=getSystemService(android.net.ConnectivityManager.class);
         getWindow().getDecorView().setSystemUiVisibility(
             View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|
             View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_LAYOUT_STABLE|
@@ -106,9 +128,9 @@ public final class MainActivity extends Activity implements CinematicView.Action
         stats.execute(()->{
             try{
                 GalleryStore.Summary summary=GalleryStore.summarize(this,library.scenes);
-                String footer=library.scenes.size()+" DESTINATIONS   •   "+library.offlineCount()+
-                    " OFFLINE   •   "+summary.photos+" PHOTOS   •   "+
-                    library.human(library.offlineBytes()+summary.bytes)+" SAVED";
+                String footer=library.scenes.size()+" "+tr("DESTINATIONS","وجهة")+"   •   "+library.offlineCount()+
+                    " "+tr("OFFLINE","محفوظة")+"   •   "+summary.photos+" "+tr("PHOTOS","صورة")+"   •   "+
+                    library.human(library.offlineBytes()+summary.bytes);
                 handler.post(()->{if(resumed)surface.setSummary(summary,footer);});
             }finally{
                 handler.post(()->{
@@ -173,6 +195,7 @@ public final class MainActivity extends Activity implements CinematicView.Action
         });
     }
     private void message(String value){if(!isDestroyed())Toast.makeText(this,value,Toast.LENGTH_LONG).show();}
+    private void inlineError(String value){if(!isDestroyed())surface.showNotice(value);}
     @Override public void addPlace(){
         new AlertDialog.Builder(this).setTitle("اختر تصنيف المكان الجديد").setItems(WorldStore.CATEGORY_NAMES,(d,w)->searchPlace(WorldStore.PLACE_CATEGORIES[w])).setNegativeButton("إلغاء",null).show();
     }
@@ -195,7 +218,7 @@ public final class MainActivity extends Activity implements CinematicView.Action
                             for(int i=0;i<names.length;i++)names[i]=found.get(i).optString("title");
                             new AlertDialog.Builder(this).setTitle("Choose the correct place").setItems(names,(dialog,which)->preparePlace(found.get(which),category)).setNegativeButton("Cancel",null).show();
                         });
-                    }catch(Exception error){runOnUiThread(()->message("Search unavailable. Check your connection and try again."));}
+                    }catch(Exception error){runOnUiThread(()->inlineError(tr("Search unavailable. Check your connection.","البحث غير متاح. تحقق من الاتصال.")));}
                 });
             }).show();
     }
@@ -224,11 +247,11 @@ public final class MainActivity extends Activity implements CinematicView.Action
     @Override public void search(){
         android.widget.EditText input=new android.widget.EditText(this);
         input.setSingleLine(true);
-        input.setHint("Destination, country or category");
+        input.setHint(tr("Destination, country or category","وجهة أو دولة أو تصنيف"));
         input.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
-        AlertDialog dialog=new AlertDialog.Builder(this).setTitle("Search destinations")
-            .setView(input).setNegativeButton("Cancel",null)
-            .setPositiveButton("Search",(ignored,button)->showSearch(input.getText().toString())).create();
+        AlertDialog dialog=new AlertDialog.Builder(this).setTitle(tr("Search destinations","البحث في الوجهات"))
+            .setView(input).setNegativeButton(tr("Cancel","إلغاء"),null)
+            .setPositiveButton(tr("Search","بحث"),(ignored,button)->showSearch(input.getText().toString())).create();
         input.setOnEditorActionListener((view,action,event)->{
             if(action!=android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH)return false;
             dialog.dismiss();
@@ -243,7 +266,7 @@ public final class MainActivity extends Activity implements CinematicView.Action
     private void showSearch(String entered){
         String query=entered.trim().toLowerCase(Locale.ROOT);
         if(query.isEmpty())return;
-        ActionPanel panel=new ActionPanel(this,"Search results");
+        ActionPanel panel=new ActionPanel(this,tr("Search results","نتائج البحث"));
         for(Scene scene:library.scenes){
             String searchable=String.join(" ",scene.title,scene.arabic,scene.category,
                 WorldStore.categoryName(scene.category),scene.subtitle,scene.search).toLowerCase(Locale.ROOT);
@@ -253,51 +276,81 @@ public final class MainActivity extends Activity implements CinematicView.Action
                 sceneChanged(scene);
             });
         }
-        panel.action("Add a place",this::addPlace);
-        panel.action("Search again",this::search);
+        panel.action(tr("Add a place","إضافة مكان"),this::addPlace);
+        panel.action(tr("Search again","بحث جديد"),this::search);
         panel.show();
     }
 
     @Override public void tools(Scene scene,GalleryStore.Photo photo){
-        ActionPanel panel=new ActionPanel(this,"INFINITY options");
+        ActionPanel panel=new ActionPanel(this,tr("INFINITY options","خيارات إنفينيتي"));
         if(scene!=null){
-            panel.section(scene.title);
-            panel.action(world.favourite(scene)?"Remove destination from favourites":"Favourite this destination",()->{
+            panel.section(scene.arabic.isEmpty()?scene.title:tr(scene.title,scene.arabic));
+            panel.action(world.favourite(scene)?tr("Remove destination from favourites","إزالة الوجهة من المفضلة"):tr("Favourite this destination","حفظ الوجهة في المفضلة"),()->{
                 world.toggle(scene);
                 surface.restoreSelection(surface.selectedCategory(),scene.id);
                 surface.refreshScene();
             });
-            if(photo!=null)panel.action(world.photoFavourite(scene,photo.file)?"Remove photo from favourites":"Favourite this picture",()->{
+            if(photo!=null)panel.action(world.photoFavourite(scene,photo.file)?tr("Remove photo from favourites","إزالة الصورة من المفضلة"):tr("Favourite this picture","حفظ الصورة في المفضلة"),()->{
                 world.togglePhoto(scene,photo.file);
                 message("Picture favourite updated");
             });
-            panel.action("عن المكان • الوصف العربي ومواقيت الشمس",()->about(scene));
-            panel.action("Slideshow: this destination only",()->launchAmbient(scene,0));
-            if(world.isCustom(scene))panel.action("حذف هذا المكان المضاف",()->deletePlace(scene));
+            panel.action(tr("About this place and sun times","عن المكان ومواقيت الشمس"),()->about(scene));
+            panel.action(tr("Slideshow for this destination","عرض صور هذه الوجهة"),()->launchAmbient(scene,0));
+            if(world.isCustom(scene))panel.action(tr("Delete this custom place","حذف هذا المكان المضاف"),()->deletePlace(scene));
         }
-        panel.section("Downloads");
-        panel.action("Downloads and storage",this::downloadCenter);
+        panel.section(tr("Downloads","التنزيلات"));
+        panel.action(tr("Downloads and storage","التنزيلات والتخزين"),this::downloadCenter);
         panel.action("الاستكمال التلقائي عند تنزيل الكل: "+(world.prefs.getBoolean("auto_pictures",false)?"تشغيل":"إيقاف"),()->{
             boolean enabled=!world.prefs.getBoolean("auto_pictures",false);
             world.prefs.edit().putBoolean("auto_pictures",enabled).apply();
             message(enabled?"سيبحث تنزيل الكل عن صور إضافية للحزم الموجودة أيضًا":"تنزيل الكل سيحفظ الأماكن التي بلا صور فقط؛ يمكنك طلب المزيد يدويًا");
         });
         if(getSharedPreferences("infinity_queue",MODE_PRIVATE).getBoolean("pending",false)){
-            panel.action("Resume last interrupted download",()->{
+            panel.action(tr("Resume last interrupted download","استئناف آخر تنزيل"),()->{
                 if(OfflineDownloadService.isRunning()){message("A download is already running");return;}
                 requestNotices();
                 startForegroundService(new Intent(this,OfflineDownloadService.class).setAction(OfflineDownloadService.RESUME));
             });
         }
-        panel.section("Ambient");
-        panel.action("Slideshow settings",this::slideshowSettings);
-        panel.action("Ambient mix",this::ambientMix);
-        panel.section("Library");
-        panel.action("Search destinations",this::search);
+        panel.section(tr("Ambient","العرض الهادئ"));
+        panel.action(tr("Slideshow settings","إعدادات عرض الصور"),this::slideshowSettings);
+        panel.action(tr("Ambient mix","مزيج العرض الهادئ"),this::ambientMix);
+        panel.section(tr("Library","المكتبة"));
+        panel.action(tr("Search destinations","البحث في الوجهات"),this::search);
         panel.action(world.prefs.getBoolean("refreshing",false)?world.prefs.getString("world_status","Saving place information…"):"حفظ / تحديث الأوصاف العربية لجميع الأماكن",this::refreshWorld);
-        panel.action("Close",()->{});
+        panel.section(tr("Interface","الواجهة"));
+        panel.action(tr("Language, text size and theme","اللغة وحجم النص والمظهر"),this::presentationSettings);
+        panel.action(tr("Close","إغلاق"),()->{});
         panel.show();
     }
+
+    private void presentationSettings(){
+        ActionPanel panel=new ActionPanel(this,tr("TV interface","واجهة التلفزيون"));
+        panel.section(tr("Language","اللغة"));
+        panel.action("English",()->changeLanguage(TvPresentation.ENGLISH));
+        panel.action("العربية",()->changeLanguage(TvPresentation.ARABIC));
+        panel.action("English / العربية",()->changeLanguage(TvPresentation.BILINGUAL));
+        panel.section(tr("Text size","حجم النص"));
+        for(int value:new int[]{100,115,130})panel.action(value+"%"+(presentation.scale()==value?"   ✓":""),
+            ()->{presentation.scale(value);surface.applyPresentation();});
+        panel.section(tr("Display","الشاشة"));
+        panel.action(tr("OLED black","أسود OLED")+(presentation.oled()?"   ✓":""),()->{
+            presentation.toggleOled();
+            surface.applyPresentation();
+        });
+        panel.action(tr("Dim from 20:00 to 06:00","تعتيم من ٢٠:٠٠ إلى ٠٦:٠٠")+(presentation.autoDim()?"   ✓":""),()->{
+            presentation.toggleAutoDim();
+            surface.applyPresentation();
+        });
+        panel.show();
+    }
+
+    private void changeLanguage(int language){
+        if(presentation.language()==language)return;
+        presentation.language(language);
+        recreate();
+    }
+
     private void deletePlace(Scene scene){
         new AlertDialog.Builder(this).setTitle("حذف "+scene.title+"؟")
             .setMessage("سيُحذف هذا المكان المضاف وتنزيلاته وصوره ومفضلته فقط. ستبقى الأماكن الأصلية وبقية مكتبتك كما هي.")
@@ -315,7 +368,7 @@ public final class MainActivity extends Activity implements CinematicView.Action
             .setNegativeButton("Close",null).setPositiveButton("تحديث الوصف",(d,w)->{
                 message("Refreshing place information…");worldWorker.execute(()->{
                     try{world.refresh(scene);runOnUiThread(()->{if(!isDestroyed()){surface.refreshScene();about(scene);}});}
-                    catch(Exception e){runOnUiThread(()->message("Refresh unavailable; saved facts retained"));}
+                    catch(Exception e){runOnUiThread(()->inlineError(tr("Update unavailable. Showing saved facts.","التحديث غير متاح. نعرض المعلومات المحفوظة.")));}
                 });
             }).show();
     }
@@ -441,6 +494,11 @@ public final class MainActivity extends Activity implements CinematicView.Action
         if(Build.VERSION.SDK_INT>=33)registerReceiver(packChanges,packs,Context.RECEIVER_NOT_EXPORTED);
         else registerReceiver(packChanges,packs);
         surface.resumeUpdates();
+        if(network!=null){
+            network.registerDefaultNetworkCallback(networkChanges);
+            monitoringNetwork=true;
+        }
+        updateConnectivity();
         updateProgress();
         scheduleSummary();
         surface.requestFocus();
@@ -448,6 +506,10 @@ public final class MainActivity extends Activity implements CinematicView.Action
     @Override protected void onPause(){
         resumed=false;
         surface.pauseUpdates();
+        if(monitoringNetwork){
+            network.unregisterNetworkCallback(networkChanges);
+            monitoringNetwork=false;
+        }
         videoProgress.unregisterOnSharedPreferenceChangeListener(progressListener);
         pictureProgress.unregisterOnSharedPreferenceChangeListener(progressListener);
         unregisterReceiver(packChanges);
@@ -465,7 +527,7 @@ public final class MainActivity extends Activity implements CinematicView.Action
         long now=SystemClock.uptimeMillis();
         if(lastExitBack>0&&now-lastExitBack<2_500){finish();return;}
         lastExitBack=now;
-        Toast.makeText(this,"Press BACK again to exit INFINITY",Toast.LENGTH_SHORT).show();
+        Toast.makeText(this,tr("Press BACK again to exit INFINITY","اضغط رجوع مرة أخرى للخروج"),Toast.LENGTH_SHORT).show();
     }
     @Override protected void onDestroy(){
         handler.removeCallbacksAndMessages(null);

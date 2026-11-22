@@ -21,8 +21,8 @@ android {
         applicationId 'com.alradhy.worldwindow.infinity'
         minSdk 26
         targetSdk 34
-        versionCode 10012
-        versionName '1.1.3-tv-input'
+        versionCode 10013
+        versionName '1.2.0-tv-interface'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

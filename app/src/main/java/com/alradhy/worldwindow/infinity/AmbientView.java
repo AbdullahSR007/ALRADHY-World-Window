@@ -30,6 +30,8 @@ final class AmbientView extends FrameLayout {
     private static final long FADE_MS=1_800, HINT_MS=5_000;
     private final long SLIDE_MS;
     private final boolean fitWhole;
+    private final TvPresentation presentation;
+    private final boolean rtl;
     private static final int GOLD=Color.rgb(223,181,111), CREAM=Color.rgb(245,244,232), PALE=Color.rgb(178,201,205);
 
     static final class Slide {
@@ -85,11 +87,13 @@ final class AmbientView extends FrameLayout {
     AmbientView(Context context,String sceneId,int startIndex){
         super(context);
         WorldStore settings=new WorldStore(context);
+        presentation=new TvPresentation(context);
+        rtl=presentation.rtl();
         SLIDE_MS=1000L*Math.max(8,Math.min(60,settings.prefs.getInt("seconds",12)));
         fitWhole=settings.prefs.getBoolean("fit",false);
         this.sceneId=sceneId;this.startIndex=Math.max(0,startIndex);
         setFocusable(true);setFocusableInTouchMode(true);
-        setBackgroundColor(0xff03090e);
+        setBackgroundColor(presentation.oled()?Color.BLACK:0xff03090e);
         for(int i=0;i<images.length;i++){
             ImageView image=new ImageView(context);
             image.setScaleType(fitWhole?ImageView.ScaleType.FIT_CENTER:ImageView.ScaleType.CENTER_CROP);
@@ -278,6 +282,8 @@ final class AmbientView extends FrameLayout {
         canvas.scale(width/1920f,height/1080f);
         long now=SystemClock.uptimeMillis();
         drawOverlay(canvas,now);
+        if(presentation.autoDim()&&(java.time.LocalTime.now().getHour()>=20||java.time.LocalTime.now().getHour()<6))
+            canvas.drawColor(0x38000000);
         overlayBitmap=rendered;
         overlay.invalidate();
         main.removeCallbacks(expireHint);
@@ -291,16 +297,16 @@ final class AmbientView extends FrameLayout {
         c.drawRect(0,0,1920,200,paint);
         paint.setShader(null);
 
-        text(c,"ALRADHY  •  INFINITY  ∞  AMBIENT",80,92,22,GOLD,medium,Paint.Align.LEFT);
+        text(c,presentation.choose("ALRADHY • INFINITY AMBIENT","ALRADHY • العرض الهادئ"),80,92,22,GOLD,medium,Paint.Align.LEFT);
         if(!ready){
-            text(c,"Gathering your offline pictures…",960,560,34,PALE,light,Paint.Align.CENTER);
+            text(c,presentation.choose("Gathering your offline pictures…","جارٍ تجهيز الصور المحفوظة…"),960,560,34,PALE,light,Paint.Align.CENTER);
             return;
         }
         if(slides.isEmpty()){
-            text(c,"No saved pictures match this selection",960,520,58,CREAM,light,Paint.Align.CENTER);
-            text(c,"Open a destination → PICTURES → SAVE THIS PACK, or use DOWNLOAD ALL PICTURES.",
+            text(c,presentation.choose("No saved pictures match this selection","لا توجد صور محفوظة لهذا الاختيار"),960,520,58,CREAM,light,Paint.Align.CENTER);
+            text(c,presentation.choose("Open a destination and save its pictures.","افتح وجهة واحفظ صورها."),
                 960,590,26,PALE,medium,Paint.Align.CENTER);
-            text(c,"Check your Ambient mix or refresh sun times in OPTIONS.",960,632,26,PALE,medium,Paint.Align.CENTER);
+            text(c,presentation.choose("Change your Ambient mix in Options.","غيّر مزيج العرض الهادئ في الخيارات."),960,632,26,PALE,medium,Paint.Align.CENTER);
             text(c,ZonedDateTime.now().format(clockFormat),1840,110,64,CREAM,light,Paint.Align.RIGHT);
             return;
         }
@@ -310,13 +316,14 @@ final class AmbientView extends FrameLayout {
         String clock;
         try{clock=ZonedDateTime.now(ZoneId.of(zone)).format(clockFormat);}catch(Exception e){clock="--:--";}
         text(c,clock,1840,118,72,CREAM,light,Paint.Align.RIGHT);
-        text(c,"LOCAL TIME  •  "+zone.replace('_',' '),1840,156,19,PALE,medium,Paint.Align.RIGHT);
+        text(c,presentation.choose("LOCAL TIME","الوقت المحلي")+"  •  "+zone.replace('_',' '),1840,156,19,PALE,medium,Paint.Align.RIGHT);
 
         text(c,fit(s.sun,23,1600,medium),80,760,23,GOLD,medium,Paint.Align.LEFT);
         text(c,fit(s.fact,23,1700,medium),80,810,23,CREAM,medium,Paint.Align.LEFT);
         if(!s.fact.isEmpty())text(c,"وصف عربي • تفاصيل المصدر في خيارات المكان",80,845,17,PALE,medium,Paint.Align.LEFT);
-        text(c,fit(s.place,78,1300,light),80,930,78,CREAM,light,Paint.Align.LEFT);
-        if(!s.arabic.isEmpty())text(c,s.arabic,82,985,36,0xffe9c891,medium,Paint.Align.LEFT);
+        text(c,fit(rtl&&!s.arabic.isEmpty()?s.arabic:s.place,78,1300,light),80,930,78,CREAM,light,Paint.Align.LEFT);
+        if(presentation.language()==TvPresentation.BILINGUAL&&!s.arabic.isEmpty())
+            text(c,fit(s.arabic,36,1300,medium),82,985,36,0xffe9c891,medium,Paint.Align.LEFT);
         text(c,fit(s.caption,19,1250,medium),84,1030,19,PALE,medium,Paint.Align.LEFT);
         text(c,(shownPosition+1)+" / "+slides.size(),1840,1030,21,PALE,medium,Paint.Align.RIGHT);
 
@@ -324,9 +331,9 @@ final class AmbientView extends FrameLayout {
         paint.setColor(0x33ffffff);c.drawRect(80,1052,1840,1055,paint);
 
         if(paused || now<hintUntil){
-            String hint=paused?"Ⅱ  PAUSED   •   OK RESUME   •   ◀ ▶ BROWSE   •   BACK EXIT"
-                :"◀ ▶ BROWSE   •   OK PAUSE   •   BACK EXIT";
-            paint.setTypeface(medium);paint.setTextSize(21);
+            String hint=paused?presentation.choose("PAUSED · OK resumes · Back exits","متوقف مؤقتًا · موافق للاستئناف · رجوع للخروج"):
+                presentation.choose("Arrows browse · OK pauses · Back exits","الأسهم للتصفح · موافق للإيقاف المؤقت · رجوع للخروج");
+            paint.setTypeface(medium);paint.setTextSize(21*presentation.scale()/100f);
             float width=paint.measureText(hint)+64;
             paint.setColor(0xaa071820);
             c.drawRoundRect(960-width/2,206,960+width/2,258,26,26,paint);
@@ -334,17 +341,32 @@ final class AmbientView extends FrameLayout {
         }
     }
 
-    private void text(Canvas c,String value,float x,float y,float size,int color,Typeface font,Paint.Align align){
-        paint.setShader(null);paint.setColor(color);paint.setTypeface(font);paint.setTextSize(size);
-        paint.setTextAlign(align);
-        c.drawText(value,x,y,paint);
-        paint.setTextAlign(Paint.Align.LEFT);
+    private void text(Canvas canvas,String value,float x,float y,float size,int color,Typeface font,Paint.Align align){
+        if(value.isEmpty())return;
+        if(rtl){
+            x=1920-x;
+            if(align==Paint.Align.LEFT)align=Paint.Align.RIGHT;
+            else if(align==Paint.Align.RIGHT)align=Paint.Align.LEFT;
+        }
+        textPaint.setTypeface(font);
+        textPaint.setTextSize(size*presentation.scale()/100f);
+        textPaint.setColor(color);
+        int width=Math.max(1,(int)Math.ceil(android.text.Layout.getDesiredWidth(value,textPaint))+2);
+        android.text.StaticLayout line=android.text.StaticLayout.Builder.obtain(value,0,value.length(),textPaint,width)
+            .setIncludePad(false).setMaxLines(1)
+            .setTextDirection(rtl?android.text.TextDirectionHeuristics.FIRSTSTRONG_RTL:
+                android.text.TextDirectionHeuristics.FIRSTSTRONG_LTR).build();
+        float left=x-(align==Paint.Align.RIGHT?width:align==Paint.Align.CENTER?width/2f:0);
+        canvas.save();
+        canvas.translate(left,y-line.getLineBaseline(0));
+        line.draw(canvas);
+        canvas.restore();
     }
 
     private String fit(String value,int size,int width,Typeface font){
         if(value==null)return "";
         textPaint.setTypeface(font);
-        textPaint.setTextSize(size);
+        textPaint.setTextSize(size*presentation.scale()/100f);
         return TextUtils.ellipsize(value,textPaint,width,TextUtils.TruncateAt.END).toString();
     }
 

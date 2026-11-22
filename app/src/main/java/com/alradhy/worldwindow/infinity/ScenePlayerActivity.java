@@ -28,6 +28,7 @@ public final class ScenePlayerActivity extends Activity {
     private FrameLayout root;
     private PlayerView playerView;
     private QuietPointer pointer;
+    private TvPresentation presentation;
     private ImageView photo;
     private TextView heading,subheading,credits,clock;
     private ExoPlayer player;
@@ -41,8 +42,10 @@ public final class ScenePlayerActivity extends Activity {
     private final Runnable nextPhoto=new Runnable(){
         @Override public void run(){next(1);}
     };
+    @Override protected void attachBaseContext(Context base){super.attachBaseContext(TvPresentation.localized(base));}
     @Override public void onCreate(Bundle state){
         super.onCreate(state);
+        presentation=new TvPresentation(this);
         getWindow().getDecorView().setSystemUiVisibility(
             View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_FULLSCREEN|
             View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|
@@ -58,7 +61,9 @@ public final class ScenePlayerActivity extends Activity {
         makeScreen();show();
     }
     private void makeScreen(){
-        root=new FrameLayout(this);root.setBackgroundColor(0xff050f18);
+        root=new FrameLayout(this);
+        root.setBackgroundColor(presentation.oled()?Color.BLACK:0xff050f18);
+        root.setLayoutDirection(presentation.rtl()?View.LAYOUT_DIRECTION_RTL:View.LAYOUT_DIRECTION_LTR);
         photo=new ImageView(this);photo.setScaleType(ImageView.ScaleType.CENTER_CROP);
         root.addView(photo,new FrameLayout.LayoutParams(-1,-1));
         playerView=new PlayerView(this);
@@ -89,7 +94,7 @@ public final class ScenePlayerActivity extends Activity {
         credits=text(16,0xffa2b8bc,false);
         info.addView(heading);info.addView(subheading);info.addView(credits);
         clock=text(19,0xffe7d6ad,true);
-        FrameLayout.LayoutParams clockP=new FrameLayout.LayoutParams(-2,-2,Gravity.TOP|Gravity.RIGHT);
+        FrameLayout.LayoutParams clockP=new FrameLayout.LayoutParams(-2,-2,Gravity.TOP|Gravity.END);
         clockP.setMargins(0,dp(36),dp(58),0);
         root.addView(clock,clockP);
         root.setFocusableInTouchMode(true);setContentView(root);root.requestFocus();
@@ -99,6 +104,8 @@ public final class ScenePlayerActivity extends Activity {
     private TextView text(int sp,int color,boolean strong){
         TextView t=new TextView(this);t.setTextColor(color);t.setTextSize(sp);
         t.setTypeface(android.graphics.Typeface.create(strong?"sans-serif-medium":"sans-serif-light",android.graphics.Typeface.NORMAL));
+        t.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
+        t.setTextSize(sp*presentation.scale()/100f);
         t.setPadding(0,dp(3),0,dp(6));return t;
     }
     private int dp(int n){return (int)(n*getResources().getDisplayMetrics().density+0.5f);}
@@ -108,11 +115,13 @@ public final class ScenePlayerActivity extends Activity {
         releasePlayer();
         int run=++generation;
         Scene s=playlist.get(position);
-        heading.setText(s.title+"     "+s.arabic);
+        heading.setText(s.arabic.isEmpty()?s.title:presentation.choose(s.title,s.arabic));
         subheading.setText(WorldStore.categoryName(s.category)+"   •   "+s.status());
         String credit=s.hasOfflinePicture()?s.offlineCredit:s.credit;
         String license=s.hasOfflinePicture()?s.offlineLicense:s.license;
-        credits.setText((s.isVideo()?"← / → SEEK 10s     •     CH +/− NEXT SCENE":"← / → NEXT SCENE")+"       •       BACK TO COLLECTION       •       "+license+
+        credits.setText((s.isVideo()?presentation.choose("← / → Seek 10s, CH +/− next scene","← / → تقديم ١٠ ثوانٍ، القنوات لتغيير المشهد"):
+            presentation.choose("← / → Next scene","← / → تغيير المشهد"))+"   •   "+
+            presentation.choose("Back to collection","العودة إلى المجموعة")+"   •   "+license+
                 (credit.isEmpty()?"":"   |   "+credit));
         updateClock();
         photo.animate().cancel();photo.setScaleX(1);photo.setScaleY(1);

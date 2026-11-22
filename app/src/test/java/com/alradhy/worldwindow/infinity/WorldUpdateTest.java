@@ -65,6 +65,21 @@ public class WorldUpdateTest {
         assertTrue(view.onKeyDown(key,new android.view.KeyEvent(android.view.KeyEvent.ACTION_DOWN,key)));
     }
 
+    @Test public void interfaceSettingsPersistIndependentlyFromWorldPreferences(){
+        WorldStore world=new WorldStore(app);
+        world.prefs.edit().putInt("seconds",24).commit();
+        TvPresentation settings=new TvPresentation(app);
+        settings.language(TvPresentation.ARABIC);
+        settings.scale(130);
+        settings.toggleOled();
+        TvPresentation restored=new TvPresentation(app);
+        assertTrue(restored.rtl());
+        assertTrue(restored.oled());
+        assertEquals(130,restored.scale());
+        assertEquals("Arabic",restored.choose("English","Arabic"));
+        assertEquals(24,world.prefs.getInt("seconds",0));
+    }
+
     @Test public void legacy100VideosAnd2000PicturesSurviveAddingPlaceAndReload()throws Exception{
         List<Scene> catalog=SceneCatalog.create();assertEquals(100,catalog.size());
         JSONObject legacy=new JSONObject();Map<File,byte[]> originals=new HashMap<>();
