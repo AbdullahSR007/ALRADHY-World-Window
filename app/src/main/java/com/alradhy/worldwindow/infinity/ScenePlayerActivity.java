@@ -71,6 +71,7 @@ public final class ScenePlayerActivity extends Activity {
         playerView.setUseController(true);
         playerView.setControllerAutoShow(false);
         playerView.setControllerShowTimeoutMs(4500);
+        playerView.setControllerAnimationEnabled(false);
         playerView.setControllerVisibilityListener((PlayerView.ControllerVisibilityListener)visibility->{
             boolean showing=visibility==View.VISIBLE;
             playerView.setTranslationZ(showing?dp(1):0);
@@ -199,6 +200,7 @@ public final class ScenePlayerActivity extends Activity {
         position=(position+step+playlist.size())%playlist.size();show();
     }
     private void showController(){
+        playerView.setControllerShowTimeoutMs(player!=null&&!player.getPlayWhenReady()?0:4500);
         playerView.showController();
         View timeline=playerView.findViewById(androidx.media3.ui.R.id.exo_progress);
         if(timeline==null||!timeline.requestFocus())playerView.requestFocus();
@@ -224,6 +226,8 @@ public final class ScenePlayerActivity extends Activity {
                 if(event.getAction()==KeyEvent.ACTION_DOWN&&event.getRepeatCount()==0){
                     if(key==KeyEvent.KEYCODE_MEDIA_PAUSE||key==KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE&&player.getPlayWhenReady())player.pause();
                     else player.play();
+                    if(playerView.isControllerFullyVisible())
+                        playerView.setControllerShowTimeoutMs(player.getPlayWhenReady()?4500:0);
                 }
                 return true;
             }
