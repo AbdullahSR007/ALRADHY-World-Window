@@ -273,12 +273,11 @@ public final class CinematicView extends View {
                     return;
                 }
                 node.setContentDescription(hit.title);
-                float left=rtl?1920-hit.bounds.right:hit.bounds.left;
-                float right=rtl?1920-hit.bounds.left:hit.bounds.right;
-                node.setBoundsInParent(new Rect((int)((insetX+left*layoutScale)*getWidth()/1920),
-                    (int)((insetY+hit.bounds.top*layoutScale)*getHeight()/1080),
-                    (int)((insetX+right*layoutScale)*getWidth()/1920),
-                    (int)((insetY+hit.bounds.bottom*layoutScale)*getHeight()/1080)));
+                float left=screenX(hit.bounds.left), right=screenX(hit.bounds.right);
+                node.setBoundsInParent(new Rect(Math.round(Math.min(left,right)),
+                    Math.round((insetY+hit.bounds.top*layoutScale)*getHeight()/1080),
+                    Math.round(Math.max(left,right)),
+                    Math.round((insetY+hit.bounds.bottom*layoutScale)*getHeight()/1080)));
                 node.setClassName(hit.area==INFO?"android.widget.TextView":"android.widget.Button");
                 node.setSelected(isFocused(hit));
                 node.setClickable(hit.area!=INFO);
