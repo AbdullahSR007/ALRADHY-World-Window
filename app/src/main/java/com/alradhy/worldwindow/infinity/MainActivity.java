@@ -14,6 +14,7 @@ import java.util.concurrent.*;
 public final class MainActivity extends Activity implements CinematicView.Actions {
     private LibraryStore library;
     private TvPresentation presentation;
+    private WorldExperience experience;
     private android.net.ConnectivityManager network;
     private final android.net.ConnectivityManager.NetworkCallback networkChanges=
         new android.net.ConnectivityManager.NetworkCallback(){
@@ -64,7 +65,7 @@ public final class MainActivity extends Activity implements CinematicView.Action
 
     @Override protected void attachBaseContext(Context base){super.attachBaseContext(TvPresentation.localized(base));}
 
-    private String tr(String english,String arabic){return presentation.choose(english,arabic);}
+    String tr(String english,String arabic){return presentation.choose(english,arabic);}
 
     private void updateConnectivity(){
         if(!resumed||network==null)return;
@@ -74,6 +75,9 @@ public final class MainActivity extends Activity implements CinematicView.Action
 
     @Override public void onCreate(Bundle state){
         super.onCreate(state);
+        if((getApplicationInfo().flags&android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE)!=0)
+            StrictMode.setThreadPolicy(new StrictMode.ThreadPolicy.Builder().detectDiskReads()
+                .detectDiskWrites().detectNetwork().penaltyLog().build());
         presentation=new TvPresentation(this);
         network=getSystemService(android.net.ConnectivityManager.class);
         getWindow().getDecorView().setSystemUiVisibility(
@@ -90,6 +94,7 @@ public final class MainActivity extends Activity implements CinematicView.Action
         browsing=getSharedPreferences("infinity_browsing",MODE_PRIVATE);
         surface.restoreSelection(browsing.getString("category","ALL"),browsing.getString("scene",""));
         setContentView(surface);
+        experience=new WorldExperience(this,library,world,surface);
         surface.requestFocus();
         prefetch(surface.firstToResolve());
         // Upgrade previously added places' descriptions without touching their media.
@@ -189,13 +194,17 @@ public final class MainActivity extends Activity implements CinematicView.Action
     }
     @Override public void categoryChanged(List<Scene> visible){prefetch(visible);}
     @Override public void sceneChanged(Scene scene){
+        if(experience!=null)experience.selectionChanged(scene);
         prefetch(Collections.singletonList(scene));
         if(enriched.add(scene.id))worldWorker.execute(()->{
-            try{world.refresh(scene);runOnUiThread(surface::refreshScene);}catch(Exception ignored){}
+            try{world.refresh(scene);runOnUiThread(()->{
+                surface.refreshScene();
+                if(experience!=null&&surface.selected()==scene)experience.selectionChanged(scene);
+            });}catch(Exception ignored){}
         });
     }
     private void message(String value){if(!isDestroyed())Toast.makeText(this,value,Toast.LENGTH_LONG).show();}
-    private void inlineError(String value){if(!isDestroyed())surface.showNotice(value);}
+    void showInline(String value){if(!isDestroyed())surface.showNotice(value);}
     @Override public void addPlace(){
         new AlertDialog.Builder(this).setTitle("اختر تصنيف المكان الجديد").setItems(WorldStore.CATEGORY_NAMES,(d,w)->searchPlace(WorldStore.PLACE_CATEGORIES[w])).setNegativeButton("إلغاء",null).show();
     }
@@ -207,20 +216,28 @@ public final class MainActivity extends Activity implements CinematicView.Action
             .setNegativeButton("Cancel",null).setPositiveButton("Search",(d,w)->{
                 String query=input.getText().toString().trim();
                 if(query.length()<2){message("Enter at least two characters");return;}
-                message("Searching for places…");
-                placeSearch.execute(()->{
-                    try{
-                        List<org.json.JSONObject> found=WorldStore.search(query,category);
-                        runOnUiThread(()->{
-                            if(isDestroyed())return;
-                            if(found.isEmpty()){message("No matching places. Try a city and country, or another spelling.");return;}
-                            String[] names=new String[found.size()];
-                            for(int i=0;i<names.length;i++)names[i]=found.get(i).optString("title");
-                            new AlertDialog.Builder(this).setTitle("Choose the correct place").setItems(names,(dialog,which)->preparePlace(found.get(which),category)).setNegativeButton("Cancel",null).show();
-                        });
-                    }catch(Exception error){runOnUiThread(()->inlineError(tr("Search unavailable. Check your connection.","البحث غير متاح. تحقق من الاتصال.")));}
-                });
+                searchPlace(category,query);
             }).show();
+    }
+    void searchPlace(String category,String query){
+        showInline(tr("Searching for places…","جارٍ البحث عن أماكن…"));
+        placeSearch.execute(()->{
+            try{
+                List<org.json.JSONObject> found=WorldStore.search(query,category);
+                runOnUiThread(()->{
+                    if(isDestroyed())return;
+                    if(found.isEmpty()){
+                        showInline(tr("No matching places. Try another spelling.","لا توجد أماكن مطابقة. جرّب تهجئة أخرى."));
+                        return;
+                    }
+                    String[] names=new String[found.size()];
+                    for(int i=0;i<names.length;i++)names[i]=found.get(i).optString("title");
+                    new AlertDialog.Builder(this).setTitle(tr("Choose the correct place","اختر المكان"))
+                        .setItems(names,(dialog,which)->preparePlace(found.get(which),category))
+                        .setNegativeButton(tr("Cancel","إلغاء"),null).show();
+                });
+            }catch(Exception error){runOnUiThread(()->showInline(tr("Search unavailable. Check your connection.","البحث غير متاح. تحقق من الاتصال.")));}
+        });
     }
     private void preparePlace(org.json.JSONObject place,String category){
         message("جارٍ تحميل الوصف العربي…");
@@ -251,6 +268,7 @@ public final class MainActivity extends Activity implements CinematicView.Action
         input.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
         AlertDialog dialog=new AlertDialog.Builder(this).setTitle(tr("Search destinations","البحث في الوجهات"))
             .setView(input).setNegativeButton(tr("Cancel","إلغاء"),null)
+            .setNeutralButton(tr("Voice","صوت"),(ignored,button)->experience.voice())
             .setPositiveButton(tr("Search","بحث"),(ignored,button)->showSearch(input.getText().toString())).create();
         input.setOnEditorActionListener((view,action,event)->{
             if(action!=android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH)return false;
@@ -263,20 +281,24 @@ public final class MainActivity extends Activity implements CinematicView.Action
         if(dialog.getWindow()!=null)dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
     }
 
-    private void showSearch(String entered){
-        String query=entered.trim().toLowerCase(Locale.ROOT);
+    void showSearch(String entered){
+        String query=entered.trim();
         if(query.isEmpty())return;
         ActionPanel panel=new ActionPanel(this,tr("Search results","نتائج البحث"));
+        int matches=0;
         for(Scene scene:library.scenes){
-            String searchable=String.join(" ",scene.title,scene.arabic,scene.category,
-                WorldStore.categoryName(scene.category),scene.subtitle,scene.search).toLowerCase(Locale.ROOT);
-            if(searchable.contains(query))panel.action(scene.title+"  "+scene.arabic,()->{
+            if(LibrarySearch.matches(scene,query)){
+                matches++;
+                panel.action(scene.title+"  "+scene.arabic,()->{
                 surface.restoreSelection("ALL",scene.id);
                 surface.focusSelection();
-                sceneChanged(scene);
-            });
+                    sceneChanged(scene);
+                });
+            }
         }
-        panel.action(tr("Add a place","إضافة مكان"),this::addPlace);
+        if(matches==0)panel.body(tr("No matching destinations in your library.","لا توجد وجهات مطابقة في مكتبتك."));
+        panel.action(tr("Find and add on Wikipedia","البحث في ويكيبيديا وإضافة مكان"),()->searchPlace("CITIES",query));
+        panel.action(tr("Choose a category for a new place","اختر تصنيف المكان الجديد"),this::addPlace);
         panel.action(tr("Search again","بحث جديد"),this::search);
         panel.show();
     }
@@ -318,6 +340,7 @@ public final class MainActivity extends Activity implements CinematicView.Action
         panel.section(tr("Library","المكتبة"));
         panel.action(tr("Search destinations","البحث في الوجهات"),this::search);
         panel.action(world.prefs.getBoolean("refreshing",false)?world.prefs.getString("world_status","Saving place information…"):"حفظ / تحديث الأوصاف العربية لجميع الأماكن",this::refreshWorld);
+        experience.addOptions(panel,scene);
         panel.section(tr("Interface","الواجهة"));
         panel.action(tr("Language, text size and theme","اللغة وحجم النص والمظهر"),this::presentationSettings);
         panel.action(tr("Close","إغلاق"),()->{});
@@ -334,6 +357,11 @@ public final class MainActivity extends Activity implements CinematicView.Action
         for(int value:new int[]{100,115,130})panel.action(value+"%"+(presentation.scale()==value?"   ✓":""),
             ()->{presentation.scale(value);surface.applyPresentation();});
         panel.section(tr("Display","الشاشة"));
+        panel.action(presentation.overscan()?tr("Screen fit · 5% safe area","ملاءمة الشاشة · مساحة آمنة ٥٪"):
+            tr("Screen fit · Full screen","ملاءمة الشاشة · ملء الشاشة"),()->{
+            presentation.toggleOverscan();
+            surface.applyPresentation();
+        });
         panel.action(tr("OLED black","أسود OLED")+(presentation.oled()?"   ✓":""),()->{
             presentation.toggleOled();
             surface.applyPresentation();
@@ -368,7 +396,7 @@ public final class MainActivity extends Activity implements CinematicView.Action
             .setNegativeButton("Close",null).setPositiveButton("تحديث الوصف",(d,w)->{
                 message("Refreshing place information…");worldWorker.execute(()->{
                     try{world.refresh(scene);runOnUiThread(()->{if(!isDestroyed()){surface.refreshScene();about(scene);}});}
-                    catch(Exception e){runOnUiThread(()->inlineError(tr("Update unavailable. Showing saved facts.","التحديث غير متاح. نعرض المعلومات المحفوظة.")));}
+                    catch(Exception e){runOnUiThread(()->showInline(tr("Update unavailable. Showing saved facts.","التحديث غير متاح. نعرض المعلومات المحفوظة.")));}
                 });
             }).show();
     }
@@ -398,20 +426,7 @@ public final class MainActivity extends Activity implements CinematicView.Action
             if(w==2){world.prefs.edit().putBoolean("shuffle",!world.prefs.getBoolean("shuffle",true)).apply();slideshowSettings();}
         }).setNegativeButton("Close",null).show();
     }
-    private void downloadCenter(){
-        stats.execute(()->{
-            GalleryStore.Summary summary=GalleryStore.summarize(this,library.scenes);
-            StringBuilder details=new StringBuilder("Videos/media: "+library.offlineCount()+"/"+library.scenes.size()+" saved\nPictures: "+summary.photos+" • "+summary.packs+" ready packs\nMedia free space: "+library.human(library.mediaDir().getUsableSpace())+"\nPictures free space: "+library.human(getFilesDir().getUsableSpace())+"\n\n");
-            for(Scene s:library.scenes){int n=summary.count(s);details.append(s.arabic.isEmpty()?s.title:s.arabic).append(": ").append(n).append(n>0?" صورة • جاهز\n":" • لم تُحفظ صور\n");}
-            runOnUiThread(()->{if(isDestroyed())return;
-                new AlertDialog.Builder(this).setTitle("Downloads and storage")
-                    .setMessage(details.toString()+"\n"+WorldStore.pictureStatus(getSharedPreferences("infinity_pictures",MODE_PRIVATE).getString("status",""))+"\n"+getSharedPreferences("infinity_downloads",MODE_PRIVATE).getString("status",""))
-                    .setPositiveButton(OfflineDownloadService.isRunning()?"Pause":"حفظ / استكمال حسب الإعداد",(d,w)->{
-                        if(OfflineDownloadService.isRunning())startService(new Intent(this,OfflineDownloadService.class).setAction(OfflineDownloadService.PAUSE));else downloadPictures(null);
-                    }).setNeutralButton("Resume videos",(d,w)->{if(!OfflineDownloadService.isRunning())downloadAllOrPause();else message("Pause the active download first");}).setNegativeButton("Close",null).show();
-            });
-        });
-    }
+    private void downloadCenter(){experience.downloads.show();}
     @Override public void play(Scene scene){
         if(scene==null)return;
         if(scene.hasSource()||scene.isOffline()){openPlayer(scene);return;}
@@ -425,26 +440,23 @@ public final class MainActivity extends Activity implements CinematicView.Action
             });
         });
     }
-    private void openPlayer(Scene scene){
-        Intent i=new Intent(this,ScenePlayerActivity.class);
+    private void openPlayer(Scene scene){launchPlayer(scene,false);}
+    void resumePlayer(Scene scene){launchPlayer(scene,true);}
+    private void launchPlayer(Scene scene,boolean resume){
+        experience.opened(scene);
+        Intent i=new Intent(this,ScenePlayerActivity.class).putExtra("resume_position",resume);
         i.putExtra("scene_id",scene.id);
         i.putExtra("category",scene.category);
         startActivity(i);
     }
     @Override public void downloadPictures(Scene scene){
-        Intent intent=new Intent(this,OfflineDownloadService.class);
-        if(OfflineDownloadService.isRunning()){
-            if(scene==null && OfflineDownloadService.isSavingPictures()){
-                startService(intent.setAction(OfflineDownloadService.PAUSE));
-            }else{
-                Toast.makeText(this,"A download is already running",Toast.LENGTH_SHORT).show();
-            }
+        if(scene==null&&OfflineDownloadService.isSavingPictures()){
+            new DownloadPlan(this).pause();
+            showInline(tr("Pausing picture downloads","جارٍ إيقاف تنزيل الصور مؤقتًا"));
             return;
         }
         requestNotices();
-        intent.setAction(scene==null?OfflineDownloadService.PICTURES_ALL:OfflineDownloadService.PICTURES_ONE);
-        if(scene!=null)intent.putExtra(OfflineDownloadService.EXTRA_ID,scene.id);
-        startForegroundService(intent);
+        experience.downloads.queue(scene==null?OfflineDownloadService.PICTURES_ALL:OfflineDownloadService.PICTURES_ONE,scene);
     }
     @Override public void download(Scene scene){
         if(scene.isOffline()){
@@ -460,26 +472,22 @@ public final class MainActivity extends Activity implements CinematicView.Action
                 }).show();
             return;
         }
-        if(OfflineDownloadService.isRunning()){
-            Toast.makeText(this,"A download is already running",Toast.LENGTH_SHORT).show();
-            return;
-        }
         requestNotices();
-        Intent i=new Intent(this,OfflineDownloadService.class);
-        i.setAction(OfflineDownloadService.ONE);
-        i.putExtra(OfflineDownloadService.EXTRA_ID,scene.id);
-        startForegroundService(i);
-        Toast.makeText(this,"Saving "+scene.title+" • you can switch apps",Toast.LENGTH_LONG).show();
+        experience.downloads.queue(OfflineDownloadService.ONE,scene);
     }
     @Override public void downloadAllOrPause(){
-        requestNotices();
-        boolean running=OfflineDownloadService.isRunning();
-        Intent i=new Intent(this,OfflineDownloadService.class);
-        i.setAction(running?OfflineDownloadService.PAUSE:OfflineDownloadService.ALL);
-        if(running)startService(i);
-        else startForegroundService(i);
-        Toast.makeText(this,running?"Pausing downloads safely":"Download All started • safe to use other apps",
-            Toast.LENGTH_LONG).show();
+        DownloadPlan plan=new DownloadPlan(this);
+        if(OfflineDownloadService.isRunning()){
+            plan.pause();
+            showInline(tr("Pausing downloads","جارٍ إيقاف التنزيلات مؤقتًا"));
+        }else{
+            requestNotices();
+            if(plan.paused()){
+                plan.resume();
+                if(!plan.jobs().isEmpty())return;
+            }
+            experience.downloads.queue(OfflineDownloadService.ALL,null);
+        }
     }
     private void requestNotices(){
         if(Build.VERSION.SDK_INT>=33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)
@@ -501,6 +509,8 @@ public final class MainActivity extends Activity implements CinematicView.Action
         updateConnectivity();
         updateProgress();
         scheduleSummary();
+        new DownloadPlan(this).schedule();
+        experience.selectionChanged(surface.selected());
         surface.requestFocus();
     }
     @Override protected void onPause(){
@@ -529,7 +539,12 @@ public final class MainActivity extends Activity implements CinematicView.Action
         lastExitBack=now;
         Toast.makeText(this,tr("Press BACK again to exit INFINITY","اضغط رجوع مرة أخرى للخروج"),Toast.LENGTH_SHORT).show();
     }
+    @Override protected void onActivityResult(int request,int result,Intent data){
+        super.onActivityResult(request,result,data);
+        if(experience!=null)experience.result(request,result,data);
+    }
     @Override protected void onDestroy(){
+        if(experience!=null)experience.close();
         handler.removeCallbacksAndMessages(null);
         discovery.shutdownNow();
         stats.shutdownNow();

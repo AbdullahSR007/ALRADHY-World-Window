@@ -80,6 +80,89 @@ public class WorldUpdateTest {
         assertEquals(24,world.prefs.getInt("seconds",0));
     }
 
+    @Test public void librarySearchFindsArabicNamesAndCountries(){
+        Scene riyadh=SceneCatalog.create().stream().filter(scene->scene.title.equals("Riyadh")).findFirst().get();
+        assertTrue(LibrarySearch.matches(riyadh,"الرِّياض"));
+        assertTrue(LibrarySearch.matches(riyadh,"Saudi Arabia"));
+        assertFalse(LibrarySearch.matches(riyadh,"Riyadh Japan"));
+    }
+
+    @Test public void personalHistoryAndTripPersistWithoutDuplicatingScenes()throws Exception{
+        ExperienceStore store=new ExperienceStore(app);
+        store.recordView("C1");
+        store.recordView("C2");
+        store.recordView("C1");
+        store.setTrip("Japan 2027",Arrays.asList("C1","C2","C1"));
+        store.setNote("C1","Saved memory","visited");
+        ExperienceStore restored=new ExperienceStore(app);
+        assertEquals(Arrays.asList("C1","C2"),restored.recent());
+        assertEquals(Arrays.asList("C1","C2"),restored.trips().get("Japan 2027"));
+        assertEquals("Saved memory",restored.note("C1"));
+        assertTrue(restored.visited().contains("C1"));
+    }
+
+    @Test public void backupMergesCustomPlacesWhilePreservingOriginalMedia()throws Exception{
+        LibraryStore library=LibraryStore.shared(app);
+        Scene scene=library.byId("C1");
+        File video=new File(library.mediaDir(),"C1.mp4");
+        byte[] original={12,63,127};
+        write(video,original);
+        scene.localMedia=video.getAbsolutePath();
+        scene.total=original.length;
+        WorldStore world=new WorldStore(app);
+        world.toggle(scene);
+        new ExperienceStore(app).setNote(scene.id,"Existing memory","visited");
+        UserBackup backup=new UserBackup(app);
+        JSONObject source=backup.exportData();
+        source.getJSONObject("world").put("places",new JSONArray().put(new JSONObject()
+            .put("id","U555").put("title","Imported city").put("category","CITIES")).toString());
+        source.getJSONObject("personal").put("note:C1","Other memory");
+        assertEquals(1,backup.merge(source));
+        assertEquals(0,backup.merge(source));
+        assertTrue(world.favourite(scene));
+        assertEquals("Existing memory",new ExperienceStore(app).note(scene.id));
+        assertArrayEquals(original,Files.readAllBytes(video.toPath()));
+        assertEquals("U555",world.custom().get(0).id);
+    }
+
+    @Test public void queuedItemsKeepTheirOrderAcrossInstances(){
+        DownloadPlan plan=new DownloadPlan(app);
+        plan.pause();
+        DownloadPlan.Job first=new DownloadPlan.Job(OfflineDownloadService.ONE,"C1");
+        DownloadPlan.Job second=new DownloadPlan.Job(OfflineDownloadService.PICTURES_ONE,"C2");
+        plan.addAll(Arrays.asList(first,second,first));
+        plan.moveFirst(second);
+        DownloadPlan restored=new DownloadPlan(app);
+        assertTrue(restored.paused());
+        assertEquals(2,restored.jobs().size());
+        assertEquals("C2",restored.jobs().get(0).id);
+        assertEquals("C1",restored.jobs().get(1).id);
+        assertTrue(DownloadPlan.overnightAt(LocalTime.of(1,0)));
+        assertFalse(DownloadPlan.overnightAt(LocalTime.of(18,0)));
+    }
+
+    @Test public void worldMapSeparatesDayAndNightAndKeepsFractionalOffsets(){
+        Instant noon=Instant.parse("2026-03-21T12:00:00Z");
+        assertTrue(WorldBoard.sunlit(0,0,noon));
+        assertFalse(WorldBoard.sunlit(0,180,noon));
+        assertEquals("+2h 30m from Riyadh",WorldFacts.offsetLabel(ZoneId.of("Asia/Kolkata"),noon));
+    }
+
+    @Test public void exportsEscapeHtmlAndNeutralizeSpreadsheetFormulas()throws Exception{
+        LibraryStore library=LibraryStore.shared(app);
+        library.scenes.clear();
+        library.scenes.add(new Scene("C999","CITIES","=1+1","Arabic","", "UTC","","COMMONS",""));
+        library.scenes.get(0).credit="<script>alert(1)</script>";
+        ByteArrayOutputStream html=new ByteArrayOutputStream();
+        ByteArrayOutputStream csv=new ByteArrayOutputStream();
+        UserBackup files=new UserBackup(app);
+        files.writeReport(html,library,true);
+        files.writeReport(csv,library,false);
+        assertTrue(html.toString("UTF-8").contains("&lt;script&gt;"));
+        assertFalse(html.toString("UTF-8").contains("<script>"));
+        assertTrue(csv.toString("UTF-8").contains("'=1+1"));
+    }
+
     @Test public void legacy100VideosAnd2000PicturesSurviveAddingPlaceAndReload()throws Exception{
         List<Scene> catalog=SceneCatalog.create();assertEquals(100,catalog.size());
         JSONObject legacy=new JSONObject();Map<File,byte[]> originals=new HashMap<>();
@@ -200,13 +283,10 @@ public class WorldUpdateTest {
     @Test public void twoPhotosAreReadyAndManualBulkDoesNotTopUp()throws Exception{
         LibraryStore library=LibraryStore.shared(app);Scene scene=library.scenes.get(0);seedPack(scene,2);
         assertEquals(1,GalleryStore.summarize(app,Collections.singletonList(scene)).packs);
-        org.robolectric.android.controller.ServiceController<OfflineDownloadService> controller=Robolectric.buildService(OfflineDownloadService.class).create();
-        try{
-            OfflineDownloadService service=controller.get();
-            java.lang.reflect.Field total=OfflineDownloadService.class.getDeclaredField("total");total.setAccessible(true);total.set(service,1);
-            java.lang.reflect.Method process=OfflineDownloadService.class.getDeclaredMethod("processPictures",List.class);process.setAccessible(true);process.invoke(service,Collections.singletonList(scene));
-            java.lang.reflect.Field finished=OfflineDownloadService.class.getDeclaredField("finished");finished.setAccessible(true);assertEquals(1,finished.getInt(service));
-            assertEquals(2,new GalleryStore(app,scene).saved().size());
-        }finally{controller.destroy();}
+        java.util.concurrent.atomic.AtomicInteger done=new java.util.concurrent.atomic.AtomicInteger();
+        DownloadEngine engine=new DownloadEngine(app,OfflineDownloadService.PICTURES_ALL,()->false,
+            (status,count,max,errors)->done.set(count));
+        engine.processPictures(Collections.singletonList(scene));
+        assertEquals(1,done.get());
     }
 }

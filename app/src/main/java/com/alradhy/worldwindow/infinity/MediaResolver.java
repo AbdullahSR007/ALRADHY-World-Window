@@ -123,7 +123,12 @@ public final class MediaResolver {
                title.contains("timelapse")||title.contains("night"))score+=2;
             if(title.contains("logo")||title.contains("diagram")||
                title.contains("map")||title.contains("icon"))score-=12;
-            if(video)score+=3;
+            if(video){
+                int height=info.optInt("height",0);
+                int preference=DownloadPlan.resolution(store.context());
+                if(height>0)score+=Math.max(-18,14-Math.abs(preference-height)/90);
+                score+=3;
+            }
             if(score>bestScore){
                 bestScore=score;
                 Candidate c=new Candidate();c.url=raw;c.mime=mime;
@@ -195,8 +200,9 @@ public final class MediaResolver {
             String lower=href.toLowerCase(Locale.US);
             if(video?!lower.contains(".mp4"):!(lower.contains(".jpg")||lower.contains(".jpeg")))continue;
             int score=0;
-            if(lower.contains("~medium"))score+=6;
-            if(lower.contains("~large"))score+=4;
+            int preference=DownloadPlan.resolution(store.context());
+            if(lower.contains("~medium"))score+=preference==720?8:5;
+            if(lower.contains("~large"))score+=preference==1080?8:3;
             if(lower.contains("~orig"))score-=6;
             if(lower.contains("1080"))score+=4;
             if(lower.contains("720"))score+=5;

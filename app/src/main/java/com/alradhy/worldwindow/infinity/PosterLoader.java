@@ -181,5 +181,7 @@ final class PosterLoader {
         return scaled;
     }
 
+    int cacheBytes(){return cache.size();}
+
     void shutdown(){pool.shutdownNow();cache.evictAll();}
 }

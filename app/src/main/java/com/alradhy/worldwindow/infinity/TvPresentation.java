@@ -19,6 +19,8 @@ final class TvPresentation {
     boolean rtl(){return language()==ARABIC;}
     int scale(){return Math.max(100,Math.min(130,prefs.getInt("scale",100)));}
     boolean oled(){return prefs.getBoolean("oled",false);}
+    boolean overscan(){return prefs.getBoolean("overscan",false);}
+    void toggleOverscan(){prefs.edit().putBoolean("overscan",!overscan()).apply();}
     boolean autoDim(){return prefs.getBoolean("auto_dim",false);}
     void language(int value){prefs.edit().putInt("language",value).apply();}
     void scale(int value){prefs.edit().putInt("scale",value).apply();}

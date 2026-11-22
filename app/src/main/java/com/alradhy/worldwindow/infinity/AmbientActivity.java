@@ -27,6 +27,9 @@ public final class AmbientActivity extends Activity {
         ambient=new AmbientView(this,getIntent().getStringExtra(EXTRA_SCENE),
             getIntent().getIntExtra(EXTRA_START,0));
         ambient.anchorScene=getIntent().getStringExtra(EXTRA_ANCHOR_SCENE);
+        ambient.playlistTitle=getIntent().getStringExtra("playlist_title");
+        ambient.playlistIds=getIntent().getStringArrayListExtra("playlist_ids");
+        ambient.onlyFavouritePhotos=getIntent().getBooleanExtra("photo_favourites",false);
         setContentView(ambient);
         ambient.requestFocus();
         pointer=new QuietPointer(ambient);

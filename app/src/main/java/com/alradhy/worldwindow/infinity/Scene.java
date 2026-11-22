@@ -5,7 +5,7 @@ import org.json.JSONObject;
 
 /** Each scene owns its metadata and offline asset state; never share media between scenes. */
 public final class Scene {
-    public final String id, category, title, arabic, subtitle, zone, search, provider;
+    public final String id, category, title, arabic, subtitle, zone, search, provider, country;
     public volatile String posterUrl = "", mediaUrl = "", mime = "", localPoster = "",
             localMedia = "", credit = "", license = "", sourceUrl = "", error = "";
     public volatile String offlineCredit="",offlineLicense="";
@@ -14,8 +14,14 @@ public final class Scene {
 
     public Scene(String id, String category, String title, String arabic, String subtitle,
                  String zone, String search, String provider) {
+        this(id,category,title,arabic,subtitle,zone,search,provider,"");
+    }
+
+    public Scene(String id,String category,String title,String arabic,String subtitle,
+                 String zone,String search,String provider,String country){
         this.id=id; this.category=category; this.title=title; this.arabic=arabic;
         this.subtitle=subtitle; this.zone=zone; this.search=search; this.provider=provider;
+        this.country=country;
     }
     public boolean isVideo() { return mime.startsWith("video/") && !hasOfflinePicture(); }
     boolean hasOfflinePicture(){return localMedia.endsWith("-offline-photo.img") && isOffline();}

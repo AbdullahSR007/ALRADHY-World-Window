@@ -10,6 +10,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.text.TextPaint;
 import android.text.TextUtils;
 import android.view.animation.LinearInterpolator;
@@ -32,6 +33,20 @@ final class AmbientView extends FrameLayout {
     private final boolean fitWhole;
     private final TvPresentation presentation;
     private final boolean rtl;
+    private final ExperienceStore personal;
+    private final WorldFacts facts;
+    private final String transition,density;
+    private final boolean clockOverlay,weatherOverlay,nightPause;
+    private final int pauseHours;
+    private android.media.MediaPlayer music;
+    private boolean musicReady;
+    private boolean manualOverride;
+    private ExecutorService weatherLoader;
+    private String weather="";
+    private final Runnable autoPause=this::pauseNow;
+    String playlistTitle;
+    List<String> playlistIds;
+    boolean onlyFavouritePhotos;
     private static final int GOLD=Color.rgb(223,181,111), CREAM=Color.rgb(245,244,232), PALE=Color.rgb(178,201,205);
 
     static final class Slide {
@@ -78,6 +93,8 @@ final class AmbientView extends FrameLayout {
     }
 
     private void updateClock(){
+        int hour=java.time.LocalTime.now().getHour();
+        if(nightPause&&!manualOverride&&(hour>=23||hour<6))pauseNow();
         redrawOverlay();
         main.removeCallbacks(clockTick);
         main.postDelayed(clockTick,60_000-System.currentTimeMillis()%60_000);
@@ -89,6 +106,14 @@ final class AmbientView extends FrameLayout {
         WorldStore settings=new WorldStore(context);
         presentation=new TvPresentation(context);
         rtl=presentation.rtl();
+        personal=new ExperienceStore(context);
+        facts=new WorldFacts(context);
+        transition=personal.prefs.getString("ambient_style","pan");
+        density=personal.prefs.getString("ambient_density","full");
+        clockOverlay=personal.prefs.getBoolean("ambient_clock",true);
+        weatherOverlay=personal.prefs.getBoolean("ambient_weather",false);
+        nightPause=personal.prefs.getBoolean("ambient_night_pause",false);
+        pauseHours=Math.max(0,Math.min(24,personal.prefs.getInt("ambient_hours",0)));
         SLIDE_MS=1000L*Math.max(8,Math.min(60,settings.prefs.getInt("seconds",12)));
         fitWhole=settings.prefs.getBoolean("fit",false);
         this.sceneId=sceneId;this.startIndex=Math.max(0,startIndex);
@@ -119,10 +144,14 @@ final class AmbientView extends FrameLayout {
     void start(){
         if(loader!=null)return;
         loader=Executors.newSingleThreadExecutor();
+        if(weatherOverlay)weatherLoader=Executors.newSingleThreadExecutor();
+        manualOverride=false;
+        if(pauseHours>0)main.postDelayed(autoPause,pauseHours*3_600_000L);
+        startMusic();
         hintUntil=SystemClock.uptimeMillis()+HINT_MS;
         Context context=getContext();
         loader.execute(()->{
-            List<Slide> found=collect(context,sceneId);
+            List<Slide> found=collect(context,sceneId,playlistIds,onlyFavouritePhotos);
             main.post(()->{
                 if(loader==null)return;
                 slides=found;ready=true;
@@ -130,6 +159,11 @@ final class AmbientView extends FrameLayout {
                 if(anchorScene!=null)for(int i=0;i<slides.size();i++){
                     Slide slide=slides.get(i);
                     if(anchorScene.equals(slide.sceneId)&&slide.photoIndex==startIndex){first=i;break;}
+                }
+                if(anchorScene==null&&startIndex==0&&sceneId==null){
+                    String saved=personal.prefs.getString(savedPositionKey(),"");
+                    for(int i=0;i<slides.size();i++)
+                        if(saved.equals(slides.get(i).sceneId+":"+slides.get(i).photoIndex)){first=i;break;}
                 }
                 if(!slides.isEmpty())show(first);
                 redrawOverlay();
@@ -142,6 +176,9 @@ final class AmbientView extends FrameLayout {
         main.removeCallbacksAndMessages(null);
         generation++;
         if(loader!=null){loader.shutdownNow();loader=null;}
+        if(weatherLoader!=null){weatherLoader.shutdownNow();weatherLoader=null;}
+        if(music!=null){music.release();music=null;}
+        musicReady=false;
         if(motion!=null){motion.cancel();motion=null;}
         for(ImageView image:images){
             image.animate().cancel();
@@ -166,16 +203,26 @@ final class AmbientView extends FrameLayout {
     }
 
     void togglePause(){
+        manualOverride=true;
+        setPaused(!paused);
+    }
+
+    private void pauseNow(){setPaused(true);}
+
+    private void setPaused(boolean value){
+        if(value==paused)return;
         long now=SystemClock.uptimeMillis();
         if(paused){
             shownAt=now-pausedElapsed;
             paused=false;
             if(motion!=null)motion.resume();
+            if(musicReady&&music!=null)music.start();
             if(shown!=null)scheduleAdvance(SLIDE_MS-pausedElapsed);
         }else{
             pausedElapsed=Math.min(Math.max(0,now-shownAt),SLIDE_MS);
             paused=true;
             if(motion!=null)motion.pause();
+            if(musicReady&&music!=null)music.pause();
             main.removeCallbacks(nextSlide);
         }
         hintUntil=now+HINT_MS;
@@ -223,11 +270,13 @@ final class AmbientView extends FrameLayout {
         ImageView incoming=images[topImage];
         incoming.animate().cancel();
         incoming.setImageBitmap(bitmap);
-        incoming.setAlpha(0f);
+        boolean still=transition.equals("still");
+        incoming.setAlpha(still?1f:0f);
         incoming.bringToFront();
         overlay.bringToFront();
         progress.bringToFront();
-        incoming.animate().alpha(1f).setDuration(FADE_MS).withEndAction(()->{
+        if(still)leaving.setImageDrawable(null);
+        else incoming.animate().alpha(1f).setDuration(FADE_MS).withEndAction(()->{
             if(images[topImage]==incoming)leaving.setImageDrawable(null);
         }).start();
 
@@ -236,7 +285,8 @@ final class AmbientView extends FrameLayout {
         shownAt=SystemClock.uptimeMillis();
         pausedElapsed=0;
 
-        float start=fitWhole?1f:1.04f,end=fitWhole?1f:1.13f;
+        boolean pan=!fitWhole&&transition.equals("pan");
+        float start=pan?1.04f:1f,end=pan?1.13f:1f;
         float direction=index%2==0?1f:-1f;
         incoming.setScaleX(start);
         incoming.setScaleY(start);
@@ -244,9 +294,9 @@ final class AmbientView extends FrameLayout {
         progress.setVisibility(VISIBLE);
         motion=new AnimatorSet();
         ObjectAnimator panX=ObjectAnimator.ofFloat(incoming,View.TRANSLATION_X,
-            fitWhole?0:-direction*getWidth()*.004f,fitWhole?0:direction*getWidth()*.013f);
+            !pan?0:-direction*getWidth()*.004f,!pan?0:direction*getWidth()*.013f);
         ObjectAnimator panY=ObjectAnimator.ofFloat(incoming,View.TRANSLATION_Y,
-            0,fitWhole?0:(index%3-1)*getHeight()*.012f);
+            0,!pan?0:(index%3-1)*getHeight()*.012f);
         ObjectAnimator progressFill=ObjectAnimator.ofFloat(progress,View.SCALE_X,0f,1f);
         progressFill.setDuration(SLIDE_MS);
         ObjectAnimator zoomX=ObjectAnimator.ofFloat(incoming,View.SCALE_X,start,end);
@@ -257,7 +307,68 @@ final class AmbientView extends FrameLayout {
         motion.start();
         if(paused)motion.pause();
         scheduleAdvance(SLIDE_MS);
+        if(sceneId==null&&!slide.sceneId.isEmpty()&&anchorScene==null)
+            personal.prefs.edit().putString(savedPositionKey(),slide.sceneId+":"+slide.photoIndex).apply();
+        updateWeather(slide);
+        fadeMusic();
         redrawOverlay();
+    }
+
+    private String savedPositionKey(){
+        return "ambient_position:"+(playlistTitle==null?"all":playlistTitle);
+    }
+
+    private void updateWeather(Slide slide){
+        weather="";
+        if(weatherLoader==null||slide.sceneId.isEmpty())return;
+        weatherLoader.execute(()->{
+            Scene scene=LibraryStore.shared(getContext()).byId(slide.sceneId);
+            if(scene==null)return;
+            WorldFacts.Weather saved=facts.weather(scene,true);
+            if(saved!=null)main.post(()->{
+                if(loader!=null&&shown==slide){weather=saved.summary();redrawOverlay();}
+            });
+        });
+    }
+
+    private void startMusic(){
+        String uri=personal.prefs.getString("ambient_music","");
+        if(uri.isEmpty())return;
+        try{
+            android.net.Uri source=android.net.Uri.parse(uri);
+            if(!"content".equals(source.getScheme()))return;
+            music=new android.media.MediaPlayer();
+            music.setDataSource(getContext(),source);
+            music.setLooping(true);
+            music.setVolume(.22f,.22f);
+            music.setOnPreparedListener(player->{
+                if(music!=player)return;
+                musicReady=true;
+                if(!paused)player.start();
+            });
+            music.setOnErrorListener((player,code,extra)->{
+                musicReady=false;
+                if(music==player){music.release();music=null;}
+                return true;
+            });
+            music.prepareAsync();
+        }catch(Exception unavailable){
+            if(music!=null){music.release();music=null;}
+        }
+    }
+
+    private void fadeMusic(){
+        if(!musicReady||music==null||paused)return;
+        android.media.MediaPlayer player=music;
+        ValueAnimator volume=ValueAnimator.ofFloat(.10f,.22f);
+        volume.setDuration(850);
+        volume.addUpdateListener(animation->{
+            if(music==player&&musicReady){
+                float value=(float)animation.getAnimatedValue();
+                player.setVolume(value,value);
+            }
+        });
+        volume.start();
     }
 
     @Override protected void onDetachedFromWindow(){stop();super.onDetachedFromWindow();}
@@ -307,7 +418,7 @@ final class AmbientView extends FrameLayout {
             text(c,presentation.choose("Open a destination and save its pictures.","افتح وجهة واحفظ صورها."),
                 960,590,26,PALE,medium,Paint.Align.CENTER);
             text(c,presentation.choose("Change your Ambient mix in Options.","غيّر مزيج العرض الهادئ في الخيارات."),960,632,26,PALE,medium,Paint.Align.CENTER);
-            text(c,ZonedDateTime.now().format(clockFormat),1840,110,64,CREAM,light,Paint.Align.RIGHT);
+            if(clockOverlay)text(c,ZonedDateTime.now().format(clockFormat),1840,110,64,CREAM,light,Paint.Align.RIGHT);
             return;
         }
         Slide s=shown;
@@ -315,15 +426,21 @@ final class AmbientView extends FrameLayout {
         String zone=s.zone==null||s.zone.isEmpty()?"Etc/UTC":s.zone;
         String clock;
         try{clock=ZonedDateTime.now(ZoneId.of(zone)).format(clockFormat);}catch(Exception e){clock="--:--";}
-        text(c,clock,1840,118,72,CREAM,light,Paint.Align.RIGHT);
-        text(c,presentation.choose("LOCAL TIME","الوقت المحلي")+"  •  "+zone.replace('_',' '),1840,156,19,PALE,medium,Paint.Align.RIGHT);
-
-        text(c,fit(s.sun,23,1600,medium),80,760,23,GOLD,medium,Paint.Align.LEFT);
-        text(c,fit(s.fact,23,1700,medium),80,810,23,CREAM,medium,Paint.Align.LEFT);
-        if(!s.fact.isEmpty())text(c,"وصف عربي • تفاصيل المصدر في خيارات المكان",80,845,17,PALE,medium,Paint.Align.LEFT);
-        text(c,fit(rtl&&!s.arabic.isEmpty()?s.arabic:s.place,78,1300,light),80,930,78,CREAM,light,Paint.Align.LEFT);
-        if(presentation.language()==TvPresentation.BILINGUAL&&!s.arabic.isEmpty())
-            text(c,fit(s.arabic,36,1300,medium),82,985,36,0xffe9c891,medium,Paint.Align.LEFT);
+        if(clockOverlay){
+            text(c,clock,1840,118,72,CREAM,light,Paint.Align.RIGHT);
+            text(c,presentation.choose("LOCAL TIME","الوقت المحلي")+"  •  "+zone.replace('_',' '),1840,156,19,PALE,medium,Paint.Align.RIGHT);
+        }
+        if(weatherOverlay&&!weather.isEmpty())text(c,fit(weather,23,700,medium),1840,191,23,GOLD,medium,Paint.Align.RIGHT);
+        if(density.equals("full")){
+            text(c,fit(s.sun,23,1600,medium),80,760,23,GOLD,medium,Paint.Align.LEFT);
+            text(c,fit(s.fact,23,1700,medium),80,810,23,CREAM,medium,Paint.Align.LEFT);
+            if(!s.fact.isEmpty())text(c,"وصف عربي • تفاصيل المصدر في خيارات المكان",80,845,17,PALE,medium,Paint.Align.LEFT);
+        }
+        if(!density.equals("none")){
+            text(c,fit(rtl&&!s.arabic.isEmpty()?s.arabic:s.place,78,1300,light),80,930,78,CREAM,light,Paint.Align.LEFT);
+            if(presentation.language()==TvPresentation.BILINGUAL&&!s.arabic.isEmpty())
+                text(c,fit(s.arabic,36,1300,medium),82,985,36,0xffe9c891,medium,Paint.Align.LEFT);
+        }
         text(c,fit(s.caption,19,1250,medium),84,1030,19,PALE,medium,Paint.Align.LEFT);
         text(c,(shownPosition+1)+" / "+slides.size(),1840,1030,21,PALE,medium,Paint.Align.RIGHT);
 
@@ -371,12 +488,16 @@ final class AmbientView extends FrameLayout {
     }
 
     /** Runs off the main thread: reads picture indexes and offline scene photos. */
-    static List<Slide> collect(Context context,String sceneId){
+    static List<Slide> collect(Context context,String sceneId){return collect(context,sceneId,null,false);}
+
+    static List<Slide> collect(Context context,String sceneId,List<String> playlist,boolean photoFavourites){
         List<Slide> result=new ArrayList<>();
         LibraryStore library=LibraryStore.shared(context);
         WorldStore world=new WorldStore(context);
-        int mix=sceneId==null?world.prefs.getInt("mix",0):0;
+        int mix=sceneId==null&&playlist==null?world.prefs.getInt("mix",0):0;
+        Set<String> included=playlist==null?null:new HashSet<>(playlist);
         for(Scene scene:library.scenes){
+            if(included!=null&&!included.contains(scene.id))continue;
             if(sceneId!=null && !sceneId.equals(scene.id))continue;
             org.json.JSONObject info=world.info(scene);
             String sun=world.daylight(scene,info);
@@ -389,17 +510,21 @@ final class AmbientView extends FrameLayout {
             int photoIndex=0;
             for(GalleryStore.Photo photo:gallery.saved()){
                 int originalIndex=photoIndex++;
-                if(mix==1&&!world.favourite(scene)&&!world.photoFavourite(scene,photo.file))continue;
+                boolean preferred=world.photoFavourite(scene,photo.file);
+                if(photoFavourites&&!preferred)continue;
+                if(mix==1&&!world.favourite(scene)&&!preferred)continue;
                 String credit=photo.credit.isEmpty()?photo.provider:photo.credit+" • "+photo.provider;
                 String caption=credit;
                 Slide slide=new Slide(gallery.file(photo),scene.title,scene.arabic,zone,caption+" • "+photo.license);
                 slide.sceneId=scene.id;slide.photoIndex=originalIndex;
                 slide.fact=fact;slide.sun=sunArabic;result.add(slide);
             }
-            if(sceneId==null && (mix!=1||world.favourite(scene)) && scene.isOffline() && !scene.isVideo()){
+            if(!photoFavourites&&sceneId==null&&(mix!=1||world.favourite(scene))&&scene.isOffline()&&!scene.isVideo()){
                 String credit=scene.hasOfflinePicture()?scene.offlineCredit:scene.credit;
-                result.add(new Slide(new File(scene.localMedia),scene.title,scene.arabic,scene.zone,
-                    credit.isEmpty()?WorldStore.categoryName(scene.category):WorldStore.categoryName(scene.category)+"   •   "+credit));
+                Slide still=new Slide(new File(scene.localMedia),scene.title,scene.arabic,zone,
+                    credit.isEmpty()?WorldStore.categoryName(scene.category):WorldStore.categoryName(scene.category)+"   •   "+credit);
+                still.sceneId=scene.id;
+                result.add(still);
             }
         }
         if(sceneId==null && world.prefs.getBoolean("shuffle",true))Collections.shuffle(result);

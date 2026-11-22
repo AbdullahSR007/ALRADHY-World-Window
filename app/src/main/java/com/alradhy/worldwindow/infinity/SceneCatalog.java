@@ -18,7 +18,7 @@ public final class SceneCatalog {
             if(line.isBlank())continue;
             String[] p=line.split("\\|",-1);
             if(p.length!=6)throw new IllegalStateException("Catalog entry: "+line);
-            list.add(new Scene(cat.substring(0,1)+(++n),cat,p[0],p[1],p[2],p[3],p[4],provider));
+            list.add(new Scene(cat.substring(0,1)+(++n),cat,p[0],p[1],p[2],p[3],p[4],provider,p[5]));
         }
     }
     private static final String CITIES_DATA = """

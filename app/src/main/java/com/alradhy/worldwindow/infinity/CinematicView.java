@@ -57,16 +57,18 @@ public final class CinematicView extends View {
     private static final String[] ACTION_AR={"استكشاف","الصور","إدارة النسخة المحفوظة","التنزيلات"};
     private static final String[] GALLERY_AR={"العودة إلى الوجهات","عرض الصور","إدارة الصور","تنزيل الصور"};
     private int categoryIndex=0,index=0,focus=STRIP,buttonIndex=0;
-    private static final float SAFE_X=48,SAFE_Y=27,SAFE_SCALE=.95f;
+    private float insetX,insetY,layoutScale=1f;
     private final TvPresentation presentation;
     private int language,textScale;
     private boolean rtl,nightTheme,autoDim,dimmed;
     private boolean connected=true,offlineOnly;
-    private String notice="";
+    private String notice="",collectionTitle="";
+    private Set<String> visited=Collections.emptySet();
     private final Runnable clearNotice=()->{notice="";invalidate();};
     private final LruCache<String,StaticLayout> arabicLayouts=new LruCache<>(160);
     private final Map<Integer,Drawable> icons=new HashMap<>();
     private Bitmap backdrop,heroTile,priorHero;
+    private String heroSceneId="";
     private ValueAnimator heroFade,cardFocus;
     private float fadeFraction=1f,cardScale=1.06f;
     private int stripSlot;
@@ -115,6 +117,7 @@ public final class CinematicView extends View {
     private final TextPaint textPaint=new TextPaint(Paint.ANTI_ALIAS_FLAG);
     private Bitmap background;
     private final WorldStore world;
+    private final WorldFacts worldFacts;
     private final ExecutorService models=Executors.newSingleThreadExecutor();
     private final ExecutorService packs=Executors.newSingleThreadExecutor();
     private int modelRequest,pictureRequest;
@@ -139,8 +142,11 @@ public final class CinematicView extends View {
 
     private static final class MediaStatus {
         final boolean offline,photo;
+        final int light;
         final String label;
-        MediaStatus(Scene scene){
+        MediaStatus(WorldStore world,Scene scene){
+            String daylight=scene.category.equals("SPACE")?"":world.daylight(scene);
+            light=daylight.startsWith("Daylight")?1:daylight.startsWith("Night")?-1:0;
             offline=scene.isOffline();
             photo=offline&&scene.localMedia.endsWith("-offline-photo.img");
             label=scene.downloading?"DOWNLOADING":offline?(photo?"OFFLINE PICTURE":"OFFLINE READY"):
@@ -151,9 +157,10 @@ public final class CinematicView extends View {
 
     private static final class SceneDetails {
         final Scene scene;
-        final String description,zone,sunAr,sunEn,clock;
+        final String description,zone,sunAr,sunEn,clock,riyadh,weather;
         final boolean favourite;
-        SceneDetails(WorldStore world,Scene scene,DateTimeFormatter format){
+        final int weatherCode;
+        SceneDetails(WorldStore world,WorldFacts facts,Scene scene,DateTimeFormatter format){
             this.scene=scene;
             org.json.JSONObject info=world.info(scene);
             description=world.description(scene,info);
@@ -165,6 +172,10 @@ public final class CinematicView extends View {
             try{value=ZonedDateTime.now(ZoneId.of(zone)).format(format);}
             catch(java.time.DateTimeException invalidZone){value="--:--";}
             clock=value;
+            riyadh=scene.category.equals("SPACE")?"":facts.offset(scene,Instant.now());
+            WorldFacts.Weather forecast=facts.weather(scene,false);
+            weather=forecast==null?"":forecast.summary();
+            weatherCode=forecast==null?-1:forecast.code;
         }
     }
 
@@ -198,8 +209,8 @@ public final class CinematicView extends View {
         final Scene selected=selected();
         models.execute(()->{
             Map<String,MediaStatus> statuses=new HashMap<>();
-            for(Scene item:page)statuses.put(item.id,new MediaStatus(item));
-            SceneDetails snapshot=selected==null?null:new SceneDetails(world,selected,timeFormat);
+            for(Scene item:page)statuses.put(item.id,new MediaStatus(world,item));
+            SceneDetails snapshot=selected==null?null:new SceneDetails(world,worldFacts,selected,timeFormat);
             post(()->{
                 if(closed||!active||request!=modelRequest||selected!=selected())return;
                 if(mediaStates.size()>200)mediaStates.clear();
@@ -232,10 +243,11 @@ public final class CinematicView extends View {
 
     public CinematicView(Context c,LibraryStore store,Actions listener){
         super(c);library=store;actions=listener;posters=new PosterLoader(store);world=new WorldStore(c);
+        worldFacts=new WorldFacts(c);
         presentation=new TvPresentation(c);
         applyPresentation();
         for(int icon:new int[]{R.drawable.tv_play,R.drawable.tv_picture,R.drawable.tv_save,
-            R.drawable.tv_remove,R.drawable.tv_pause,R.drawable.tv_back}){
+            R.drawable.tv_remove,R.drawable.tv_pause,R.drawable.tv_back,R.drawable.tv_sun,R.drawable.tv_cloud,R.drawable.tv_rain,R.drawable.tv_night}){
             icons.put(icon,c.getDrawable(icon).mutate());
         }
         visible.addAll(store.scenes);
@@ -258,10 +270,10 @@ public final class CinematicView extends View {
                 node.setContentDescription(hit.title);
                 float left=rtl?1920-hit.bounds.right:hit.bounds.left;
                 float right=rtl?1920-hit.bounds.left:hit.bounds.right;
-                node.setBoundsInParent(new Rect((int)((SAFE_X+left*SAFE_SCALE)*getWidth()/1920),
-                    (int)((SAFE_Y+hit.bounds.top*SAFE_SCALE)*getHeight()/1080),
-                    (int)((SAFE_X+right*SAFE_SCALE)*getWidth()/1920),
-                    (int)((SAFE_Y+hit.bounds.bottom*SAFE_SCALE)*getHeight()/1080)));
+                node.setBoundsInParent(new Rect((int)((insetX+left*layoutScale)*getWidth()/1920),
+                    (int)((insetY+hit.bounds.top*layoutScale)*getHeight()/1080),
+                    (int)((insetX+right*layoutScale)*getWidth()/1920),
+                    (int)((insetY+hit.bounds.bottom*layoutScale)*getHeight()/1080)));
                 node.setClassName(hit.area==INFO?"android.widget.TextView":"android.widget.Button");
                 node.setSelected(isFocused(hit));
                 node.setClickable(hit.area!=INFO);
@@ -284,6 +296,9 @@ public final class CinematicView extends View {
         rtl=presentation.rtl();
         nightTheme=presentation.oled();
         autoDim=presentation.autoDim();
+        insetX=presentation.overscan()?48:0;
+        insetY=presentation.overscan()?27:0;
+        layoutScale=presentation.overscan()?.95f:1f;
         fitted.evictAll();
         arabicLayouts.evictAll();
         accessibilityDirty=true;
@@ -362,6 +377,28 @@ public final class CinematicView extends View {
         }
         selectionUpdated();
     }
+    void showCollection(List<Scene> scenes,String title){
+        Scene last=selected();
+        closePictures();
+        finishStripSlide();
+        visible.clear();
+        visible.addAll(scenes);
+        collectionTitle=title;
+        index=last==null?0:Math.max(0,visible.indexOf(last));
+        setFocusArea(visible.isEmpty()?HEADER:STRIP);
+        selectionUpdated();
+        actions.categoryChanged(firstToResolve());
+    }
+
+    void setVisited(Set<String> ids){
+        visited=ids;
+        invalidate();
+    }
+
+    GalleryStore.Summary pictureSummary(){return pictures;}
+    int posterCacheBytes(){return posters.cacheBytes();}
+    boolean isConnected(){return connected;}
+
     public List<Scene> firstToResolve(){
         ArrayList<Scene> result=new ArrayList<>();
         int start=(index/5)*5;
@@ -374,6 +411,7 @@ public final class CinematicView extends View {
         Scene s=selected();if(s!=null)actions.sceneChanged(s);
     }
     private void showCategory(int category){
+        collectionTitle="";
         closePictures();
         categoryIndex=category;
         headerIndex=category;
@@ -500,8 +538,8 @@ public final class CinematicView extends View {
             p.setShader(null);
             raw.drawBitmap(layer,null,backgroundBounds,p);
         }
-        raw.translate(SAFE_X,SAFE_Y);
-        raw.scale(SAFE_SCALE,SAFE_SCALE);
+        raw.translate(insetX,insetY);
+        raw.scale(layoutScale,layoutScale);
         if(rtl){raw.translate(1920,0);raw.scale(-1,1);}
         drawRail(raw);
         drawHeader(raw);
@@ -510,7 +548,7 @@ public final class CinematicView extends View {
             if(pictureStore!=null){drawPictureHero(raw,s);drawPictureControls(raw,s);}
             else {drawHero(raw,s);drawDetails(raw,s);}
         }
-        if(s==null)label(raw,offlineOnly?
+        if(s==null)label(raw,!collectionTitle.isEmpty()?choose("No destinations match this selection","لا توجد وجهات مطابقة لهذا الاختيار"):offlineOnly?
             choose("No saved destinations in this category","لا توجد وجهات محفوظة في هذا التصنيف"):
             choose("Add a place or favourite a destination to build My World","أضف مكانًا أو وجهة مفضلة لبناء عالمي"),
             240,450,28,CREAM,medium,false);
@@ -573,7 +611,7 @@ public final class CinematicView extends View {
     private void drawHero(Canvas c,Scene s){
         MediaStatus media=mediaStates.get(s.id);
         Bitmap bitmap=posters.peek(s,media!=null&&media.offline,1120,560,true,posterReady);
-        if(bitmap!=null)updateHero(bitmap);
+        if(bitmap!=null)updateHero(bitmap,s.id);
         if(heroTile!=null){
             if(priorHero!=null&&fadeFraction<1f)tile(c,priorHero,222,157,1118,558);
             tile(c,heroTile,222,157,1118,558,Math.round(fadeFraction*255));
@@ -667,8 +705,16 @@ public final class CinematicView extends View {
         boolean offline=media!=null&&media.offline;
         label(c,data!=null&&data.favourite?choose("MY WORLD","عالمي"):choose("DESTINATION","الوجهة"),1401,207,21,GOLD,medium,false);
         label(c,positionLabel,1815,207,22,PALE,medium,true);
-        if(data!=null)label(c,fit(language==TvPresentation.ENGLISH?data.sunEn:data.sunAr,20,430),
-            1402,277,20,0xff9bb7bd,medium,false);
+        if(data!=null){
+            label(c,fit(language==TvPresentation.ENGLISH?data.sunEn:data.sunAr,19,430),
+                1402,260,19,0xff9bb7bd,medium,false);
+            label(c,fit(data.riyadh,18,430),1402,285,18,PALE,medium,false);
+            if(data.weatherCode>=0){
+                int icon=data.weatherCode==0?R.drawable.tv_sun:data.weatherCode>=51?R.drawable.tv_rain:R.drawable.tv_cloud;
+                drawIcon(c,icon,1402,291,22,GOLD);
+                label(c,fit(data.weather,17,389),1432,309,17,PALE,medium,false);
+            }
+        }
         label(c,fit(sceneTitle(s),52,436),1402,344,52,CREAM,heading,false);
         label(c,data==null?"--:--":data.clock,1404,414,48,GOLD,medium,false);
         if(data!=null)label(c,fit(choose("LOCAL TIME","الوقت المحلي")+" • "+data.zone.replace('_',' '),20,265),1560,410,20,PALE,medium,false);
@@ -737,10 +783,11 @@ public final class CinematicView extends View {
         cardFocus.start();
     }
 
-    private void updateHero(Bitmap next){
+    private void updateHero(Bitmap next,String id){
         if(heroTile==next)return;
         if(heroFade!=null)heroFade.cancel();
-        priorHero=heroTile;
+        priorHero=heroSceneId.equals(id)?null:heroTile;
+        heroSceneId=id;
         heroTile=next;
         if(!nightTheme)buildBackdrop(next);
         if(priorHero==null){fadeFraction=1f;return;}
@@ -770,7 +817,8 @@ public final class CinematicView extends View {
         backdrop=texture;
     }
     private void drawStrip(Canvas c){
-        label(c,choose("EXPLORE THE COLLECTION","استكشف المجموعة"),229,759,26,GOLD,medium,false);
+        label(c,collectionTitle.isEmpty()?choose("EXPLORE THE COLLECTION","استكشف المجموعة"):fit(collectionTitle,26,1120),
+            229,759,26,GOLD,medium,false);
         int page=index/5;
         if(!visible.isEmpty())label(c,choose("PAGE","صفحة")+" "+(page+1)+" / "+((visible.size()+4)/5),1865,757,20,PALE,medium,false,true);
         int start=page*5;
@@ -785,7 +833,10 @@ public final class CinematicView extends View {
             Bitmap bmp=posters.peek(s,offline,320,213,true,posterReady);
             boolean focused=j==index&&focus==STRIP;
             c.save();
-            if(focused)c.scale(cardScale,cardScale,x+154,891.5f);
+            if(focused){
+                c.scale(cardScale,cardScale,x+154,891.5f);
+                rounded(c,x+1,y+5,308,205,16,0x7000060b);
+            }
             if(bmp!=null)tile(c,bmp,x,y,308,205,focused||j==index?255:204);
             else{
                 cardShade(c,CARD_EMPTY,x,y);
@@ -796,6 +847,15 @@ public final class CinematicView extends View {
             label(c,fit(sceneTitle(s),29,280),x+16,y+165,29,CREAM,medium,false);
             label(c,media!=null&&media.photo?"● PHOTO SAVED":offline?"● SAVED":s.mime.startsWith("video/")?"▶ VIDEO":"◇ "+s.category,
                 x+17,y+188,15,offline?0xff8edac5:GOLD,medium,false);
+            if(visited.contains(s.id)){
+                rounded(c,x+11,y+10,104,31,10,0xe6256057);
+                label(c,rtl?"تمت الزيارة":"VISITED",x+63,y+33,16,CREAM,medium,true);
+            }
+            if(media!=null&&media.light!=0){
+                int lightX=x+(visited.contains(s.id)?118:11);
+                rounded(c,lightX,y+10,33,31,11,0xdd142e3b);
+                drawIcon(c,media.light>0?R.drawable.tv_sun:R.drawable.tv_night,lightX+6,y+15,20,GOLD);
+            }
             int pack=pictures.count(s);
             if(pack>0){
                 String badge="▧ "+pack;
@@ -959,8 +1019,8 @@ public final class CinematicView extends View {
 
     private HitRegion hitAt(float x,float y){
         if(getWidth()==0||getHeight()==0)return null;
-        float localX=(x*1920/getWidth()-SAFE_X)/SAFE_SCALE;
-        float localY=(y*1080/getHeight()-SAFE_Y)/SAFE_SCALE;
+        float localX=(x*1920/getWidth()-insetX)/layoutScale;
+        float localY=(y*1080/getHeight()-insetY)/layoutScale;
         if(rtl)localX=1920-localX;
         for(HitRegion region:regions)if(region.bounds.contains(localX,localY))return region;
         return null;

@@ -96,7 +96,7 @@ final class ActionPanel {
         window.setBackgroundDrawableResource(android.R.color.transparent);
         window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
         window.setDimAmount(.55f);
-        window.setGravity(Gravity.END|Gravity.TOP);
+        window.setGravity((presentation.rtl()?Gravity.LEFT:Gravity.RIGHT)|Gravity.TOP);
         dialog.show();
         int width=Math.min(dp(460),(int)(context.getResources().getDisplayMetrics().widthPixels*.56f));
         window.setLayout(width,WindowManager.LayoutParams.MATCH_PARENT);

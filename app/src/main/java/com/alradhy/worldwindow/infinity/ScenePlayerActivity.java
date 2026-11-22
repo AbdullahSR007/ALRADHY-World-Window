@@ -29,6 +29,8 @@ public final class ScenePlayerActivity extends Activity {
     private PlayerView playerView;
     private QuietPointer pointer;
     private TvPresentation presentation;
+    private ExperienceStore history;
+    private boolean resumePosition;
     private ImageView photo;
     private TextView heading,subheading,credits,clock;
     private ExoPlayer player;
@@ -46,6 +48,8 @@ public final class ScenePlayerActivity extends Activity {
     @Override public void onCreate(Bundle state){
         super.onCreate(state);
         presentation=new TvPresentation(this);
+        history=new ExperienceStore(this);
+        resumePosition=getIntent().getBooleanExtra("resume_position",false);
         getWindow().getDecorView().setSystemUiVisibility(
             View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_FULLSCREEN|
             View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|
@@ -152,9 +156,18 @@ public final class ScenePlayerActivity extends Activity {
             player=new ExoPlayer.Builder(this).build();
             playerView.setPlayer(player);
             player.setMediaItem(MediaItem.fromUri(uri));
+            if(resumePosition){
+                long previous=history.prefs.getLong("position:"+s.id,0);
+                if(previous>0)player.seekTo(previous);
+            }
+            resumePosition=false;
             player.addListener(new Player.Listener(){
                 @Override public void onPlaybackStateChanged(int state){
                     if(state==Player.STATE_ENDED)runOnUiThread(()->next(1));
+                }
+                @Override public void onPositionDiscontinuity(Player.PositionInfo before,Player.PositionInfo after,int reason){
+                    if(reason==Player.DISCONTINUITY_REASON_SEEK)
+                        android.util.Log.i("InfinityPlayback","Seek "+before.positionMs+" ms to "+after.positionMs+" ms");
                 }
                 @Override public void onPlayerError(androidx.media3.common.PlaybackException e){
                     runOnUiThread(()->{
@@ -195,8 +208,17 @@ public final class ScenePlayerActivity extends Activity {
             clock.setText("◷  "+time+"   •   "+s.zone.replace('_',' '));
         }catch(Exception e){clock.setText("ALRADHY • INFINITY");}
     }
+    private void rememberPosition(){
+        if(player==null||playlist==null||playlist.isEmpty())return;
+        Scene scene=playlist.get(position);
+        long time=player.getCurrentPosition(),duration=player.getDuration();
+        if(duration>0&&time>=duration-2000)time=0;
+        history.prefs.edit().putLong("position:"+scene.id,Math.max(0,time)).apply();
+    }
+
     private void next(int step){
         if(playlist.isEmpty())return;
+        rememberPosition();
         position=(position+step+playlist.size())%playlist.size();show();
     }
     private void showController(){
@@ -298,6 +320,7 @@ public final class ScenePlayerActivity extends Activity {
     @Override protected void onResume(){super.onResume();main.removeCallbacks(tick);main.post(tick);}
     @Override protected void onPause(){
         main.removeCallbacks(tick);main.removeCallbacks(nextPhoto);
+        rememberPosition();
         if(player!=null)player.pause();
         if(pointer!=null)pointer.reset();
         super.onPause();

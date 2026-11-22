@@ -114,6 +114,16 @@ final class GalleryStore {
         return photos;
     }
 
+    boolean hasBrokenIndex(){
+        synchronized(INDEX_LOCK){
+            if(!index.getBaseFile().isFile())return false;
+            try{
+                JSONArray rows=new JSONArray(new String(index.readFully(),StandardCharsets.UTF_8));
+                return rows.length()!=saved().size();
+            }catch(Exception invalid){return true;}
+        }
+    }
+
     File file(Photo photo){return new File(directory,photo.file);}
 
     /** Deletes this destination's pack only; it never touches the media queue's files. */
@@ -293,7 +303,7 @@ final class GalleryStore {
         BitmapFactory.Options options=new BitmapFactory.Options();
         options.inJustDecodeBounds=true;
         BitmapFactory.decodeByteArray(data,0,data.length,options);
-        if(options.outWidth<240 || options.outHeight<140 || options.outWidth>16000 || options.outHeight>16000)return false;
+        if(options.outWidth<240||options.outHeight<140||!safeImageDimensions(options.outWidth,options.outHeight))return false;
         if(!Arrays.asList("image/jpeg","image/png","image/webp").contains(options.outMimeType))return false;
         options.inJustDecodeBounds=false;
         options.inSampleSize=sample(options.outWidth,options.outHeight,960);
