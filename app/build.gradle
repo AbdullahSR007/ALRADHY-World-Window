@@ -21,8 +21,8 @@ android {
         applicationId 'com.alradhy.worldwindow.infinity'
         minSdk 26
         targetSdk 34
-        versionCode 10014
-        versionName '1.3.0-world-features'
+        versionCode 10015
+        versionName '1.3.1-home-fit'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

@@ -51,23 +51,24 @@ final class PosterLoader {
 
     private Bitmap decorate(Bitmap source,boolean hero){
         int width=hero?1118:308,height=hero?558:205,radius=hero?25:15;
-        Bitmap result=Bitmap.createBitmap(width,height,Bitmap.Config.ARGB_8888);
+        int physicalWidth=Math.round(width*CinematicView.CONTENT_SCALE_X);
+        Bitmap result=Bitmap.createBitmap(physicalWidth,height,Bitmap.Config.ARGB_8888);
         Canvas canvas=new Canvas(result);
         Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG);
         BitmapShader photo=new BitmapShader(source,Shader.TileMode.CLAMP,Shader.TileMode.CLAMP);
-        float scale=Math.max(width/(float)source.getWidth(),height/(float)source.getHeight());
+        float scale=Math.max(physicalWidth/(float)source.getWidth(),height/(float)source.getHeight());
         Matrix crop=new Matrix();
         crop.setScale(scale,scale);
-        crop.postTranslate((width-source.getWidth()*scale)/2f,(height-source.getHeight()*scale)/2f);
+        crop.postTranslate((physicalWidth-source.getWidth()*scale)/2f,(height-source.getHeight()*scale)/2f);
         photo.setLocalMatrix(crop);
         paint.setShader(photo);
-        canvas.drawRoundRect(0,0,width,height,radius,radius,paint);
+        canvas.drawRoundRect(0,0,physicalWidth,height,radius*CinematicView.CONTENT_SCALE_X,radius,paint);
         paint.setShader(hero?new LinearGradient(0,243,0,573,0x00101b24,0xe908171f,Shader.TileMode.CLAMP):
             new LinearGradient(0,80,0,205,0x00101920,0xee081821,Shader.TileMode.CLAMP));
-        canvas.drawRoundRect(0,0,width,height,radius,radius,paint);
+        canvas.drawRoundRect(0,0,physicalWidth,height,radius*CinematicView.CONTENT_SCALE_X,radius,paint);
         if(hero){
             paint.setShader(new LinearGradient(0,0,478,0,0x7704121a,0x00000000,Shader.TileMode.CLAMP));
-            canvas.drawRoundRect(0,0,width,height,radius,radius,paint);
+            canvas.drawRoundRect(0,0,physicalWidth,height,radius*CinematicView.CONTENT_SCALE_X,radius,paint);
         }
         source.recycle();
         return result;

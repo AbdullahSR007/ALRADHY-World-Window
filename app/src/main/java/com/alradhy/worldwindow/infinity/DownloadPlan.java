@@ -136,7 +136,7 @@ final class DownloadPlan {
             .setConstraints(constraints).setBackoffCriteria(BackoffPolicy.EXPONENTIAL,30,TimeUnit.SECONDS);
         LocalTime now=LocalTime.now();
         if(overnight()&&!overnightAt(now))
-            work.setInitialDelay(Duration.between(now,LocalTime.of(23,0)).toMinutes(),TimeUnit.MINUTES);
+            work.setInitialDelay(Duration.between(now,LocalTime.of(23,0)).toMillis(),TimeUnit.MILLISECONDS);
         WorkManager.getInstance(app).enqueueUniqueWork(WORK,policy,work.build());
     }
 }

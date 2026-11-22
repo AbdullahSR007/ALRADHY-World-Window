@@ -384,7 +384,12 @@ final class WorldExperience {
         });
         panel.action("Android TV screensaver settings",()->{
             try{host.startActivity(new Intent(Settings.ACTION_DREAM_SETTINGS));}
-            catch(android.content.ActivityNotFoundException unavailable){host.showInline("This TV has no screensaver settings shortcut");}
+            catch(android.content.ActivityNotFoundException unavailable){
+                try{host.startActivity(new Intent("com.google.android.tv.settings.ambient").setPackage("com.android.tv.settings"));}
+                catch(android.content.ActivityNotFoundException unsupported){
+                    host.showInline("This TV has no screensaver settings shortcut");
+                }
+            }
         });
         panel.show();
     }
@@ -445,7 +450,17 @@ final class WorldExperience {
                 host.getContentResolver().takePersistableUriPermission(uri,flags&Intent.FLAG_GRANT_READ_URI_PERMISSION);
                 personal.prefs.edit().putString("ambient_music",uri.toString()).apply();
                 host.showInline("Local music selected");
-            }catch(SecurityException denied){host.showInline("This file picker did not grant lasting music access");}
+            }catch(SecurityException denied){
+                worker.execute(()->{
+                    try{
+                        AmbientMusic.copyFrom(host,uri);
+                        personal.prefs.edit().putString("ambient_music",AmbientMusic.LOCAL).apply();
+                        reply(()->host.showInline("Local music selected"));
+                    }catch(IOException | SecurityException unavailable){
+                        reply(()->host.showInline("Could not save the selected music"));
+                    }
+                });
+            }
             return;
         }
         worker.execute(()->{

@@ -336,9 +336,11 @@ final class AmbientView extends FrameLayout {
         if(uri.isEmpty())return;
         try{
             android.net.Uri source=android.net.Uri.parse(uri);
-            if(!"content".equals(source.getScheme()))return;
+            if(!AmbientMusic.LOCAL.equals(uri)&&!"content".equals(source.getScheme()))return;
             music=new android.media.MediaPlayer();
-            music.setDataSource(getContext(),source);
+            if(AmbientMusic.LOCAL.equals(uri)){
+                try(java.io.FileInputStream stream=AmbientMusic.open(getContext())){music.setDataSource(stream.getFD());}
+            }else music.setDataSource(getContext(),source);
             music.setLooping(true);
             music.setVolume(.22f,.22f);
             music.setOnPreparedListener(player->{

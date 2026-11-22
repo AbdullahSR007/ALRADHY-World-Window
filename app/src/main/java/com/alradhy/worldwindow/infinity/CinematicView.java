@@ -57,6 +57,10 @@ public final class CinematicView extends View {
     private static final String[] ACTION_AR={"استكشاف","الصور","إدارة النسخة المحفوظة","التنزيلات"};
     private static final String[] GALLERY_AR={"العودة إلى الوجهات","عرض الصور","إدارة الصور","تنزيل الصور"};
     private int categoryIndex=0,index=0,focus=STRIP,buttonIndex=0;
+    // Fit the authored content span to a 24-pixel margin on either side at 1080p.
+    static final float CONTENT_SCALE_X=1872f/1656f;
+    private static final float CONTENT_START=220f;
+    private static final float SCREEN_MARGIN=24f;
     private float insetX,insetY,layoutScale=1f;
     private final TvPresentation presentation;
     private int language,textScale;
@@ -115,9 +119,8 @@ public final class CinematicView extends View {
     private final LruCache<Bitmap,BitmapShader> shaders=new LruCache<>(8);
     private final LruCache<String,String> fitted=new LruCache<>(256);
     private final TextPaint textPaint=new TextPaint(Paint.ANTI_ALIAS_FLAG);
-    private Bitmap background,panelTexture,railTexture;
+    private Bitmap background,panelTexture;
     private final Rect panelBounds=new Rect(1360,157,1876,715);
-    private final Rect railBounds=new Rect(0,0,151,1080);
     private final WorldStore world;
     private final WorldFacts worldFacts;
     private final ExecutorService models=Executors.newSingleThreadExecutor();
@@ -541,23 +544,16 @@ public final class CinematicView extends View {
         raw.scale(sx,sy);
         regions.clear();
         Bitmap layer=backdrop==null?background:backdrop;
-        raw.drawColor(nightTheme?Color.BLACK:0xff06131c);
         if(layer!=null&&!nightTheme){
             p.setColor(Color.WHITE);
             p.setShader(null);
             raw.drawBitmap(layer,null,backgroundBounds,p);
-        }
+        }else raw.drawColor(nightTheme?Color.BLACK:0xff06131c);
         raw.translate(insetX,insetY);
         raw.scale(layoutScale,layoutScale);
         if(rtl){raw.translate(1920,0);raw.scale(-1,1);}
-        if(railTexture==null){
-            railTexture=Bitmap.createBitmap(151,1080,Bitmap.Config.ARGB_8888);
-            paintRail(new Canvas(railTexture));
-        }
-        p.setColor(Color.WHITE);
-        p.setShader(null);
-        raw.drawBitmap(railTexture,null,railBounds,p);
-        label(raw,"INFINITY",76,1012,17,0xff8da4a9,medium,true);
+        raw.translate(SCREEN_MARGIN-CONTENT_START*CONTENT_SCALE_X,0);
+        raw.scale(CONTENT_SCALE_X,1);
         drawHeader(raw);
         Scene s=selected();
         if(s!=null){
@@ -590,19 +586,10 @@ public final class CinematicView extends View {
             c.drawCircle(130+random.nextInt(1760),random.nextInt(1080),1+random.nextInt(3),p);
         }
     }
-    private void paintRail(Canvas c){
-        rect(c,0,0,151,1080,0xee06131c,0);
-        rect(c,149,0,2,1080,0x44cba56b,0);
-        p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(3.2f);p.setColor(GOLD);
-        c.drawCircle(75,83,41,p);
-        Path inf=new Path();inf.moveTo(46,83);
-        inf.cubicTo(54,51,67,63,75,83);inf.cubicTo(84,105,101,104,104,83);
-        inf.cubicTo(99,61,86,64,75,83);inf.cubicTo(59,106,48,101,46,83);
-        c.drawPath(inf,p);p.setStyle(Paint.Style.FILL);
-    }
     private void drawHeader(Canvas c){
-        label(c,"ALRADHY",232,66,36,GOLD,medium,false);
-        label(c,rtl?"نافذة العالم":"WORLD WINDOW",232,114,51*100f/textScale,CREAM,heading,false);
+        int titleX=rtl?232:318;
+        label(c,"ALRADHY",titleX,64,31*100f/textScale,GOLD,medium,false);
+        label(c,rtl?"نافذة العالم":"WORLD WINDOW",titleX,112,44*100f/textScale,CREAM,heading,false);
 
 
         for(int i=0;i<=TOOLS_CHIP;i++){
@@ -668,8 +655,8 @@ public final class CinematicView extends View {
             GalleryStore.Photo photo=photos.get(photoIndex);
             Bitmap bitmap=posters.peekPicture(pictureStore.file(photo),1120,560,posterReady);
             if(bitmap!=null){
-                float scale=Math.min(1118f/bitmap.getWidth(),465f/bitmap.getHeight());
-                float wide=bitmap.getWidth()*scale, high=bitmap.getHeight()*scale;
+                float scale=Math.min(1118f*CONTENT_SCALE_X/bitmap.getWidth(),465f/bitmap.getHeight());
+                float wide=bitmap.getWidth()*scale/CONTENT_SCALE_X, high=bitmap.getHeight()*scale;
                 image(c,bitmap,222+(1118-wide)/2,157+(465-high)/2,wide,high,4);
             }
             label(c,fit(details!=null&&details.scene==scene?details.description:"",26,1000),253,653,26,CREAM,heading,false);
@@ -810,7 +797,7 @@ public final class CinematicView extends View {
         if(!nightTheme)buildBackdrop(next);
         if(priorHero==null){fadeFraction=1f;return;}
         heroFade=ValueAnimator.ofFloat(0f,1f);
-        heroFade.setDuration(220);
+        heroFade.setDuration(150);
         heroFade.addUpdateListener(animation->{
             fadeFraction=(float)animation.getAnimatedValue();
             if(fadeFraction>=1f)priorHero=null;
@@ -855,7 +842,7 @@ public final class CinematicView extends View {
                 c.scale(cardScale,cardScale,x+154,891.5f);
                 rounded(c,x+1,y+5,308,205,16,0x7000060b);
             }
-            if(bmp!=null)tile(c,bmp,x,y,308,205,focused||j==index?255:204);
+            if(bmp!=null)tile(c,bmp,x,y,308,205);
             else{
                 cardShade(c,CARD_EMPTY,x,y);
                 p.setStyle(Paint.Style.STROKE);p.setColor(0x447ed4d8);p.setStrokeWidth(2);
@@ -959,7 +946,8 @@ public final class CinematicView extends View {
         size=scaled(size);
         Paint.Align physical=align==Paint.Align.CENTER?align:rtl?
             (align==Paint.Align.LEFT?Paint.Align.RIGHT:Paint.Align.LEFT):align;
-        if(rtl){canvas.save();canvas.scale(-1,1,x,0);}
+        canvas.save();
+        canvas.scale((rtl?-1:1)/CONTENT_SCALE_X,1,x,0);
         if(hasArabic(text)){
             String key=size+":"+color+":"+font.hashCode()+":"+text;
             StaticLayout layout=arabicLayouts.get(key);
@@ -990,7 +978,7 @@ public final class CinematicView extends View {
             canvas.drawText(text,x,baseline,p);
             p.setTextAlign(Paint.Align.LEFT);
         }
-        if(rtl)canvas.restore();
+        canvas.restore();
     }
 
     private boolean hasArabic(String text){
@@ -1019,9 +1007,10 @@ public final class CinematicView extends View {
             shader=new BitmapShader(bitmap,Shader.TileMode.CLAMP,Shader.TileMode.CLAMP);
             shaders.put(bitmap,shader);
         }
-        float scale=Math.max(width/bitmap.getWidth(),height/bitmap.getHeight());
-        imageMatrix.setScale(scale,scale);
-        imageMatrix.postTranslate(x+(width-bitmap.getWidth()*scale)/2,y+(height-bitmap.getHeight()*scale)/2);
+        float scale=Math.max(width*CONTENT_SCALE_X/bitmap.getWidth(),height/bitmap.getHeight());
+        float horizontal=scale/CONTENT_SCALE_X;
+        imageMatrix.setScale(horizontal,scale);
+        imageMatrix.postTranslate(x+(width-bitmap.getWidth()*horizontal)/2,y+(height-bitmap.getHeight()*scale)/2);
         shader.setLocalMatrix(imageMatrix);
         p.setColor(Color.WHITE);
         p.setShader(shader);
@@ -1035,11 +1024,18 @@ public final class CinematicView extends View {
         if(area!=STRIP||region.bounds.intersect(221,780,1865,1002))regions.add(region);
     }
 
+    private float screenX(float coordinate){
+        float position=SCREEN_MARGIN+(coordinate-CONTENT_START)*CONTENT_SCALE_X;
+        if(rtl)position=1920-position;
+        return (insetX+position*layoutScale)*getWidth()/1920;
+    }
+
     private HitRegion hitAt(float x,float y){
         if(getWidth()==0||getHeight()==0)return null;
         float localX=(x*1920/getWidth()-insetX)/layoutScale;
         float localY=(y*1080/getHeight()-insetY)/layoutScale;
         if(rtl)localX=1920-localX;
+        localX=CONTENT_START+(localX-SCREEN_MARGIN)/CONTENT_SCALE_X;
         for(HitRegion region:regions)if(region.bounds.contains(localX,localY))return region;
         return null;
     }
