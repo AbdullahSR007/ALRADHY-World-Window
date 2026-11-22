@@ -80,6 +80,27 @@ public class WorldUpdateTest {
         assertEquals(24,world.prefs.getInt("seconds",0));
     }
 
+    @Test public void localAmbientTrackSurvivesAnEmptyReplacement()throws Exception{
+        File picked=new File(app.getCacheDir(),"picked-audio.wav");
+        byte[] original="sample audio stream".getBytes(StandardCharsets.UTF_8);
+        write(picked,original);
+        android.net.Uri uri=android.net.Uri.fromFile(picked);
+        AmbientMusic.copyFrom(app,uri);
+        write(picked,new byte[0]);
+        try{
+            AmbientMusic.copyFrom(app,uri);
+            fail("An empty replacement must fail");
+        }catch(IOException expected){
+            assertEquals("Empty music stream",expected.getMessage());
+        }
+        try(InputStream saved=AmbientMusic.open(app)){
+            ByteArrayOutputStream bytes=new ByteArrayOutputStream();
+            byte[] buffer=new byte[128];
+            for(int read;(read=saved.read(buffer))!=-1;)bytes.write(buffer,0,read);
+            assertArrayEquals(original,bytes.toByteArray());
+        }
+    }
+
     @Test public void librarySearchFindsArabicNamesAndCountries(){
         Scene riyadh=SceneCatalog.create().stream().filter(scene->scene.title.equals("Riyadh")).findFirst().get();
         assertTrue(LibrarySearch.matches(riyadh,"الرِّياض"));
