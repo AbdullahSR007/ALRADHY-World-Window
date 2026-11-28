@@ -1,5 +1,11 @@
 # ALRADHY WORLD WINDOW — INFINITY
 
+## Immersive Room Mode · Projector Edition (1.4.0)
+
+On the home screen, choose **Projector**. The library includes 11 themed collections, each with 10 distinct videos or still images. Use **Discover on YouTube** to open the supplied search in YouTube or a browser. Scene options include the original source, author and license, Favorites, and custom playlists. **Resume room** restores the last scene and video position.
+
+Press OK or Up on a remote, or tap or click the scene, to open the player panel. It hides after eight seconds of inactivity. Back closes the panel or returns to the library. The Picture tab provides independent Wall and Ceiling profiles. [Projector setup and content credits](docs/PROJECTOR-EDITION.md)
+
 ## Recommended FREE build — Windows laptop
 
 **No GitHub Actions minutes or payments required.** Build locally with the permanent release signing key. Read [FREE-BUILD-WINDOWS.md](docs/FREE-BUILD-WINDOWS.md) for one-time setup and exact commands. After cloning the private development branch, double-click `scripts/build-free-windows.cmd`; your signed APK will be copied to `Downloads/ALRADHY-APKs/INFINITY` only after a successful local Gradle build.

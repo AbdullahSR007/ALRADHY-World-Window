@@ -1,0 +1,1990 @@
+[
+  {
+    "id": "ocean",
+    "title": "Underwater World",
+    "arabic": "عالم تحت الماء",
+    "query": "4K Underwater Ocean Relaxation 8 hours",
+    "scenes": [
+      {
+        "id": "commons-32341469",
+        "title": "Sea turtle at Koh Tao, Thailand",
+        "credit": "Amada44",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sea_turtle_at_Koh_Tao,_Thailand.ogv",
+        "video": true,
+        "label": "Sea turtle at Koh Tao",
+        "arabic": "سلحفاة بحرية في كو تاو",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3f/Sea_turtle_at_Koh_Tao%2C_Thailand.ogv/Sea_turtle_at_Koh_Tao%2C_Thailand.ogv.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3f/Sea_turtle_at_Koh_Tao%2C_Thailand.ogv/Sea_turtle_at_Koh_Tao%2C_Thailand.ogv.480p.vp9.webm",
+            "width": 854,
+            "height": 480
+          }
+        ]
+      },
+      {
+        "id": "commons-160681575",
+        "title": "Video of a flight over a cold-water coral reef (Ifremer 00842-95365)",
+        "credit": "Marie-Claire Fabri (Ifremer), Aurelien Arnaubec (Ifremer), Tim Autin (Ifremer), Sebastien Muzet (Pix-Fafctory), Olivier Dugornay (Ifremer)",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Video_of_a_flight_over_a_cold-water_coral_reef_(Ifremer_00842-95365).webm",
+        "video": true,
+        "label": "Cold-water coral reef flyover",
+        "arabic": "جولة فوق شعاب المياه الباردة",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/60/Video_of_a_flight_over_a_cold-water_coral_reef_%28Ifremer_00842-95365%29.webm/Video_of_a_flight_over_a_cold-water_coral_reef_%28Ifremer_00842-95365%29.webm.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/60/Video_of_a_flight_over_a_cold-water_coral_reef_%28Ifremer_00842-95365%29.webm/Video_of_a_flight_over_a_cold-water_coral_reef_%28Ifremer_00842-95365%29.webm.1080p.vp9.webm",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Video_of_a_flight_over_a_cold-water_coral_reef_%28Ifremer_00842-95365%29.webm",
+            "width": 1920,
+            "height": 1080
+          }
+        ]
+      },
+      {
+        "id": "commons-149572926",
+        "title": "Davies Reef (GBR) Underwater Camera 18 Month Time Lapse in 30 sec",
+        "credit": "Australian Institute of Marine Science",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Davies_Reef_(GBR)_Underwater_Camera_18_Month_Time_Lapse_in_30_sec.webm",
+        "video": true,
+        "label": "Davies Reef time-lapse",
+        "arabic": "تصوير زمني لشعاب ديفيز",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9d/Davies_Reef_%28GBR%29_Underwater_Camera_18_Month_Time_Lapse_in_30_sec.webm/Davies_Reef_%28GBR%29_Underwater_Camera_18_Month_Time_Lapse_in_30_sec.webm.240p.vp9.webm",
+            "width": 324,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Davies_Reef_%28GBR%29_Underwater_Camera_18_Month_Time_Lapse_in_30_sec.webm",
+            "width": 972,
+            "height": 720
+          }
+        ]
+      },
+      {
+        "id": "commons-58942796",
+        "title": "Jellyfish- 2016 Deepwater Exploration of the Marianas",
+        "credit": "oceanexplorergov",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Jellyfish-_2016_Deepwater_Exploration_of_the_Marianas.webm",
+        "video": true,
+        "label": "Deep-sea jellyfish",
+        "arabic": "قنديل في أعماق البحر",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c1/Jellyfish-_2016_Deepwater_Exploration_of_the_Marianas.webm/Jellyfish-_2016_Deepwater_Exploration_of_the_Marianas.webm.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c1/Jellyfish-_2016_Deepwater_Exploration_of_the_Marianas.webm/Jellyfish-_2016_Deepwater_Exploration_of_the_Marianas.webm.1080p.vp9.webm",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Jellyfish-_2016_Deepwater_Exploration_of_the_Marianas.webm",
+            "width": 1920,
+            "height": 1080
+          }
+        ]
+      },
+      {
+        "id": "commons-112718548",
+        "title": "Okeanos Explorer PR and USVI Dive 8- Psychedelic Medusa-NOAA-1280x720",
+        "credit": "National Oceanic and Atmospheric Administration",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Okeanos_Explorer_PR_and_USVI_Dive_8-_Psychedelic_Medusa-NOAA-1280x720.webm",
+        "video": true,
+        "label": "Psychedelic medusa",
+        "arabic": "قنديل بحري متعدد الألوان",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9f/Okeanos_Explorer_PR_and_USVI_Dive_8-_Psychedelic_Medusa-NOAA-1280x720.webm/Okeanos_Explorer_PR_and_USVI_Dive_8-_Psychedelic_Medusa-NOAA-1280x720.webm.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Okeanos_Explorer_PR_and_USVI_Dive_8-_Psychedelic_Medusa-NOAA-1280x720.webm",
+            "width": 1280,
+            "height": 720
+          }
+        ]
+      },
+      {
+        "id": "commons-11137678",
+        "title": "Coral Outcrop Flynn Reef",
+        "credit": "Toby Hudson",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Coral_Outcrop_Flynn_Reef.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Coral_Outcrop_Flynn_Reef.jpg/1920px-Coral_Outcrop_Flynn_Reef.jpg",
+        "video": false,
+        "width": 4000,
+        "height": 3000,
+        "label": "Flynn Reef coral outcrop",
+        "arabic": "تكوينات مرجانية في شعاب فلين"
+      },
+      {
+        "id": "commons-111001974",
+        "title": "Fish swarm through the kelp forest",
+        "credit": "oliver.dodd",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Fish_swarm_through_the_kelp_forest.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Fish_swarm_through_the_kelp_forest.jpg/1920px-Fish_swarm_through_the_kelp_forest.jpg",
+        "video": false,
+        "width": 4256,
+        "height": 2832,
+        "label": "Fish in a kelp forest",
+        "arabic": "سرب أسماك في غابة عشب البحر"
+      },
+      {
+        "id": "commons-10489045",
+        "title": "Underwater portrait of green turtle",
+        "credit": "Brocken Inaglory",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Underwater_portrait_of_green_turtle.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Underwater_portrait_of_green_turtle.jpg",
+        "video": false,
+        "width": 1881,
+        "height": 1777,
+        "label": "Green turtle portrait",
+        "arabic": "صورة لسلحفاة خضراء"
+      },
+      {
+        "id": "commons-22710422",
+        "title": "Kelp forest at Strawberry Rocks PC013138",
+        "credit": "Peter Southwood",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kelp_forest_at_Strawberry_Rocks_PC013138.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Kelp_forest_at_Strawberry_Rocks_PC013138.jpg/1920px-Kelp_forest_at_Strawberry_Rocks_PC013138.jpg",
+        "video": false,
+        "width": 3648,
+        "height": 2736,
+        "label": "Strawberry Rocks kelp forest",
+        "arabic": "غابة عشب البحر عند صخور ستروبيري"
+      },
+      {
+        "id": "commons-118882160",
+        "title": "Coral (Annella mollis), parque nacional Ras Muhammad, Egipto, 2022-03-28, DD 108",
+        "credit": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Coral_(Annella_mollis),_parque_nacional_Ras_Muhammad,_Egipto,_2022-03-28,_DD_108.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Coral_%28Annella_mollis%29%2C_parque_nacional_Ras_Muhammad%2C_Egipto%2C_2022-03-28%2C_DD_108.jpg/1920px-Coral_%28Annella_mollis%29%2C_parque_nacional_Ras_Muhammad%2C_Egipto%2C_2022-03-28%2C_DD_108.jpg",
+        "video": false,
+        "width": 4720,
+        "height": 4720,
+        "label": "Soft coral of Ras Muhammad",
+        "arabic": "مرجان لين في رأس محمد"
+      }
+    ]
+  },
+  {
+    "id": "forest",
+    "title": "Enchanted Forest",
+    "arabic": "الغابة الساحرة",
+    "query": "4K Enchanted Forest Ambience",
+    "scenes": [
+      {
+        "id": "commons-47087190",
+        "title": "Tower In Mashpi Cloud Forest",
+        "credit": "moctavio",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tower_In_Mashpi_Cloud_Forest.webm",
+        "video": true,
+        "label": "Mashpi cloud forest",
+        "arabic": "غابة ماشبي السحابية",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/31/Tower_In_Mashpi_Cloud_Forest.webm/Tower_In_Mashpi_Cloud_Forest.webm.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/31/Tower_In_Mashpi_Cloud_Forest.webm/Tower_In_Mashpi_Cloud_Forest.webm.1080p.vp9.webm",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Tower_In_Mashpi_Cloud_Forest.webm",
+            "width": 1920,
+            "height": 1080
+          }
+        ]
+      },
+      {
+        "id": "commons-83684802",
+        "title": "Sri Lanka cloud forest, tall trees in fog",
+        "credit": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sri_Lanka_cloud_forest,_tall_trees_in_fog.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Sri_Lanka_cloud_forest%2C_tall_trees_in_fog.jpg/1920px-Sri_Lanka_cloud_forest%2C_tall_trees_in_fog.jpg",
+        "video": false,
+        "width": 3072,
+        "height": 2048,
+        "label": "Fog among tall Sri Lankan trees",
+        "arabic": "الضباب بين أشجار سريلانكا"
+      },
+      {
+        "id": "commons-196107740",
+        "title": "Mossy cloud forest plants",
+        "credit": "Javith Dulnita",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Mossy_cloud_forest_plants.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Mossy_cloud_forest_plants.jpg/1920px-Mossy_cloud_forest_plants.jpg",
+        "video": false,
+        "width": 3000,
+        "height": 1912,
+        "label": "Moss in the cloud forest",
+        "arabic": "طحالب الغابة السحابية"
+      },
+      {
+        "id": "commons-133782006",
+        "title": "Misty Forest of Merapi",
+        "credit": "Ake Widyastomo Putro",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Misty_Forest_of_Merapi.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Misty_Forest_of_Merapi.jpg/1920px-Misty_Forest_of_Merapi.jpg",
+        "video": false,
+        "width": 4000,
+        "height": 2250,
+        "label": "Misty forest of Merapi",
+        "arabic": "غابة ميرابي الضبابية"
+      },
+      {
+        "id": "commons-184550351",
+        "title": "Humpback trail-Tongass-AM-021 (52503263893)",
+        "credit": "Forest Service Alaska Region, USDA",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Humpback_trail-Tongass-AM-021_(52503263893).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Humpback_trail-Tongass-AM-021_%2852503263893%29.jpg/1920px-Humpback_trail-Tongass-AM-021_%2852503263893%29.jpg",
+        "video": false,
+        "width": 4032,
+        "height": 3024,
+        "label": "Humpback Trail, Tongass",
+        "arabic": "مسار هامباك في تونغاس"
+      },
+      {
+        "id": "commons-79387414",
+        "title": "Sun getting through fog in the New Zealand bush, Bryant Range",
+        "credit": "Michal Klajban",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sun_getting_through_fog_in_the_New_Zealand_bush,_Bryant_Range.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Sun_getting_through_fog_in_the_New_Zealand_bush%2C_Bryant_Range.jpg/1920px-Sun_getting_through_fog_in_the_New_Zealand_bush%2C_Bryant_Range.jpg",
+        "video": false,
+        "width": 5464,
+        "height": 3643,
+        "label": "Sun through New Zealand bush",
+        "arabic": "ضوء الشمس في أدغال نيوزيلندا"
+      },
+      {
+        "id": "commons-155089187",
+        "title": "Sun rays through fir forest, Großer Feldberg",
+        "credit": "Gerda Arendt",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Sun_rays_through_fir_forest,_Gro%C3%9Fer_Feldberg.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Sun_rays_through_fir_forest%2C_Gro%C3%9Fer_Feldberg.jpg/1920px-Sun_rays_through_fir_forest%2C_Gro%C3%9Fer_Feldberg.jpg",
+        "video": false,
+        "width": 3071,
+        "height": 2304,
+        "label": "Light through the Feldberg firs",
+        "arabic": "الضوء بين أشجار التنوب في فيلدبرغ"
+      },
+      {
+        "id": "commons-78993322",
+        "title": "Dirfi, forest sun rays",
+        "credit": "Stathis floros",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Dirfi,_forest_sun_rays.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Dirfi%2C_forest_sun_rays.jpg/1920px-Dirfi%2C_forest_sun_rays.jpg",
+        "video": false,
+        "width": 3399,
+        "height": 2381,
+        "label": "Forest sun rays in Dirfi",
+        "arabic": "أشعة الشمس في غابة ديرفي"
+      },
+      {
+        "id": "commons-81409919",
+        "title": "Alexandre Calame, An Ancient Pine Forest with a Mountain Stream, 1847, NGA 110822",
+        "credit": "Alexandre Calame",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Alexandre_Calame,_An_Ancient_Pine_Forest_with_a_Mountain_Stream,_1847,_NGA_110822.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Alexandre_Calame%2C_An_Ancient_Pine_Forest_with_a_Mountain_Stream%2C_1847%2C_NGA_110822.jpg/1920px-Alexandre_Calame%2C_An_Ancient_Pine_Forest_with_a_Mountain_Stream%2C_1847%2C_NGA_110822.jpg",
+        "video": false,
+        "width": 4000,
+        "height": 2932,
+        "label": "An ancient pine forest with a stream",
+        "arabic": "لوحة غابة صنوبر قديمة وجدول"
+      },
+      {
+        "id": "commons-68910758",
+        "title": "Ancient Bristlecone Pine Forest (3739431795)",
+        "credit": "Pacific Southwest Region 5",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Ancient_Bristlecone_Pine_Forest_(3739431795).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Ancient_Bristlecone_Pine_Forest_%283739431795%29.jpg/1920px-Ancient_Bristlecone_Pine_Forest_%283739431795%29.jpg",
+        "video": false,
+        "width": 3008,
+        "height": 2000,
+        "label": "Ancient bristlecone pines",
+        "arabic": "أشجار صنوبر بريستلكون المعمّرة"
+      }
+    ]
+  },
+  {
+    "id": "aurora",
+    "title": "Northern Lights",
+    "arabic": "الشفق القطبي",
+    "query": "4K Northern Lights 8 Hours",
+    "scenes": [
+      {
+        "id": "commons-69881016",
+        "title": "Time-lapse of Aurora Borealis in Norway",
+        "credit": "Christer Olsen",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Time-lapse_of_Aurora_Borealis_in_Norway.webm",
+        "video": true,
+        "label": "Norwegian aurora time-lapse",
+        "arabic": "تصوير زمني للشفق في النرويج",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3e/Time-lapse_of_Aurora_Borealis_in_Norway.webm/Time-lapse_of_Aurora_Borealis_in_Norway.webm.240p.vp9.webm",
+            "width": 320,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Time-lapse_of_Aurora_Borealis_in_Norway.webm",
+            "width": 960,
+            "height": 720
+          }
+        ]
+      },
+      {
+        "id": "commons-197917900",
+        "title": "Alaskan Aurora Time Lapse (SVS15077)",
+        "credit": "NASA's Scientific Visualization Studio - Amentum Services, Inc./Mike Toillion",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Alaskan_Aurora_Time_Lapse_(SVS15077).webm",
+        "video": true,
+        "label": "Alaskan aurora time-lapse",
+        "arabic": "تصوير زمني للشفق في ألاسكا",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c5/Alaskan_Aurora_Time_Lapse_%28SVS15077%29.webm/Alaskan_Aurora_Time_Lapse_%28SVS15077%29.webm.240p.vp9.webm",
+            "width": 360,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c5/Alaskan_Aurora_Time_Lapse_%28SVS15077%29.webm/Alaskan_Aurora_Time_Lapse_%28SVS15077%29.webm.1080p.vp9.webm",
+            "width": 1616,
+            "height": 1080
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Alaskan_Aurora_Time_Lapse_%28SVS15077%29.webm",
+            "width": 4240,
+            "height": 2832
+          }
+        ]
+      },
+      {
+        "id": "commons-40304660",
+        "title": "Aurora borealis timelapse",
+        "credit": "Harriniva Hotels&Safaris",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Aurora_borealis_timelapse.webm",
+        "video": true,
+        "label": "Dancing aurora",
+        "arabic": "الشفق الراقص",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/df/Aurora_borealis_timelapse.webm/Aurora_borealis_timelapse.webm.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/df/Aurora_borealis_timelapse.webm/Aurora_borealis_timelapse.webm.1080p.vp9.webm",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Aurora_borealis_timelapse.webm",
+            "width": 1920,
+            "height": 1080
+          }
+        ]
+      },
+      {
+        "id": "commons-148465799",
+        "title": "Aurora Borealis over Spruce Woods, Manitoba",
+        "credit": "HachiBoy",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Aurora_Borealis_over_Spruce_Woods,_Manitoba.webm",
+        "video": true,
+        "label": "Aurora over Manitoba",
+        "arabic": "الشفق فوق مانيتوبا",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/28/Aurora_Borealis_over_Spruce_Woods%2C_Manitoba.webm/Aurora_Borealis_over_Spruce_Woods%2C_Manitoba.webm.240p.vp9.webm",
+            "width": 362,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/28/Aurora_Borealis_over_Spruce_Woods%2C_Manitoba.webm/Aurora_Borealis_over_Spruce_Woods%2C_Manitoba.webm.1080p.vp9.webm",
+            "width": 1630,
+            "height": 1080
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Aurora_Borealis_over_Spruce_Woods%2C_Manitoba.webm",
+            "width": 4928,
+            "height": 3264
+          }
+        ]
+      },
+      {
+        "id": "commons-184521400",
+        "title": "Aurora-Iceland Northern Lights timelapse 2026-02-06.hd",
+        "credit": "G. Edward Johnson",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Aurora-Iceland_Northern_Lights_timelapse_2026-02-06.hd.webm",
+        "video": true,
+        "label": "Iceland northern lights time-lapse",
+        "arabic": "تصوير زمني للشفق في آيسلندا",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/ff/Aurora-Iceland_Northern_Lights_timelapse_2026-02-06.hd.webm/Aurora-Iceland_Northern_Lights_timelapse_2026-02-06.hd.webm.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/ff/Aurora-Iceland_Northern_Lights_timelapse_2026-02-06.hd.webm/Aurora-Iceland_Northern_Lights_timelapse_2026-02-06.hd.webm.1080p.vp9.webm",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Aurora-Iceland_Northern_Lights_timelapse_2026-02-06.hd.webm",
+            "width": 1920,
+            "height": 1080
+          }
+        ]
+      },
+      {
+        "id": "commons-49635123",
+        "title": "Northern Lights over Lake Myvatn",
+        "credit": "Omote",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Northern_Lights_over_Lake_Myvatn.webm",
+        "video": true,
+        "label": "Aurora over Lake Mývatn",
+        "arabic": "الشفق فوق بحيرة ميفاتن",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4a/Northern_Lights_over_Lake_Myvatn.webm/Northern_Lights_over_Lake_Myvatn.webm.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Northern_Lights_over_Lake_Myvatn.webm",
+            "width": 1280,
+            "height": 720
+          }
+        ]
+      },
+      {
+        "id": "commons-153913455",
+        "title": "Glacier Bay Entrance Night Sky with Aurora and Moon",
+        "credit": "National Park Service",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Glacier_Bay_Entrance_Night_Sky_with_Aurora_and_Moon.webm",
+        "video": true,
+        "label": "Moon and aurora over Glacier Bay",
+        "arabic": "القمر والشفق فوق خليج غلاسيير",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ef/Glacier_Bay_Entrance_Night_Sky_with_Aurora_and_Moon.webm/Glacier_Bay_Entrance_Night_Sky_with_Aurora_and_Moon.webm.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ef/Glacier_Bay_Entrance_Night_Sky_with_Aurora_and_Moon.webm/Glacier_Bay_Entrance_Night_Sky_with_Aurora_and_Moon.webm.1080p.vp9.webm",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Glacier_Bay_Entrance_Night_Sky_with_Aurora_and_Moon.webm",
+            "width": 1920,
+            "height": 1080
+          }
+        ]
+      },
+      {
+        "id": "commons-19144988",
+        "title": "Aurora borealis above Storfjorden and the Lyngen Alps in moonlight, 2012 March",
+        "credit": "Ximonic (Simo Räsänen)",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Aurora_borealis_above_Storfjorden_and_the_Lyngen_Alps_in_moonlight,_2012_March.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Aurora_borealis_above_Storfjorden_and_the_Lyngen_Alps_in_moonlight%2C_2012_March.jpg/1920px-Aurora_borealis_above_Storfjorden_and_the_Lyngen_Alps_in_moonlight%2C_2012_March.jpg",
+        "video": false,
+        "width": 5580,
+        "height": 1535,
+        "label": "Moonlit Lyngen Alps",
+        "arabic": "جبال لينغن تحت ضوء القمر"
+      },
+      {
+        "id": "commons-203340552",
+        "title": "Aurora borealis substorm at Brosmetinden Kvaløya Tromsø by Alshemal Norway (September 2025)",
+        "credit": "Alshemal Norway",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Aurora_borealis_substorm_at_Brosmetinden_Kval%C3%B8ya_Troms%C3%B8_by_Alshemal_Norway_(September_2025).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Aurora_borealis_substorm_at_Brosmetinden_Kval%C3%B8ya_Troms%C3%B8_by_Alshemal_Norway_%28September_2025%29.jpg/1920px-Aurora_borealis_substorm_at_Brosmetinden_Kval%C3%B8ya_Troms%C3%B8_by_Alshemal_Norway_%28September_2025%29.jpg",
+        "video": false,
+        "width": 5781,
+        "height": 3854,
+        "label": "Aurora over Kvaløya",
+        "arabic": "الشفق فوق كفالøيا"
+      },
+      {
+        "id": "commons-203468491",
+        "title": "Aurora borealis over snowy mountains, South Iceland (DSC01438)",
+        "credit": "Tetiana Stepanets",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_snowy_mountains,_South_Iceland_(DSC01438).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Aurora_borealis_over_snowy_mountains%2C_South_Iceland_%28DSC01438%29.jpg/1920px-Aurora_borealis_over_snowy_mountains%2C_South_Iceland_%28DSC01438%29.jpg",
+        "video": false,
+        "width": 2400,
+        "height": 1600,
+        "label": "Aurora over snowy South Iceland",
+        "arabic": "الشفق فوق ثلوج جنوب آيسلندا"
+      }
+    ]
+  },
+  {
+    "id": "winter",
+    "title": "Winter Villages",
+    "arabic": "قرى الشتاء",
+    "query": "Christmas Village Ambience 4K",
+    "scenes": [
+      {
+        "id": "commons-74313487",
+        "title": "Norwegian wood cabin in Rekdalsetra covered in snow - Rekdal, Vestnes, Norway 2017-12-29",
+        "credit": "Mænsard vokser",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Norwegian_wood_cabin_in_Rekdalsetra_covered_in_snow_-_Rekdal,_Vestnes,_Norway_2017-12-29.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Norwegian_wood_cabin_in_Rekdalsetra_covered_in_snow_-_Rekdal%2C_Vestnes%2C_Norway_2017-12-29.jpg/1920px-Norwegian_wood_cabin_in_Rekdalsetra_covered_in_snow_-_Rekdal%2C_Vestnes%2C_Norway_2017-12-29.jpg",
+        "video": false,
+        "width": 3491,
+        "height": 2614,
+        "label": "Snowbound Rekdalsetra cabin",
+        "arabic": "كوخ ريكْدالسيترا المغمور بالثلج"
+      },
+      {
+        "id": "commons-84276948",
+        "title": "Voss folkemuseum openair cultural heritage museum Mølstertunet old farm seen from Voss Gondol gondola lift cableway (taubane) Vossevangen village Blue winter afternoon light Snow Voss Norway Aerial photo 2019-11-20 0905",
+        "credit": "Wolfmann",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Voss_folkemuseum_openair_cultural_heritage_museum_M%C3%B8lstertunet_old_farm_seen_from_Voss_Gondol_gondola_lift_cableway_(taubane)_Vossevangen_village_Blue_winter_afternoon_light_Snow_Voss_Norway_Aerial_photo_2019-11-20_0905.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Voss_folkemuseum_openair_cultural_heritage_museum_M%C3%B8lstertunet_old_farm_seen_from_Voss_Gondol_gondola_lift_cableway_%28taubane%29_Vossevangen_village_Blue_winter_afternoon_light_Snow_Voss_Norway_Aerial_photo_2019-11-20_0905.jpg/1920px-thumbnail.jpg",
+        "video": false,
+        "width": 5038,
+        "height": 3358,
+        "label": "Blue winter afternoon in Voss",
+        "arabic": "شتاء فوس تحت الضوء الأزرق"
+      },
+      {
+        "id": "commons-178793136",
+        "title": "Sakrisøy village and mountains Lofoten Norway",
+        "credit": "Smtunli",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sakris%C3%B8y_village_and_mountains_Lofoten_Norway.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Sakris%C3%B8y_village_and_mountains_Lofoten_Norway.jpg/1920px-Sakris%C3%B8y_village_and_mountains_Lofoten_Norway.jpg",
+        "video": false,
+        "width": 2048,
+        "height": 1365,
+        "label": "Sakrisøy village and mountains",
+        "arabic": "قرية ساكريسوي والجبال"
+      },
+      {
+        "id": "commons-185531754",
+        "title": "Dülmen, Hausdülmen, Ortsansicht -- 2026 -- 0277-81",
+        "credit": "Dietmar Rabich",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Hausd%C3%BClmen,_Ortsansicht_--_2026_--_0277-81.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/D%C3%BClmen%2C_Hausd%C3%BClmen%2C_Ortsansicht_--_2026_--_0277-81.jpg/1920px-D%C3%BClmen%2C_Hausd%C3%BClmen%2C_Ortsansicht_--_2026_--_0277-81.jpg",
+        "video": false,
+        "width": 7121,
+        "height": 4006,
+        "label": "Winter in Hausdülmen",
+        "arabic": "الشتاء في هاوس دولمن"
+      },
+      {
+        "id": "commons-38911330",
+        "title": "Snow in Ogimachi Area, Shirakawa village, Gifu",
+        "credit": "そらみみ",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Snow_in_Ogimachi_Area,_Shirakawa_village,_Gifu.JPG",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Snow_in_Ogimachi_Area%2C_Shirakawa_village%2C_Gifu.JPG/1920px-Snow_in_Ogimachi_Area%2C_Shirakawa_village%2C_Gifu.JPG",
+        "video": false,
+        "width": 3264,
+        "height": 2448,
+        "label": "Snow in Ogimachi",
+        "arabic": "ثلوج أوغيماتشي"
+      },
+      {
+        "id": "commons-71468422",
+        "title": "Shirakawa Go At Night (198621599)",
+        "credit": "Yoshiyuki Ito",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Shirakawa_Go_At_Night_(198621599).jpeg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Shirakawa_Go_At_Night_%28198621599%29.jpeg/1920px-Shirakawa_Go_At_Night_%28198621599%29.jpeg",
+        "video": false,
+        "width": 2048,
+        "height": 1366,
+        "label": "Shirakawa-go at night",
+        "arabic": "شيراكاوا غو ليلًا"
+      },
+      {
+        "id": "commons-17601843",
+        "title": "Shirakawa-go 002",
+        "credit": "tsuda from Tsushima, Aichi, Japan",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Shirakawa-go_002.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Shirakawa-go_002.jpg/1920px-Shirakawa-go_002.jpg",
+        "video": false,
+        "width": 2048,
+        "height": 1364,
+        "label": "Gassho houses in winter",
+        "arabic": "بيوت غاشّو في الشتاء"
+      },
+      {
+        "id": "commons-64293941",
+        "title": "Print, Kambara, Snow at Twilight, in The Fifty-Three Stations of the Tokaido Road (Tokaido Gojusan Tsugi-no Uchi), ca. 1834 (CH 18608833)",
+        "credit": "Utagawa Hiroshige",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Print,_Kambara,_Snow_at_Twilight,_in_The_Fifty-Three_Stations_of_the_Tokaido_Road_(Tokaido_Gojusan_Tsugi-no_Uchi),_ca._1834_(CH_18608833).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Print%2C_Kambara%2C_Snow_at_Twilight%2C_in_The_Fifty-Three_Stations_of_the_Tokaido_Road_%28Tokaido_Gojusan_Tsugi-no_Uchi%29%2C_ca._1834_%28CH_18608833%29.jpg/1920px-Print%2C_Kambara%2C_Snow_at_Twilight%2C_in_The_Fifty-Three_Stations_of_the_Tokaido_Road_%28Tokaido_Gojusan_Tsugi-no_Uchi%29%2C_ca._1834_%28CH_18608833%29.jpg",
+        "video": false,
+        "width": 4096,
+        "height": 2688,
+        "label": "Kambara, snow at twilight",
+        "arabic": "لوحة ثلوج كامبارا عند الغسق"
+      },
+      {
+        "id": "commons-74313486",
+        "title": "Cabins of Rekdalsetra area covered in snow - Rekdal, Vestnes, Norway 2017-12-29",
+        "credit": "Mænsard vokser",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Cabins_of_Rekdalsetra_area_covered_in_snow_-_Rekdal,_Vestnes,_Norway_2017-12-29.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Cabins_of_Rekdalsetra_area_covered_in_snow_-_Rekdal%2C_Vestnes%2C_Norway_2017-12-29.jpg/1920px-Cabins_of_Rekdalsetra_area_covered_in_snow_-_Rekdal%2C_Vestnes%2C_Norway_2017-12-29.jpg",
+        "video": false,
+        "width": 3487,
+        "height": 2614,
+        "label": "Cabins across the snowy hillside",
+        "arabic": "أكواخ على التل الثلجي"
+      },
+      {
+        "id": "commons-185531720",
+        "title": "Dülmen, Hausdülmen, Ortsansicht -- 2026 -- 0257-61",
+        "credit": "Dietmar Rabich",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Hausd%C3%BClmen,_Ortsansicht_--_2026_--_0257-61.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/D%C3%BClmen%2C_Hausd%C3%BClmen%2C_Ortsansicht_--_2026_--_0257-61.jpg/1920px-D%C3%BClmen%2C_Hausd%C3%BClmen%2C_Ortsansicht_--_2026_--_0257-61.jpg",
+        "video": false,
+        "width": 7205,
+        "height": 4913,
+        "label": "Snowy lanes in Hausdülmen",
+        "arabic": "ممرات ثلجية في هاوس دولمن"
+      }
+    ]
+  },
+  {
+    "id": "space",
+    "title": "Space and Galaxies",
+    "arabic": "الفضاء والمجرات",
+    "query": "4K Space Journey Ambience",
+    "scenes": [
+      {
+        "id": "commons-151642368",
+        "title": "Carina Nebula Webb vs Hubble (SVS31197 - carina nebula 2160p30 h265)",
+        "credit": "NASA Goddard Space Flight Center · Mark Malanoski",
+        "license": "NASA media usage guidelines",
+        "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "source": "https://svs.gsfc.nasa.gov/31197/",
+        "video": true,
+        "label": "Carina Nebula, Webb and Hubble",
+        "arabic": "سديم كارينا بعدستي ويب وهابل",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/22/Carina_Nebula_Webb_vs_Hubble_%28SVS31197_-_carina_nebula_2160p30_h265%29.webm/Carina_Nebula_Webb_vs_Hubble_%28SVS31197_-_carina_nebula_2160p30_h265%29.webm.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/22/Carina_Nebula_Webb_vs_Hubble_%28SVS31197_-_carina_nebula_2160p30_h265%29.webm/Carina_Nebula_Webb_vs_Hubble_%28SVS31197_-_carina_nebula_2160p30_h265%29.webm.1080p.vp9.webm",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Carina_Nebula_Webb_vs_Hubble_%28SVS31197_-_carina_nebula_2160p30_h265%29.webm",
+            "width": 3840,
+            "height": 2160
+          }
+        ]
+      },
+      {
+        "id": "commons-75928870",
+        "title": "New Horizons flyby of Pluto (Eyes on the Solar System)",
+        "credit": "Jet Propulsion Laboratory",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:New_Horizons_flyby_of_Pluto_(Eyes_on_the_Solar_System).ogv",
+        "video": true,
+        "label": "New Horizons flyby of Pluto",
+        "arabic": "تحليق نيو هورايزنز قرب بلوتو",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bd/New_Horizons_flyby_of_Pluto_%28Eyes_on_the_Solar_System%29.ogv/New_Horizons_flyby_of_Pluto_%28Eyes_on_the_Solar_System%29.ogv.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bd/New_Horizons_flyby_of_Pluto_%28Eyes_on_the_Solar_System%29.ogv/New_Horizons_flyby_of_Pluto_%28Eyes_on_the_Solar_System%29.ogv.1080p.vp9.webm",
+            "width": 1920,
+            "height": 1080
+          }
+        ]
+      },
+      {
+        "id": "commons-151206227",
+        "title": "Solar Eclipse Animation Elements (SVS5093 - totalGlow 4k 60fps 4-14-2023a 2160p60 2)",
+        "credit": "NASA's Scientific Visualization Studio - SSAI/Andrew J Christensen, ADNET Systems, Inc./Laurence Schuler, ADNET Systems, Inc./Ian Jones, NASA/GSFC/C. Alex Young, NASA/GSFC/Michael S. Kirk, Catholic University of America/Carina R. Alden",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Solar_Eclipse_Animation_Elements_(SVS5093_-_totalGlow_4k_60fps_4-14-2023a_2160p60_2).webm",
+        "video": true,
+        "label": "Total solar eclipse animation",
+        "arabic": "محاكاة كسوف الشمس الكلي",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e3/Solar_Eclipse_Animation_Elements_%28SVS5093_-_totalGlow_4k_60fps_4-14-2023a_2160p60_2%29.webm/Solar_Eclipse_Animation_Elements_%28SVS5093_-_totalGlow_4k_60fps_4-14-2023a_2160p60_2%29.webm.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e3/Solar_Eclipse_Animation_Elements_%28SVS5093_-_totalGlow_4k_60fps_4-14-2023a_2160p60_2%29.webm/Solar_Eclipse_Animation_Elements_%28SVS5093_-_totalGlow_4k_60fps_4-14-2023a_2160p60_2%29.webm.1080p.vp9.webm",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Solar_Eclipse_Animation_Elements_%28SVS5093_-_totalGlow_4k_60fps_4-14-2023a_2160p60_2%29.webm",
+            "width": 3840,
+            "height": 2160
+          }
+        ]
+      },
+      {
+        "id": "commons-1164360",
+        "title": "Orion Nebula - Hubble 2006 mosaic 18000",
+        "credit": "NASA, ESA, M. Robberto (Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Team",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg/1920px-Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg",
+        "video": false,
+        "width": 18000,
+        "height": 18000,
+        "label": "Orion Nebula mosaic",
+        "arabic": "فسيفساء سديم الجبار"
+      },
+      {
+        "id": "commons-516106",
+        "title": "Crab Nebula",
+        "credit": "NASA , ESA , J. Hester and A. Loll (Arizona State University)",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Crab_Nebula.jpg/1920px-Crab_Nebula.jpg",
+        "video": false,
+        "width": 3864,
+        "height": 3864,
+        "label": "Crab Nebula",
+        "arabic": "سديم السرطان"
+      },
+      {
+        "id": "commons-158315655",
+        "title": "Andromeda Galaxy Hubble M31Mosaic 2025 42208x9870",
+        "credit": "NASA, ESA, Benjamin F. Williams (UWashington), Zhuo Chen (UWashington), L. Clifton Johnson (Northwestern); Image Processing: Joseph DePasquale (STScI). [ 1 ]",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_Hubble_M31Mosaic_2025_42208x9870.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Andromeda_Galaxy_Hubble_M31Mosaic_2025_42208x9870.jpg/1920px-Andromeda_Galaxy_Hubble_M31Mosaic_2025_42208x9870.jpg",
+        "video": false,
+        "width": 42208,
+        "height": 9870,
+        "label": "Andromeda Galaxy mosaic",
+        "arabic": "فسيفساء مجرة أندروميدا"
+      },
+      {
+        "id": "commons-18910113",
+        "title": "NGC 2683 Spiral galaxy",
+        "credit": "NASA",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:NGC_2683_Spiral_galaxy.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/NGC_2683_Spiral_galaxy.jpg/1920px-NGC_2683_Spiral_galaxy.jpg",
+        "video": false,
+        "width": 3500,
+        "height": 1813,
+        "label": "Spiral Galaxy NGC 2683",
+        "arabic": "المجرة الحلزونية NGC 2683"
+      },
+      {
+        "id": "commons-119211",
+        "title": "Hubble2005-01-barred-spiral-galaxy-NGC1300",
+        "credit": "NASA, ESA, and The Hubble Heritage Team STScI/AURA)",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Hubble2005-01-barred-spiral-galaxy-NGC1300.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Hubble2005-01-barred-spiral-galaxy-NGC1300.jpg/1920px-Hubble2005-01-barred-spiral-galaxy-NGC1300.jpg",
+        "video": false,
+        "width": 6637,
+        "height": 3787,
+        "label": "Barred Spiral NGC 1300",
+        "arabic": "المجرة الحلزونية القضيبية NGC 1300"
+      },
+      {
+        "id": "commons-130696211",
+        "title": "Webb observes the Hubble Ultra Deep Field (udf-a)",
+        "credit": "NASA, ESA, CSA, J. DePasquale (STScI).",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Webb_observes_the_Hubble_Ultra_Deep_Field_(udf-a).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Webb_observes_the_Hubble_Ultra_Deep_Field_%28udf-a%29.jpg/1920px-Webb_observes_the_Hubble_Ultra_Deep_Field_%28udf-a%29.jpg",
+        "video": false,
+        "width": 10826,
+        "height": 4946,
+        "label": "Webb’s Hubble Ultra Deep Field",
+        "arabic": "حقل هابل فائق العمق بعدسة ويب"
+      },
+      {
+        "id": "commons-1669175",
+        "title": "Comets Kick up Dust in Helix Nebula (PIA09178)",
+        "credit": "NASA/JPL-Caltech/Univ. of Ariz.",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Comets_Kick_up_Dust_in_Helix_Nebula_(PIA09178).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Comets_Kick_up_Dust_in_Helix_Nebula_%28PIA09178%29.jpg/1920px-Comets_Kick_up_Dust_in_Helix_Nebula_%28PIA09178%29.jpg",
+        "video": false,
+        "width": 4279,
+        "height": 3559,
+        "label": "Dust in the Helix Nebula",
+        "arabic": "الغبار في سديم اللولب"
+      }
+    ]
+  },
+  {
+    "id": "falls",
+    "title": "Waterfalls",
+    "arabic": "الشلالات",
+    "query": "4K Waterfalls Relaxation",
+    "scenes": [
+      {
+        "id": "commons-83680176",
+        "title": "Skógafoss waterfall in Iceland",
+        "credit": "Alexander Grebenkov",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sk%C3%B3gafoss_waterfall_in_Iceland.webm",
+        "video": true,
+        "label": "Skógafoss in motion",
+        "arabic": "شلال سكوغافوس",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/54/Sk%C3%B3gafoss_waterfall_in_Iceland.webm/Sk%C3%B3gafoss_waterfall_in_Iceland.webm.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/54/Sk%C3%B3gafoss_waterfall_in_Iceland.webm/Sk%C3%B3gafoss_waterfall_in_Iceland.webm.1080p.vp9.webm",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Sk%C3%B3gafoss_waterfall_in_Iceland.webm",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "url": "asset:///projector/skogafoss.webm",
+            "width": 1920,
+            "height": 1080
+          }
+        ]
+      },
+      {
+        "id": "commons-83680174",
+        "title": "Rjúkandi waterfall in Northern Iceland",
+        "credit": "Alexander Grebenkov",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Rj%C3%BAkandi_waterfall_in_Northern_Iceland.webm",
+        "video": true,
+        "label": "Rjúkandi Falls",
+        "arabic": "شلال ريوكاندي",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a0/Rj%C3%BAkandi_waterfall_in_Northern_Iceland.webm/Rj%C3%BAkandi_waterfall_in_Northern_Iceland.webm.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a0/Rj%C3%BAkandi_waterfall_in_Northern_Iceland.webm/Rj%C3%BAkandi_waterfall_in_Northern_Iceland.webm.1080p.vp9.webm",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Rj%C3%BAkandi_waterfall_in_Northern_Iceland.webm",
+            "width": 1920,
+            "height": 1080
+          }
+        ]
+      },
+      {
+        "id": "commons-83680169",
+        "title": "Gullfoss waterfall in Iceland",
+        "credit": "Alexander Grebenkov",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Gullfoss_waterfall_in_Iceland.webm",
+        "video": true,
+        "label": "Gullfoss in motion",
+        "arabic": "شلال غولفوس",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Gullfoss_waterfall_in_Iceland.webm",
+            "width": 1920,
+            "height": 1080
+          }
+        ]
+      },
+      {
+        "id": "commons-180974135",
+        "title": "202 Svartifoss long exposure timelapse Video by Giles Laurent",
+        "credit": "Giles Laurent",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:202_Svartifoss_long_exposure_timelapse_Video_by_Giles_Laurent.webm",
+        "video": true,
+        "label": "Svartifoss long-exposure time-lapse",
+        "arabic": "تصوير زمني لشلال سفارتيفوس",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/19/202_Svartifoss_long_exposure_timelapse_Video_by_Giles_Laurent.webm/202_Svartifoss_long_exposure_timelapse_Video_by_Giles_Laurent.webm.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/19/202_Svartifoss_long_exposure_timelapse_Video_by_Giles_Laurent.webm/202_Svartifoss_long_exposure_timelapse_Video_by_Giles_Laurent.webm.1080p.vp9.webm",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/202_Svartifoss_long_exposure_timelapse_Video_by_Giles_Laurent.webm",
+            "width": 3840,
+            "height": 2160
+          }
+        ]
+      },
+      {
+        "id": "commons-179501640",
+        "title": "Waterfall-1013190, Dingle Peninsula, Co. Kerry, Ireland",
+        "credit": "Maoileann",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Waterfall-1013190,_Dingle_Peninsula,_Co._Kerry,_Ireland.webm",
+        "video": true,
+        "label": "Waterfall in the Dingle Peninsula",
+        "arabic": "شلال في شبه جزيرة دينغل",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0f/Waterfall-1013190%2C_Dingle_Peninsula%2C_Co._Kerry%2C_Ireland.webm/Waterfall-1013190%2C_Dingle_Peninsula%2C_Co._Kerry%2C_Ireland.webm.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0f/Waterfall-1013190%2C_Dingle_Peninsula%2C_Co._Kerry%2C_Ireland.webm/Waterfall-1013190%2C_Dingle_Peninsula%2C_Co._Kerry%2C_Ireland.webm.1080p.vp9.webm",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Waterfall-1013190%2C_Dingle_Peninsula%2C_Co._Kerry%2C_Ireland.webm",
+            "width": 1920,
+            "height": 1080
+          }
+        ]
+      },
+      {
+        "id": "commons-144779963",
+        "title": "Under bridge cascade at Cascade Springs, Nov 20",
+        "credit": "An Errant Knight",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Under_bridge_cascade_at_Cascade_Springs,_Nov_20.webm",
+        "video": true,
+        "label": "Cascade Springs under the bridge",
+        "arabic": "جريان الماء أسفل جسر كاسكيد سبرينغز",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b8/Under_bridge_cascade_at_Cascade_Springs%2C_Nov_20.webm/Under_bridge_cascade_at_Cascade_Springs%2C_Nov_20.webm.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Under_bridge_cascade_at_Cascade_Springs%2C_Nov_20.webm",
+            "width": 1280,
+            "height": 720
+          }
+        ]
+      },
+      {
+        "id": "commons-135050245",
+        "title": "Staircase Falls timelapse Yosemite CA 2023-07-13 07-23-07 1",
+        "credit": "G. Edward Johnson",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Staircase_Falls_timelapse_Yosemite_CA_2023-07-13_07-23-07_1.webm",
+        "video": true,
+        "label": "Yosemite Staircase Falls",
+        "arabic": "شلال ستيركيس في يوسيميتي",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f9/Staircase_Falls_timelapse_Yosemite_CA_2023-07-13_07-23-07_1.webm/Staircase_Falls_timelapse_Yosemite_CA_2023-07-13_07-23-07_1.webm.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f9/Staircase_Falls_timelapse_Yosemite_CA_2023-07-13_07-23-07_1.webm/Staircase_Falls_timelapse_Yosemite_CA_2023-07-13_07-23-07_1.webm.1080p.vp9.webm",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Staircase_Falls_timelapse_Yosemite_CA_2023-07-13_07-23-07_1.webm",
+            "width": 3840,
+            "height": 2160
+          }
+        ]
+      },
+      {
+        "id": "commons-157492126",
+        "title": "Goðafoss Waterfall, Iceland, 20240716 0854 1138",
+        "credit": "Jakub Hałun",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Go%C3%B0afoss_Waterfall,_Iceland,_20240716_0854_1138.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Go%C3%B0afoss_Waterfall%2C_Iceland%2C_20240716_0854_1138.jpg/1920px-Go%C3%B0afoss_Waterfall%2C_Iceland%2C_20240716_0854_1138.jpg",
+        "video": false,
+        "width": 6016,
+        "height": 4016,
+        "label": "Goðafoss",
+        "arabic": "شلال غودافوس"
+      },
+      {
+        "id": "commons-138783929",
+        "title": "Cascade Falls Virginia",
+        "credit": "LacDa.19",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Cascade_Falls_Virginia.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Cascade_Falls_Virginia.jpg/1920px-Cascade_Falls_Virginia.jpg",
+        "video": false,
+        "width": 4684,
+        "height": 2988,
+        "label": "Cascade Falls, Virginia",
+        "arabic": "شلال كاسكيد في فيرجينيا"
+      },
+      {
+        "id": "commons-69582441",
+        "title": "Tropical waterfall Malaysia",
+        "credit": "Liskandar",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tropical_waterfall_Malaysia.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Tropical_waterfall_Malaysia.jpg",
+        "video": false,
+        "width": 1920,
+        "height": 1080,
+        "label": "Tropical waterfall in Malaysia",
+        "arabic": "شلال استوائي في ماليزيا"
+      }
+    ]
+  },
+  {
+    "id": "rain",
+    "title": "Rainy Cities",
+    "arabic": "مدن تحت المطر",
+    "query": "4K Rainy City Ambience",
+    "scenes": [
+      {
+        "id": "commons-161160935",
+        "title": "Heavy rain in early spring in Tokyo",
+        "credit": "Fumikas Sagisavas",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Heavy_rain_in_early_spring_in_Tokyo.webm",
+        "video": true,
+        "label": "Early-spring rain in Tokyo",
+        "arabic": "أمطار بداية الربيع في طوكيو",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Heavy_rain_in_early_spring_in_Tokyo.webm",
+            "width": 1280,
+            "height": 720
+          }
+        ]
+      },
+      {
+        "id": "commons-79755054",
+        "title": "Cyclist riding passengers on a street in the rain at night in New York City, U.S.A",
+        "credit": "IIP Photo Archive",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Cyclist_riding_passengers_on_a_street_in_the_rain_at_night_in_New_York_City,_U.S.A.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Cyclist_riding_passengers_on_a_street_in_the_rain_at_night_in_New_York_City%2C_U.S.A.jpg",
+        "video": false,
+        "width": 1600,
+        "height": 1600,
+        "label": "Cyclist on a rainy New York street",
+        "arabic": "دراجة في شوارع نيويورك الممطرة"
+      },
+      {
+        "id": "commons-27359573",
+        "title": "Barclays Center Rain Night",
+        "credit": "Mikhail Kim",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Barclays_Center_Rain_Night.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Barclays_Center_Rain_Night.jpg/1920px-Barclays_Center_Rain_Night.jpg",
+        "video": false,
+        "width": 3264,
+        "height": 2448,
+        "label": "Barclays Center in the rain",
+        "arabic": "مطر الليل عند مركز باركليز"
+      },
+      {
+        "id": "commons-103940870",
+        "title": "Delhi, India, Rain, Street at night",
+        "credit": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Delhi,_India,_Rain,_Street_at_night.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Delhi%2C_India%2C_Rain%2C_Street_at_night.jpg/1920px-Delhi%2C_India%2C_Rain%2C_Street_at_night.jpg",
+        "video": false,
+        "width": 3072,
+        "height": 2048,
+        "label": "Delhi street at night",
+        "arabic": "شارع دلهي في ليلة ممطرة"
+      },
+      {
+        "id": "commons-175821569",
+        "title": "Street corner at night in the rain, Rio de Janeiro",
+        "credit": "Wilfredor",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Street_corner_at_night_in_the_rain,_Rio_de_Janeiro.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Street_corner_at_night_in_the_rain%2C_Rio_de_Janeiro.jpg/1920px-Street_corner_at_night_in_the_rain%2C_Rio_de_Janeiro.jpg",
+        "video": false,
+        "width": 8256,
+        "height": 5504,
+        "label": "Rain at a Rio street corner",
+        "arabic": "مطر الليل في أحد شوارع ريو"
+      },
+      {
+        "id": "commons-196568889",
+        "title": "City streets; Reflections on the street surface after rain",
+        "credit": "Tarasna0922",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:City_streets;_Reflections_on_the_street_surface_after_rain.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/City_streets%3B_Reflections_on_the_street_surface_after_rain.jpg/1920px-City_streets%3B_Reflections_on_the_street_surface_after_rain.jpg",
+        "video": false,
+        "width": 3651,
+        "height": 2550,
+        "label": "Street reflections after rain",
+        "arabic": "انعكاسات الشارع بعد المطر"
+      },
+      {
+        "id": "commons-66495232",
+        "title": "Tokyo Tower in rain (by Zengame)",
+        "credit": "Zengame from Tokyo, Japan",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_in_rain_(by_Zengame).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Tokyo_Tower_in_rain_%28by_Zengame%29.jpg/1920px-Tokyo_Tower_in_rain_%28by_Zengame%29.jpg",
+        "video": false,
+        "width": 5149,
+        "height": 3862,
+        "label": "Tokyo Tower in rain",
+        "arabic": "برج طوكيو تحت المطر"
+      },
+      {
+        "id": "commons-53430977",
+        "title": "Shibuya 2008 rain (2428329117)",
+        "credit": "Peter Galvin This photo was taken with Canon PowerShot SD450",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Shibuya_2008_rain_(2428329117).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Shibuya_2008_rain_%282428329117%29.jpg/1920px-Shibuya_2008_rain_%282428329117%29.jpg",
+        "video": false,
+        "width": 2592,
+        "height": 1944,
+        "label": "Rain in Shibuya",
+        "arabic": "المطر في شيبويا"
+      },
+      {
+        "id": "commons-202978448",
+        "title": "DFC 6241 Neon-lit art installations glow over a rainy night in Pattaya reflections shimmering on the wet pavement as scooters and cars pass by",
+        "credit": "PattayaPatrol",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:DFC_6241_Neon-lit_art_installations_glow_over_a_rainy_night_in_Pattaya_reflections_shimmering_on_the_wet_pavement_as_scooters_and_cars_pass_by.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/DFC_6241_Neon-lit_art_installations_glow_over_a_rainy_night_in_Pattaya_reflections_shimmering_on_the_wet_pavement_as_scooters_and_cars_pass_by.jpg/1920px-DFC_6241_Neon-lit_art_installations_glow_over_a_rainy_night_in_Pattaya_reflections_shimmering_on_the_wet_pavement_as_scooters_and_cars_pass_by.jpg",
+        "video": false,
+        "width": 5568,
+        "height": 3712,
+        "label": "Neon and wet streets in Pattaya",
+        "arabic": "أضواء النيون على طرق باتايا المبتلة"
+      },
+      {
+        "id": "commons-142275706",
+        "title": "HongKongVictoriaHarbourRain",
+        "credit": "Shibeman",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:HongKongVictoriaHarbourRain.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/HongKongVictoriaHarbourRain.jpg",
+        "video": false,
+        "width": 1598,
+        "height": 970,
+        "label": "Rain over Victoria Harbour",
+        "arabic": "أمطار فوق ميناء فيكتوريا"
+      }
+    ]
+  },
+  {
+    "id": "sky",
+    "title": "Clouds and Sky",
+    "arabic": "السحب والسماء",
+    "query": "4K Moving Clouds Sky Relaxation",
+    "scenes": [
+      {
+        "id": "commons-9810877",
+        "title": "Cloud time lapse 1280",
+        "credit": "Error406",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Cloud_time_lapse_1280.ogv",
+        "video": true,
+        "label": "Cloud time-lapse",
+        "arabic": "تصوير زمني لحركة السحب",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/53/Cloud_time_lapse_1280.ogv/Cloud_time_lapse_1280.ogv.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/53/Cloud_time_lapse_1280.ogv/Cloud_time_lapse_1280.ogv.480p.vp9.webm",
+            "width": 854,
+            "height": 480
+          }
+        ]
+      },
+      {
+        "id": "commons-175569705",
+        "title": "Time-lapse recording of a lenticular cloud",
+        "credit": "Paethon",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Time-lapse_recording_of_a_lenticular_cloud.webm",
+        "video": true,
+        "label": "Lenticular clouds forming",
+        "arabic": "تشكّل السحب العدسية",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/51/Time-lapse_recording_of_a_lenticular_cloud.webm/Time-lapse_recording_of_a_lenticular_cloud.webm.240p.vp9.webm",
+            "width": 320,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/51/Time-lapse_recording_of_a_lenticular_cloud.webm/Time-lapse_recording_of_a_lenticular_cloud.webm.1080p.vp9.webm",
+            "width": 1440,
+            "height": 1080
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Time-lapse_recording_of_a_lenticular_cloud.webm",
+            "width": 2880,
+            "height": 2160
+          }
+        ]
+      },
+      {
+        "id": "commons-49352825",
+        "title": "Clouds and mountains (India, 2016) 1",
+        "credit": "Aditiya Vasudev",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Clouds_and_mountains_(India,_2016)_1.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Clouds_and_mountains_%28India%2C_2016%29_1.jpg",
+        "video": false,
+        "width": 1600,
+        "height": 1200,
+        "label": "Clouds over the Indian mountains",
+        "arabic": "السحب فوق جبال الهند"
+      },
+      {
+        "id": "commons-91125301",
+        "title": "Time-lapse of clouds and trees in Japan",
+        "credit": "Osumi Akari",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Time-lapse_of_clouds_and_trees_in_Japan.webm",
+        "video": true,
+        "label": "Clouds and trees in Japan",
+        "arabic": "السحب والأشجار في اليابان",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/51/Time-lapse_of_clouds_and_trees_in_Japan.webm/Time-lapse_of_clouds_and_trees_in_Japan.webm.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/51/Time-lapse_of_clouds_and_trees_in_Japan.webm/Time-lapse_of_clouds_and_trees_in_Japan.webm.1080p.vp9.webm",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Time-lapse_of_clouds_and_trees_in_Japan.webm",
+            "width": 1920,
+            "height": 1080
+          }
+        ]
+      },
+      {
+        "id": "commons-40425503",
+        "title": "Cape Town under the clouds",
+        "credit": "Jan.niederhumer",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Cape_Town_under_the_clouds.webm",
+        "video": true,
+        "label": "Cape Town under the clouds",
+        "arabic": "كيب تاون تحت السحب",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/73/Cape_Town_under_the_clouds.webm/Cape_Town_under_the_clouds.webm.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/73/Cape_Town_under_the_clouds.webm/Cape_Town_under_the_clouds.webm.1080p.vp9.webm",
+            "width": 1916,
+            "height": 1080
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Cape_Town_under_the_clouds.webm",
+            "width": 2704,
+            "height": 1524
+          }
+        ]
+      },
+      {
+        "id": "commons-146484690",
+        "title": "Mawlangren Above the Clouds",
+        "credit": "Wann Majaw",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Mawlangren_Above_the_Clouds.webm",
+        "video": true,
+        "label": "Above the clouds in Mawlangren",
+        "arabic": "فوق السحب في ماولانغرين",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4e/Mawlangren_Above_the_Clouds.webm/Mawlangren_Above_the_Clouds.webm.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4e/Mawlangren_Above_the_Clouds.webm/Mawlangren_Above_the_Clouds.webm.1080p.vp9.webm",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Mawlangren_Above_the_Clouds.webm",
+            "width": 1920,
+            "height": 1080
+          }
+        ]
+      },
+      {
+        "id": "commons-10789036",
+        "title": "Sunrise To Sunset Aboard The ISS",
+        "credit": "Robert Simmon",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Sunrise_To_Sunset_Aboard_The_ISS.ogv",
+        "video": true,
+        "label": "Sunrise to sunset aboard the ISS",
+        "arabic": "من الشروق إلى الغروب من المحطة الدولية",
+        "variants": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4c/Sunrise_To_Sunset_Aboard_The_ISS.ogv/Sunrise_To_Sunset_Aboard_The_ISS.ogv.240p.vp9.webm",
+            "width": 426,
+            "height": 240
+          },
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4c/Sunrise_To_Sunset_Aboard_The_ISS.ogv/Sunrise_To_Sunset_Aboard_The_ISS.ogv.480p.vp9.webm",
+            "width": 854,
+            "height": 480
+          }
+        ]
+      },
+      {
+        "id": "commons-92988609",
+        "title": "Karst peaks with sea of clouds at sunrise, South view from the top of Mount Nam Xay, Vang Vieng, Laos",
+        "credit": "Basile Morin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Karst_peaks_with_sea_of_clouds_at_sunrise,_South_view_from_the_top_of_Mount_Nam_Xay,_Vang_Vieng,_Laos.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Karst_peaks_with_sea_of_clouds_at_sunrise%2C_South_view_from_the_top_of_Mount_Nam_Xay%2C_Vang_Vieng%2C_Laos.jpg/1920px-Karst_peaks_with_sea_of_clouds_at_sunrise%2C_South_view_from_the_top_of_Mount_Nam_Xay%2C_Vang_Vieng%2C_Laos.jpg",
+        "video": false,
+        "width": 6129,
+        "height": 4086,
+        "label": "Sunrise over Vang Vieng",
+        "arabic": "الشروق فوق فانغ فينغ"
+      },
+      {
+        "id": "commons-167641903",
+        "title": "Cumulus clouds, sunset, Wye Valley",
+        "credit": "CeffylCelyn",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Cumulus_clouds,_sunset,_Wye_Valley.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Cumulus_clouds%2C_sunset%2C_Wye_Valley.jpg/1920px-Cumulus_clouds%2C_sunset%2C_Wye_Valley.jpg",
+        "video": false,
+        "width": 4030,
+        "height": 2705,
+        "label": "Wye Valley clouds at sunset",
+        "arabic": "سحب الغروب في وادي واي"
+      },
+      {
+        "id": "commons-15282161",
+        "title": "Sunrise over clouded sea on sumit of Eimei Shan",
+        "credit": "Staceynyx",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sunrise_over_clouded_sea_on_sumit_of_Eimei_Shan.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Sunrise_over_clouded_sea_on_sumit_of_Eimei_Shan.jpg/1920px-Sunrise_over_clouded_sea_on_sumit_of_Eimei_Shan.jpg",
+        "video": false,
+        "width": 3264,
+        "height": 2448,
+        "label": "Sea of clouds over Emei Shan",
+        "arabic": "بحر السحب فوق جبل إيمي"
+      }
+    ]
+  },
+  {
+    "id": "island",
+    "title": "Tropical Islands",
+    "arabic": "جزر استوائية",
+    "query": "4K Tropical Island Ambience",
+    "scenes": [
+      {
+        "id": "commons-102151353",
+        "title": "Havelock Island, Sandy lagoon, Andaman Islands",
+        "credit": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Havelock_Island,_Sandy_lagoon,_Andaman_Islands.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Havelock_Island%2C_Sandy_lagoon%2C_Andaman_Islands.jpg/1920px-Havelock_Island%2C_Sandy_lagoon%2C_Andaman_Islands.jpg",
+        "video": false,
+        "width": 4032,
+        "height": 2688,
+        "label": "Havelock Island lagoon",
+        "arabic": "بحيرة جزيرة هافلوك"
+      },
+      {
+        "id": "commons-117961861",
+        "title": "Malapascua (island), Tropical beach, Philippines",
+        "credit": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Malapascua_(island),_Tropical_beach,_Philippines.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Malapascua_%28island%29%2C_Tropical_beach%2C_Philippines.jpg/1920px-Malapascua_%28island%29%2C_Tropical_beach%2C_Philippines.jpg",
+        "video": false,
+        "width": 4000,
+        "height": 2667,
+        "label": "Malapascua tropical beach",
+        "arabic": "شاطئ مالاباسكوا الاستوائي"
+      },
+      {
+        "id": "commons-110886948",
+        "title": "Koh Mak (island), Thailand, Solitary tree in tropical lagoon",
+        "credit": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Koh_Mak_(island),_Thailand,_Solitary_tree_in_tropical_lagoon.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Koh_Mak_%28island%29%2C_Thailand%2C_Solitary_tree_in_tropical_lagoon.jpg/1920px-Koh_Mak_%28island%29%2C_Thailand%2C_Solitary_tree_in_tropical_lagoon.jpg",
+        "video": false,
+        "width": 4032,
+        "height": 2688,
+        "label": "Solitary tree on Koh Mak",
+        "arabic": "شجرة منفردة على جزيرة كو ماك"
+      },
+      {
+        "id": "commons-91432747",
+        "title": "Island lagoon in Bacuit Bay, El Nido, Palawan, Philippines",
+        "credit": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Island_lagoon_in_Bacuit_Bay,_El_Nido,_Palawan,_Philippines.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Island_lagoon_in_Bacuit_Bay%2C_El_Nido%2C_Palawan%2C_Philippines.jpg/1920px-Island_lagoon_in_Bacuit_Bay%2C_El_Nido%2C_Palawan%2C_Philippines.jpg",
+        "video": false,
+        "width": 4000,
+        "height": 2667,
+        "label": "Bacuit Bay lagoon, Palawan",
+        "arabic": "بحيرة خليج باكويت في بالاوان"
+      },
+      {
+        "id": "commons-111848418",
+        "title": "Koh Lipe (island), Tropical lagoon, Thailand",
+        "credit": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Koh_Lipe_(island),_Tropical_lagoon,_Thailand.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Koh_Lipe_%28island%29%2C_Tropical_lagoon%2C_Thailand.jpg/1920px-Koh_Lipe_%28island%29%2C_Tropical_lagoon%2C_Thailand.jpg",
+        "video": false,
+        "width": 3072,
+        "height": 2048,
+        "label": "Koh Lipe lagoon",
+        "arabic": "بحيرة جزيرة كو ليبي"
+      },
+      {
+        "id": "commons-130456394",
+        "title": "Aerial shot of a small island on a coral reef in the Maldives",
+        "credit": "Dr. Ondřej Havelka (cestovatel)",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Aerial_shot_of_a_small_island_on_a_coral_reef_in_the_Maldives.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Aerial_shot_of_a_small_island_on_a_coral_reef_in_the_Maldives.jpg/1920px-Aerial_shot_of_a_small_island_on_a_coral_reef_in_the_Maldives.jpg",
+        "video": false,
+        "width": 3756,
+        "height": 1872,
+        "label": "Coral island in the Maldives",
+        "arabic": "جزيرة مرجانية في المالديف"
+      },
+      {
+        "id": "commons-47805076",
+        "title": "Bathala (Maldives) 2",
+        "credit": "Gzzz",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Bathala_(Maldives)_2.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Bathala_%28Maldives%29_2.jpg/1920px-Bathala_%28Maldives%29_2.jpg",
+        "video": false,
+        "width": 4747,
+        "height": 2964,
+        "label": "Bathala Island",
+        "arabic": "جزيرة باثالا"
+      },
+      {
+        "id": "commons-181553936",
+        "title": "Beach at Union Estate Park - La Digue - Seychelles",
+        "credit": "NorbertNagel",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Beach_at_Union_Estate_Park_-_La_Digue_-_Seychelles.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Beach_at_Union_Estate_Park_-_La_Digue_-_Seychelles.jpg/1920px-Beach_at_Union_Estate_Park_-_La_Digue_-_Seychelles.jpg",
+        "video": false,
+        "width": 6192,
+        "height": 4128,
+        "label": "La Digue beach in the Seychelles",
+        "arabic": "شاطئ لا ديغ في سيشل"
+      },
+      {
+        "id": "commons-182419975",
+        "title": "Sunrise on the coast of Anse Royale - Mahe - Seychelles - 2025 - 03",
+        "credit": "NorbertNagel",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sunrise_on_the_coast_of_Anse_Royale_-_Mahe_-_Seychelles_-_2025_-_03.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Sunrise_on_the_coast_of_Anse_Royale_-_Mahe_-_Seychelles_-_2025_-_03.jpg/1920px-Sunrise_on_the_coast_of_Anse_Royale_-_Mahe_-_Seychelles_-_2025_-_03.jpg",
+        "video": false,
+        "width": 6092,
+        "height": 3442,
+        "label": "Anse Royale sunrise",
+        "arabic": "الشروق على ساحل آنس رويال"
+      },
+      {
+        "id": "commons-111317667",
+        "title": "ISS022-E-60697 - View of the Tubuai Islands",
+        "credit": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:ISS022-E-60697_-_View_of_the_Tubuai_Islands.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/ISS022-E-60697_-_View_of_the_Tubuai_Islands.jpg/1920px-ISS022-E-60697_-_View_of_the_Tubuai_Islands.jpg",
+        "video": false,
+        "width": 4288,
+        "height": 2848,
+        "label": "Tubuai Islands seen from orbit",
+        "arabic": "جزر توبواي من المدار"
+      }
+    ]
+  },
+  {
+    "id": "projection",
+    "title": "Immersive Projection",
+    "arabic": "الإسقاط الغامر",
+    "query": "Immersive Room Projection Mapping Nature",
+    "scenes": [
+      {
+        "id": "commons-168377650",
+        "title": "Painting the Night Sky above Rubin (Fulldome) (noirlab2521y)",
+        "credit": "RubinObs/NOIRLab/SLAC/NSF/DOE/AURA/P. Horálek (Institute of Physics in Opava)",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Painting_the_Night_Sky_above_Rubin_(Fulldome)_(noirlab2521y).jpg",
+        "url": "asset:///projector/rubin-fulldome.jpg",
+        "video": false,
+        "width": 18306,
+        "height": 18306,
+        "label": "Rubin Observatory sky · fulldome",
+        "arabic": "سماء مرصد روبن · قبة كاملة"
+      },
+      {
+        "id": "commons-170824066",
+        "title": "The full Chilean night sky (uhd img 1322 cc)",
+        "credit": "ESO/B. Tafreshi ( twanight.org )",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:The_full_Chilean_night_sky_(uhd_img_1322_cc).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/The_full_Chilean_night_sky_%28uhd_img_1322_cc%29.jpg/1920px-The_full_Chilean_night_sky_%28uhd_img_1322_cc%29.jpg",
+        "video": false,
+        "width": 3648,
+        "height": 3648,
+        "label": "Chilean night sky · fulldome",
+        "arabic": "سماء تشيلي ليلًا · قبة كاملة"
+      },
+      {
+        "id": "commons-170824073",
+        "title": "The full Paranal night sky (uhd img 0654 cc)",
+        "credit": "ESO/B. Tafreshi ( twanight.org )",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:The_full_Paranal_night_sky_(uhd_img_0654_cc).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/The_full_Paranal_night_sky_%28uhd_img_0654_cc%29.jpg/1920px-The_full_Paranal_night_sky_%28uhd_img_0654_cc%29.jpg",
+        "video": false,
+        "width": 3648,
+        "height": 3648,
+        "label": "Paranal night sky · fulldome",
+        "arabic": "سماء بارانال ليلًا · قبة كاملة"
+      },
+      {
+        "id": "commons-170378446",
+        "title": "360° night sky over Cerro Armazones (armazones-360exp)",
+        "credit": "ESO",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:360%C2%B0_night_sky_over_Cerro_Armazones_(armazones-360exp).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/360%C2%B0_night_sky_over_Cerro_Armazones_%28armazones-360exp%29.jpg/1920px-360%C2%B0_night_sky_over_Cerro_Armazones_%28armazones-360exp%29.jpg",
+        "video": false,
+        "width": 4288,
+        "height": 2844,
+        "label": "Cerro Armazones sky · 360°",
+        "arabic": "سماء سيرو أرمازونيس · ٣٦٠°"
+      },
+      {
+        "id": "commons-170824214",
+        "title": "Fulldome view from Cerro Murphy (uhd img 1352 cc)",
+        "credit": "ESO/B. Tafreshi ( twanight.org )",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Fulldome_view_from_Cerro_Murphy_(uhd_img_1352_cc).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Fulldome_view_from_Cerro_Murphy_%28uhd_img_1352_cc%29.jpg/1920px-Fulldome_view_from_Cerro_Murphy_%28uhd_img_1352_cc%29.jpg",
+        "video": false,
+        "width": 3648,
+        "height": 3648,
+        "label": "Cerro Murphy · fulldome",
+        "arabic": "سيرو مورفي · قبة كاملة"
+      },
+      {
+        "id": "commons-130754493",
+        "title": "Fulldome view of the Night Sky Above the Mayall 4-meter Telescope at Kitt Peak National Observatory (ann23010b)",
+        "credit": "DESI/Fiske Planetarium/LBL",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Fulldome_view_of_the_Night_Sky_Above_the_Mayall_4-meter_Telescope_at_Kitt_Peak_National_Observatory_(ann23010b).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Fulldome_view_of_the_Night_Sky_Above_the_Mayall_4-meter_Telescope_at_Kitt_Peak_National_Observatory_%28ann23010b%29.jpg/1920px-Fulldome_view_of_the_Night_Sky_Above_the_Mayall_4-meter_Telescope_at_Kitt_Peak_National_Observatory_%28ann23010b%29.jpg",
+        "video": false,
+        "width": 4752,
+        "height": 4752,
+        "label": "Kitt Peak night sky · fulldome",
+        "arabic": "سماء كيت بيك ليلًا · قبة كاملة"
+      },
+      {
+        "id": "commons-170824192",
+        "title": "Fulldome perspective of SEST at night (uhd img 6910 cc)",
+        "credit": "ESO/B. Tafreshi ( twanight.org )",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Fulldome_perspective_of_SEST_at_night_(uhd_img_6910_cc).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Fulldome_perspective_of_SEST_at_night_%28uhd_img_6910_cc%29.jpg/1920px-Fulldome_perspective_of_SEST_at_night_%28uhd_img_6910_cc%29.jpg",
+        "video": false,
+        "width": 3648,
+        "height": 3648,
+        "label": "SEST observatory · fulldome",
+        "arabic": "مرصد سيست · قبة كاملة"
+      },
+      {
+        "id": "commons-7712669",
+        "title": "360° Panorama Zitterklapfen",
+        "credit": "böhringer friedrich",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "source": "https://commons.wikimedia.org/wiki/File:360%C2%B0_Panorama_Zitterklapfen.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/360%C2%B0_Panorama_Zitterklapfen.jpg/1920px-360%C2%B0_Panorama_Zitterklapfen.jpg",
+        "video": false,
+        "width": 9642,
+        "height": 1856,
+        "label": "Zitterklapfen · panoramic study",
+        "arabic": "تسيتّركلابفن · بانوراما"
+      },
+      {
+        "id": "commons-15333005",
+        "title": "360° Hochalppass Panorama",
+        "credit": "böhringer friedrich",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "source": "https://commons.wikimedia.org/wiki/File:360%C2%B0_Hochalppass_Panorama.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/360%C2%B0_Hochalppass_Panorama.jpg/1920px-360%C2%B0_Hochalppass_Panorama.jpg",
+        "video": false,
+        "width": 12500,
+        "height": 2332,
+        "label": "Hochalppass · panoramic study",
+        "arabic": "هوخ ألب باس · بانوراما"
+      },
+      {
+        "id": "commons-199714961",
+        "title": "360 Panorama - Aerial view of Sunrise from Ithalar village, Ooty",
+        "credit": "iMahesh",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:360_Panorama_-_Aerial_view_of_Sunrise_from_Ithalar_village,_Ooty.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/360_Panorama_-_Aerial_view_of_Sunrise_from_Ithalar_village%2C_Ooty.jpg/1920px-360_Panorama_-_Aerial_view_of_Sunrise_from_Ithalar_village%2C_Ooty.jpg",
+        "video": false,
+        "width": 8000,
+        "height": 4000,
+        "label": "Ithalar sunrise · panoramic study",
+        "arabic": "شروق إيثالار · بانوراما"
+      }
+    ]
+  },
+  {
+    "id": "magic",
+    "title": "Magical Landscapes",
+    "arabic": "مناظر ساحرة",
+    "query": "4K Fantasy Magical Landscape Ambience",
+    "scenes": [
+      {
+        "id": "commons-135240774",
+        "title": "Fairy Glen in autumn - geograph.org.uk - 5196231",
+        "credit": "Julian Paren",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Fairy_Glen_in_autumn_-_geograph.org.uk_-_5196231.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Fairy_Glen_in_autumn_-_geograph.org.uk_-_5196231.jpg",
+        "video": false,
+        "width": 1600,
+        "height": 1201,
+        "label": "Fairy Glen in autumn",
+        "arabic": "وادي الجنيات في الخريف"
+      },
+      {
+        "id": "commons-36547822",
+        "title": "Fairy Glen Skye",
+        "credit": "Guillaume.R-B.",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Fairy_Glen_Skye.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Fairy_Glen_Skye.jpg/1920px-Fairy_Glen_Skye.jpg",
+        "video": false,
+        "width": 5184,
+        "height": 3456,
+        "label": "Fairy Glen of Skye",
+        "arabic": "وادي الجنيات في سكاي"
+      },
+      {
+        "id": "commons-119392923",
+        "title": "Fairy Glen, Rosemarkie",
+        "credit": "Pampuco",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Fairy_Glen,_Rosemarkie.png",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Fairy_Glen%2C_Rosemarkie.png/1920px-Fairy_Glen%2C_Rosemarkie.png",
+        "video": false,
+        "width": 4000,
+        "height": 3000,
+        "label": "Fairy Glen of Rosemarkie",
+        "arabic": "وادي الجنيات في روزماركي"
+      },
+      {
+        "id": "commons-11765391",
+        "title": "Landscape Carina Nebula",
+        "credit": "NASA, ESA, and M. Livio, The Hubble Heritage Team and the Hubble 20th Anniversary Team (STScI)",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Landscape_Carina_Nebula.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Landscape_Carina_Nebula.jpg/1920px-Landscape_Carina_Nebula.jpg",
+        "video": false,
+        "width": 4003,
+        "height": 2719,
+        "label": "Carina’s celestial landscape",
+        "arabic": "المشهد السماوي لسديم كارينا"
+      },
+      {
+        "id": "commons-189721267",
+        "title": "Wide view of “Mystic Mountain” (heic1007c)",
+        "credit": "NASA, ESA and M. Livio and the Hubble 20th Anniversary Team (STScI)",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Wide_view_of_%E2%80%9CMystic_Mountain%E2%80%9D_(heic1007c).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Wide_view_of_%E2%80%9CMystic_Mountain%E2%80%9D_%28heic1007c%29.jpg/1920px-Wide_view_of_%E2%80%9CMystic_Mountain%E2%80%9D_%28heic1007c%29.jpg",
+        "video": false,
+        "width": 7281,
+        "height": 7149,
+        "label": "Mystic Mountain",
+        "arabic": "الجبل الغامض"
+      },
+      {
+        "id": "commons-64026687",
+        "title": "Drawing, Fantasy Landscape with Watermill, 1530–1580 (CH 18120849)",
+        "credit": "Unknown artist Unknown artist",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Drawing,_Fantasy_Landscape_with_Watermill,_1530%E2%80%931580_(CH_18120849).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Drawing%2C_Fantasy_Landscape_with_Watermill%2C_1530%E2%80%931580_%28CH_18120849%29.jpg/1920px-Drawing%2C_Fantasy_Landscape_with_Watermill%2C_1530%E2%80%931580_%28CH_18120849%29.jpg",
+        "video": false,
+        "width": 4096,
+        "height": 2702,
+        "label": "Fantasy landscape with a watermill",
+        "arabic": "لوحة خيالية لطاحونة مائية"
+      },
+      {
+        "id": "commons-64704414",
+        "title": "Drawing, Bashan Fantasy, April 1869 (CH 18199137)",
+        "credit": "Frederic Edwin Church",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Drawing,_Bashan_Fantasy,_April_1869_(CH_18199137).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Drawing%2C_Bashan_Fantasy%2C_April_1869_%28CH_18199137%29.jpg/1920px-Drawing%2C_Bashan_Fantasy%2C_April_1869_%28CH_18199137%29.jpg",
+        "video": false,
+        "width": 4000,
+        "height": 2638,
+        "label": "Bashan Fantasy, 1869",
+        "arabic": "لوحة خيال باشان، ١٨٦٩"
+      },
+      {
+        "id": "commons-2917411",
+        "title": "'Cathedral' in Waitomo Cave",
+        "credit": "Karora",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:%27Cathedral%27_in_Waitomo_Cave.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/%27Cathedral%27_in_Waitomo_Cave.jpg/1920px-%27Cathedral%27_in_Waitomo_Cave.jpg",
+        "video": false,
+        "width": 2272,
+        "height": 1704,
+        "label": "Cathedral chamber of Waitomo",
+        "arabic": "قاعة الكاتدرائية في كهف وايتومو"
+      },
+      {
+        "id": "commons-109214736",
+        "title": "Glowworms Inside the Ruakuri Cave, Waitomo, New Zealand (50802161357)",
+        "credit": "Joe Ross from Lansing, Michigan",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Glowworms_Inside_the_Ruakuri_Cave,_Waitomo,_New_Zealand_(50802161357).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Glowworms_Inside_the_Ruakuri_Cave%2C_Waitomo%2C_New_Zealand_%2850802161357%29.jpg/1920px-Glowworms_Inside_the_Ruakuri_Cave%2C_Waitomo%2C_New_Zealand_%2850802161357%29.jpg",
+        "video": false,
+        "width": 3696,
+        "height": 2448,
+        "label": "Ruakuri Cave glowworms",
+        "arabic": "ديدان مضيئة في كهف رواكوري"
+      },
+      {
+        "id": "commons-192791972",
+        "title": "Milky Way Glowworm Cave",
+        "credit": "Ian Fox at Waipu Caves Farm Park",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Milky_Way_Glowworm_Cave.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Milky_Way_Glowworm_Cave.jpg/1920px-Milky_Way_Glowworm_Cave.jpg",
+        "video": false,
+        "width": 4422,
+        "height": 2480,
+        "label": "Milky Way Glowworm Cave",
+        "arabic": "كهف ديدان درب التبانة المضيئة"
+      }
+    ]
+  }
+]

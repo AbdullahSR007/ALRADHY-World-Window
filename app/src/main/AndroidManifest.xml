@@ -25,6 +25,9 @@
         </activity>
         <activity android:name=".WorldBoardActivity" android:exported="false" android:screenOrientation="landscape" />
         <activity android:name=".AmbientActivity" android:exported="false" android:screenOrientation="landscape" />
+        <activity android:name=".ProjectorLibraryActivity" android:exported="false" />
+        <activity android:name=".ProjectorActivity" android:exported="false"
+            android:screenOrientation="sensorLandscape" />
         <service android:name="androidx.work.impl.foreground.SystemForegroundService"
             android:foregroundServiceType="dataSync" tools:node="merge" />
         <service android:name=".OfflineDownloadService" android:exported="false"

@@ -145,6 +145,9 @@ public final class MainActivity extends Activity implements CinematicView.Action
             }
         });
     }
+    @Override public void projector(){
+        startActivity(new Intent(this,ProjectorLibraryActivity.class));
+    }
     @Override public void ambient(Scene scene,int start){
         world.prefs.edit().putInt("mix",0).apply();
         Intent intent=new Intent(this,AmbientActivity.class);
@@ -337,6 +340,7 @@ public final class MainActivity extends Activity implements CinematicView.Action
         panel.section(tr("Ambient","العرض الهادئ"));
         panel.action(tr("Slideshow settings","إعدادات عرض الصور"),this::slideshowSettings);
         panel.action(tr("Ambient mix","مزيج العرض الهادئ"),this::ambientMix);
+        panel.action(tr("Immersive Room · Projector","الغرفة الغامرة · جهاز العرض"),this::projector);
         panel.section(tr("Library","المكتبة"));
         panel.action(tr("Search destinations","البحث في الوجهات"),this::search);
         panel.action(world.prefs.getBoolean("refreshing",false)?world.prefs.getString("world_status","Saving place information…"):"حفظ / تحديث الأوصاف العربية لجميع الأماكن",this::refreshWorld);

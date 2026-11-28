@@ -37,6 +37,7 @@ public final class CinematicView extends View {
         void downloadPictures(Scene scene);
         void removePictures(Scene scene);
         void ambient(Scene scene,int start);
+        default void projector() {}
         void categoryChanged(List<Scene> visible);
         void sceneChanged(Scene scene);
     }
@@ -53,7 +54,7 @@ public final class CinematicView extends View {
     private static final int HEADER=0,STRIP=1,BUTTONS=2,HERO=3,INFO=4,OFFLINE=5;
     private static final int HEADER_ID=10,HERO_ID=30,ACTION_ID=40,CARD_ID=100,PHOTO_ID=10000,FOOTER_ID=50;
     private static final String[] HEADER_AR={
-        "الكل","المدن","الطبيعة","المحيطات","الفضاء","عالمي","العرض الهادئ","إضافة مكان","الخيارات"};
+        "الكل","المدن","الطبيعة","المحيطات","الفضاء","عالمي","العرض الهادئ","إضافة مكان","الخيارات","الغرفة الغامرة"};
     private static final String[] ACTION_AR={"استكشاف","الصور","إدارة النسخة المحفوظة","التنزيلات"};
     private static final String[] GALLERY_AR={"العودة إلى الوجهات","عرض الصور","إدارة الصور","تنزيل الصور"};
     private int categoryIndex=0,index=0,focus=STRIP,buttonIndex=0;
@@ -99,7 +100,8 @@ public final class CinematicView extends View {
     private List<GalleryStore.Photo> photos=Collections.emptyList();
     /** Category chips and the three header actions. */
     private int headerIndex=0;
-    private static final int AMBIENT_CHIP=6, ADD_CHIP=7, TOOLS_CHIP=8, CHIP_X=700, CHIP_STEP=130, CHIP_W=122;
+    private static final int AMBIENT_CHIP=6, ADD_CHIP=7, TOOLS_CHIP=8, PROJECTOR_CHIP=9;
+    private static final int CHIP_X=700, CHIP_STEP=117, CHIP_W=110;
     private volatile GalleryStore.Summary pictures=GalleryStore.Summary.EMPTY;
     private float downX,downY;
     private boolean suppressPointerClick;
@@ -591,15 +593,16 @@ public final class CinematicView extends View {
         label(c,rtl?"نافذة العالم":"WORLD WINDOW",titleX,112,44*100f/textScale,CREAM,heading,false);
 
 
-        for(int i=0;i<=TOOLS_CHIP;i++){
+        for(int i=0;i<=PROJECTOR_CHIP;i++){
             int x=CHIP_X+i*CHIP_STEP;
-            boolean ambientChip=i==AMBIENT_CHIP;
+            boolean ambientChip=i==AMBIENT_CHIP || i==PROJECTOR_CHIP;
             boolean current=i<SceneCatalog.CATEGORIES.length && i==categoryIndex;
             boolean focused=focus==HEADER && headerIndex==i;
             rounded(c,x,57,CHIP_W,57,16,ambientChip?0x66a87b42:current?0x668db3af:0x55203843);
             if(focused)outline(c,x-3,54,CHIP_W+6,63,18,GOLD,3.5f);
             else if(current)outline(c,x,57,CHIP_W,57,16,GOLD,2);
-            String title=ambientChip?"AMBIENT":i==ADD_CHIP?"+ PLACE":i==TOOLS_CHIP?"OPTIONS":SceneCatalog.CATEGORIES[i];
+            String title=i==AMBIENT_CHIP?"AMBIENT":i==ADD_CHIP?"+ PLACE":i==TOOLS_CHIP?"OPTIONS":
+                i==PROJECTOR_CHIP?"PROJECTOR":SceneCatalog.CATEGORIES[i];
             int colour=current||ambientChip?CREAM:PALE;
             if(language==TvPresentation.BILINGUAL){
                 label(c,fit(title,16,115),x+CHIP_W/2f,80,16,colour,medium,true);
@@ -1068,7 +1071,7 @@ public final class CinematicView extends View {
     }
 
     private int headerNearest(int x){
-        return Math.max(0,Math.min(TOOLS_CHIP,Math.round((x-CHIP_X-CHIP_W/2f)/CHIP_STEP)));
+        return Math.max(0,Math.min(PROJECTOR_CHIP,Math.round((x-CHIP_X-CHIP_W/2f)/CHIP_STEP)));
     }
 
     private void focusHeader(int x){
@@ -1090,7 +1093,7 @@ public final class CinematicView extends View {
             int step=key==KeyEvent.KEYCODE_DPAD_LEFT?-1:1;
             if(rtl)step=-step;
             if(focus==HEADER){
-                headerIndex=Math.floorMod(headerIndex+step,TOOLS_CHIP+1);
+                headerIndex=Math.floorMod(headerIndex+step,PROJECTOR_CHIP+1);
                 setFocusArea(HEADER);
             }else if(focus==STRIP)move(repeat>=5?step*5:step);
             else if(focus==HERO&&step>0)setFocusArea(BUTTONS);
@@ -1174,6 +1177,7 @@ public final class CinematicView extends View {
             if(headerIndex==AMBIENT_CHIP){actions.ambient(null,0);return;}
             if(headerIndex==ADD_CHIP){actions.addPlace();return;}
             if(headerIndex==TOOLS_CHIP){openOptions();return;}
+            if(headerIndex==PROJECTOR_CHIP){actions.projector();return;}
             selectCategory(headerIndex);
             setFocusArea(STRIP);
             return;
