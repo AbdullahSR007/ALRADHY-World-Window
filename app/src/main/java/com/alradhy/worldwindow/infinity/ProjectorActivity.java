@@ -711,7 +711,7 @@ public final class ProjectorActivity extends ProjectorUi {
             () -> settings.global("profile", 0), value -> { settings.set("profile", value); applyProjection(); renderControls(true); });
         projectionCycle(tr("Framing", "ملاءمة الصورة"), "fit", 0,
             tr("Fit", "احتواء"), tr("Fill", "ملء"), tr("Stretch", "تمديد"), tr("Crop", "قص مقرّب"));
-        cycle(tr("Rotation", "الدوران"), new String[]{"0°", "90°", "180°", "270°"},
+        cycle(tr("Rotation", "الدوران"), new String[]{tr("Normal (0°)", "عادي (0°)"), "90°", "180°", "270°"},
             () -> settings.get("rotation", settings.ceiling() ? 180 : 0) / 90,
             value -> { settings.tune("rotation", value * 90); applyProjection(); });
         toggle(tr("Horizontal mirror", "انعكاس أفقي"), "mirror_x");
@@ -764,17 +764,17 @@ public final class ProjectorActivity extends ProjectorUi {
         });
     }
     private void cycle(String label, String[] values, IntSupplier get, IntConsumer set) {
-        TextView action = button(label + "  ·  " + values[get.getAsInt()], false, () -> {});
+        TextView action = button(settingText(label, values[get.getAsInt()]), false, () -> {});
         action.setOnClickListener(view -> {
             int value = (get.getAsInt() + 1) % values.length;
             set.accept(value);
-            action.setText(label + "  ·  " + values[value]);
+            action.setText(settingText(label, values[value]));
             armHide();
         });
         add(action, 6);
     }
     private void slider(String name, int min, int max, int value, String unit, IntConsumer change) {
-        TextView label = text(name + "  ·  " + value + unit, 14, TEXT, true);
+        TextView label = text(settingText(name, value + unit), 14, TEXT, true);
         add(label, 8);
         SeekBar seek = new SeekBar(this);
         seek.setMax(max - min);
@@ -789,12 +789,16 @@ public final class ProjectorActivity extends ProjectorUi {
             @Override public void onProgressChanged(SeekBar bar, int progress, boolean user) {
                 if (user) {
                     int selected = min + progress;
-                    label.setText(name + "  ·  " + selected + unit);
+                    label.setText(settingText(name, selected + unit));
                     change.accept(selected);
                 }
             }
         });
         add(seek, 0);
+    }
+    private static String settingText(String label, String value) {
+        // Directional isolates keep degree signs and percentages with the value in the bilingual UI.
+        return "\u2068" + label + "\u2069  ·  \u2068" + value + "\u2069";
     }
 
     private void seekTo(int fraction) {

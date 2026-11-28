@@ -21,7 +21,7 @@ android {
         applicationId 'com.alradhy.worldwindow.infinity'
         minSdk 26
         targetSdk 34
-        versionCode 10018
+        versionCode 10019
         versionName '1.4.0'
     }
     compileOptions {
